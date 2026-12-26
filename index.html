@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -130,7 +130,9 @@
   .sub { display: block; margin-top: 4px; }
 
   .text { background: var(--card); padding: 12px 24px 20px; border-radius: 10px; box-shadow: var(--shadow); line-height: 1.5; }
+  .text + .text { margin-top: 20px; }
   .text h2 { margin-top: 16px; }
+  .text h3 { margin: 18px 0 4px; font-size: 1rem; }
   .text li { margin-bottom: 6px; }
   .text a { color: var(--header); font-weight: 600; }
   .social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -148,94 +150,126 @@
 <body>
 <main>
   <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.0</span></h1>
-  <p class="subtitle">Descubra quais droids você precisa para renascer e quais já pode vender.</p>
+  <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
 
   <nav class="tabs">
-    <button class="tab active" type="button" data-tab="calc">Calculadora</button>
-    <button class="tab" type="button" data-tab="tables">Tabelas</button>
-    <button class="tab" type="button" data-tab="help">Como usar</button>
-    <button class="tab" type="button" data-tab="credits">Créditos</button>
+    <button class="tab active" type="button" data-tab="calc">Calculator</button>
+    <button class="tab" type="button" data-tab="tables">Tables</button>
+    <button class="tab" type="button" data-tab="help">How to use</button>
+    <button class="tab" type="button" data-tab="credits">Credits</button>
   </nav>
 
-  <!-- ===================== CALCULADORA ===================== -->
+  <!-- ===================== CALCULATOR ===================== -->
   <section class="panel" id="panel-calc">
     <section class="inputs">
-      <label>Caminho <select id="path"></select></label>
-      <label>Nível de renascimento atual <select id="level"></select></label>
-      <label>Nível alvo <select id="target"></select></label>
+      <label>Path <select id="path"></select></label>
+      <label>Current rebirth level <select id="level"></select></label>
+      <label>Target level <select id="target"></select></label>
     </section>
 
     <section class="next" id="next" aria-live="polite"></section>
 
     <section class="inputs filters">
-      <label>Nome do droid <input id="calc-name" type="search" list="droids" autocomplete="off" placeholder="ex.: BB9"></label>
-      <label>Raridade <select id="calc-rarity"></select></label>
-      <label>Variante <select id="calc-variant"></select></label>
+      <label>Droid name <input id="calc-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Rarity <select id="calc-rarity"></select></label>
+      <label>Variant <select id="calc-variant"></select></label>
     </section>
 
     <h2 id="need-title"></h2>
-    <p class="hint">A variante é a mínima: uma superior também serve.</p>
+    <p class="hint">Variants are the minimum: a higher one also works.</p>
     <div class="table-wrap">
       <table class="need">
-        <thead><tr><th>Droid</th><th>Raridade</th><th>Pedido nos níveis</th><th>Quando vender</th></tr></thead>
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Required at levels</th><th>When to sell</th></tr></thead>
         <tbody id="need-rows"></tbody>
       </table>
     </div>
 
     <h2 id="sell-title"></h2>
-    <p class="hint">Não são pedidos entre o seu nível e o nível alvo, neste caminho. O filtro de variante não se aplica aqui.</p>
-    <p class="hint" id="sell-warning"><span class="badge back">Atenção</span> Alguns droids voltam a ser pedidos depois do nível 40, que esta versão ainda não cobre. Se você pretende passar dele, não venda ainda.</p>
+    <p class="hint">Not required between your current level and your target level on this path. The variant filter does not apply here.</p>
+    <p class="hint" id="sell-warning"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell yet.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Droid</th><th>Raridade</th><th>Situação</th></tr></thead>
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Status</th></tr></thead>
         <tbody id="sell-rows"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- ===================== TABELAS ===================== -->
+  <!-- ===================== TABLES ===================== -->
   <section class="panel" id="panel-tables" hidden>
     <section class="inputs four">
-      <label>Caminho <select id="tables-path"></select></label>
-      <label>Nome do droid <input id="tables-name" type="search" list="droids" autocomplete="off" placeholder="ex.: BB9"></label>
-      <label>Raridade <select id="tables-rarity"></select></label>
-      <label>Variante <select id="tables-variant"></select></label>
+      <label>Path <select id="tables-path"></select></label>
+      <label>Droid name <input id="tables-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Rarity <select id="tables-rarity"></select></label>
+      <label>Variant <select id="tables-variant"></select></label>
     </section>
     <h2 id="tables-title"></h2>
-    <p class="hint">Com um filtro ativo, os droids encontrados ficam destacados.</p>
+    <p class="hint">With a filter on, matching droids are highlighted.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Caminho</th><th>Nível</th><th>Créditos</th><th>Droid 1</th><th>Droid 2</th><th>Droid 3</th></tr></thead>
+        <thead><tr><th>Path</th><th>Level</th><th>Credits</th><th>Droid 1</th><th>Droid 2</th><th>Droid 3</th></tr></thead>
         <tbody id="tables-rows"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- ===================== COMO USAR ===================== -->
+  <!-- ===================== HOW TO USE (English, then pt-BR) ===================== -->
   <section class="panel" id="panel-help" hidden>
     <section class="text">
-      <h2>Passo a passo</h2>
+      <h2>How to use</h2>
+      <h3>Step by step</h3>
       <ol>
-        <li><strong>Caminho:</strong> quem nunca fez Super Rebirth está no caminho 1. Cada Super Rebirth leva ao próximo, e depois do 6 volta ao 1. Na dúvida, compare os droids pedidos na estação de Rebirth com a aba Tabelas.</li>
-        <li><strong>Nível atual:</strong> quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.</li>
-        <li><strong>Nível alvo:</strong> até onde você pretende ir antes do Super Rebirth. É ele que define o que ainda é útil.</li>
+        <li><strong>Path:</strong> if you have never done a Super Rebirth, you are on path 1. Each Super Rebirth moves you to the next path, and after path 6 you go back to path 1. If in doubt, compare the droids your Rebirth station asks for with the Tables tab.</li>
+        <li><strong>Current rebirth level:</strong> how many rebirths you have done on this path. If you have not done any yet, use 0.</li>
+        <li><strong>Target level:</strong> how far you plan to go before your Super Rebirth. It decides which droids are still useful.</li>
       </ol>
 
-      <h2>Raridade e variante</h2>
+      <h3>Rarity and variant</h3>
+      <ul>
+        <li><strong>Rarity</strong> is fixed for each droid: Common, Rare, Epic, Legendary and Mythic.</li>
+        <li><strong>Variant</strong> is the quality, which you can upgrade: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar and Kyber, from lowest to highest.</li>
+        <li>The variant shown is the <strong>minimum</strong>. If the game asks for Gold and you have Diamond, you meet the requirement.</li>
+      </ul>
+
+      <h3>Can I sell it?</h3>
+      <ul>
+        <li><span class="badge sell">Can sell</span> The droid is not required again up to your target level.</li>
+        <li><span class="badge back">Returns at level X</span> You can sell it, but it is required again after your target. If you may go further, keep it.</li>
+        <li>This version goes up to level 40. Some droids are required again after that.</li>
+      </ul>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>A <strong>fusion</strong> droid counts as the droids in its recipe, at the required variant or higher. Check this before selling one.</li>
+        <li>The required droids must be in your base.</li>
+        <li>An inactive Kyber does not count: you need to activate it.</li>
+      </ul>
+    </section>
+
+    <section class="text" lang="pt-BR">
+      <h2>Como usar (português do Brasil)</h2>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><strong>Caminho (Path):</strong> quem nunca fez Super Rebirth está no caminho 1. Cada Super Rebirth leva ao próximo, e depois do 6 volta ao 1. Na dúvida, compare os droids pedidos na estação de Rebirth com a aba Tables.</li>
+        <li><strong>Nível atual (Current rebirth level):</strong> quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.</li>
+        <li><strong>Nível alvo (Target level):</strong> até onde você pretende ir antes do Super Rebirth. É ele que define o que ainda é útil.</li>
+      </ol>
+
+      <h3>Raridade e variante</h3>
       <ul>
         <li><strong>Raridade</strong> é fixa em cada droid: Common, Rare, Epic, Legendary e Mythic.</li>
         <li><strong>Variante</strong> é a qualidade, que você melhora: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar e Kyber, da menor para a maior.</li>
         <li>A variante pedida é a <strong>mínima</strong>. Se o jogo pede Gold e você tem Diamond, você cumpre o requisito.</li>
       </ul>
 
-      <h2>Posso vender?</h2>
+      <h3>Posso vender?</h3>
       <ul>
-        <li><span class="badge sell">Pode vender</span> O droid não é mais pedido até o seu nível alvo.</li>
-        <li><span class="badge back">Volta no nível X</span> Dá para vender, mas ele volta a ser pedido depois do alvo. Se você pensa em ir além, guarde.</li>
+        <li><span class="badge sell">Can sell</span> (pode vender) O droid não é mais pedido até o seu nível alvo.</li>
+        <li><span class="badge back">Returns at level X</span> (volta no nível X) Dá para vender, mas ele volta a ser pedido depois do alvo. Se você pensa em ir além, guarde.</li>
         <li>Esta versão vai até o nível 40. Alguns droids voltam a ser pedidos depois dele.</li>
       </ul>
 
-      <h2>Bom saber</h2>
+      <h3>Bom saber</h3>
       <ul>
         <li>Um droid de <strong>fusão</strong> conta como os droids da receita dele, na variante pedida ou superior. Confira isso antes de vender um.</li>
         <li>Os droids pedidos precisam estar na sua base.</li>
@@ -244,30 +278,30 @@
     </section>
   </section>
 
-  <!-- ===================== CRÉDITOS ===================== -->
+  <!-- ===================== CREDITS ===================== -->
   <section class="panel" id="panel-credits" hidden>
     <section class="text">
-      <h2>Créditos</h2>
-      <p>Feito por <strong>hckoalla</strong>, da <strong>Story Games</strong>.</p>
+      <h2>Credits</h2>
+      <p>Made by <strong>hckoalla</strong> at <strong>Story Games</strong>.</p>
       <p>
-        Dados:
+        Data:
         <a href="https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/" target="_blank" rel="noopener">DubTrackr</a> (v1.43.2),
-        conferidos com o
+        cross-checked with
         <a href="https://tycoon-tools.com/droid-tycoon/rebirth-requirements/" target="_blank" rel="noopener">Tycoon Tools</a>
-        e com tabelas feitas por fãs.
+        and fan-made charts.
       </p>
-      <p>No caminho 2, as fontes divergem sobre o BDX EXPLORER (nível 3) e sobre BAL-CORE e 2BB (nível 4): Base ou Gold. Aqui usamos Gold.</p>
+      <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): Base or Gold. This page uses Gold.</p>
 
-      <h2>Siga a Story Games</h2>
+      <h2>Follow Story Games</h2>
       <ul class="social">
         <li><a href="https://www.storygames.com.br/p/discord.html" target="_blank" rel="noopener">Discord</a></li>
         <li><a href="https://www.facebook.com/storydevgames/" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://www.instagram.com/storydevgames/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://x.com/storydevgames" target="_blank" rel="noopener">X</a></li>
         <li><a href="https://storydevgames.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
-        <li><a href="https://www.storygames.com.br/" target="_blank" rel="noopener">Site</a></li>
+        <li><a href="https://www.storygames.com.br/" target="_blank" rel="noopener">Website</a></li>
       </ul>
-      <p class="disclaimer">Ferramenta feita por fãs. Sem vínculo com Epic Games, Lucasfilm ou Disney. Fortnite e Star Wars são marcas de seus respectivos donos.</p>
+      <p class="disclaimer">Fan-made tool. Not affiliated with Epic Games, Lucasfilm or Disney. Fortnite and Star Wars are trademarks of their respective owners.</p>
     </section>
   </section>
 
@@ -719,26 +753,26 @@
 
   const sellAfter = ({ steps, returnsAt }) => {
     const last = steps[steps.length - 1];
-    return `<span class="badge sell">Depois do nível ${last.level}</span>` + returnBadge(returnsAt);
+    return `<span class="badge sell">After level ${last.level}</span>` + returnBadge(returnsAt);
   };
   const returnBadge = r => r
-    ? `<span class="sub"><span class="badge back">Volta no nível ${r.level}</span> ${variantTag(r.variant)}</span>`
+    ? `<span class="sub"><span class="badge back">Returns at level ${r.level}</span> ${variantTag(r.variant)}</span>`
     : "";
 
   const renderNext = (next, needed) => {
     if (!next) {
       $("next").innerHTML = `
-        <div class="label">Próximo renascimento</div>
-        <div class="value">Você chegou ao nível ${MAX_LEVEL}</div>
-        <p class="unlock">Esta versão vai até o nível ${MAX_LEVEL}. Os níveis seguintes chegam na v0.3.0.</p>`;
+        <div class="label">Next rebirth</div>
+        <div class="value">You reached level ${MAX_LEVEL}</div>
+        <p class="unlock">This version goes up to level ${MAX_LEVEL}. Higher levels are coming in v0.3.0.</p>`;
       return;
     }
     const cards = next.droids.map(d => {
       const status = needed.find(n => n.name === d.name);
       const later = status.steps[1];
       const after = later
-        ? `<span class="badge keep">Guarde</span> Pedido de novo no nível ${later.level} ${variantTag(later.variant)}`
-        : `<span class="badge sell">Pode vender depois</span>${returnBadge(status.returnsAt)}`;
+        ? `<span class="badge keep">Keep</span> Required again at level ${later.level} ${variantTag(later.variant)}`
+        : `<span class="badge sell">Can sell afterwards</span>${returnBadge(status.returnsAt)}`;
       return `<div class="card">
         ${variantTag(d.variant)}
         <div class="name">${d.name}</div>
@@ -747,9 +781,9 @@
       </div>`;
     }).join("");
     $("next").innerHTML = `
-      <div class="label">Próximo renascimento: nível ${next.level}</div>
-      <div class="value">${next.credits} créditos</div>
-      ${next.unlock ? `<p class="unlock">Desbloqueia: ${next.unlock}</p>` : ""}
+      <div class="label">Next rebirth: level ${next.level}</div>
+      <div class="value">${next.credits} credits</div>
+      ${next.unlock ? `<p class="unlock">Unlocks: ${next.unlock}</p>` : ""}
       <div class="cards">${cards}</div>`;
   };
 
@@ -763,22 +797,22 @@
     renderNext(next, needed);
 
     const shown = needed.filter(d => d.steps.some(s => matchesRequirement({ name: d.name, variant: s.variant }, filter)));
-    $("need-title").textContent = `Ainda úteis até o nível ${target}: ${plural(shown.length, "droid", "droids")}`;
+    $("need-title").textContent = `Still useful up to level ${target}: ${plural(shown.length, "droid", "droids")}`;
     $("need-rows").innerHTML = shown.map(d => `<tr>
         <td class="name">${d.name}</td>
         <td>${rarityTag(d.name)}</td>
         <td><div class="steps">${d.steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div></td>
         <td>${sellAfter(d)}</td>
-      </tr>`).join("") || emptyRow(4, needed.length ? "Nenhum droid com esses filtros." : "Nenhum droid pendente até o nível alvo.");
+      </tr>`).join("") || emptyRow(4, needed.length ? "No droids match these filters." : "No droids required up to the target level.");
 
     $("sell-warning").hidden = target < MAX_LEVEL;
     const sell = sellable.filter(d => matchesDroid(d.name, filter));
-    $("sell-title").textContent = `Pode vender: ${plural(sell.length, "droid", "droids")}`;
+    $("sell-title").textContent = `Can sell: ${plural(sell.length, "droid", "droids")}`;
     $("sell-rows").innerHTML = sell.map(d => `<tr>
         <td class="name">${d.name}</td>
         <td>${rarityTag(d.name)}</td>
-        <td><span class="badge sell">Pode vender</span>${returnBadge(d.returnsAt)}</td>
-      </tr>`).join("") || emptyRow(3, "Nenhum droid com esses filtros.");
+        <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
+      </tr>`).join("") || emptyRow(3, "No droids match these filters.");
   };
 
   const renderTables = () => {
@@ -788,7 +822,7 @@
     const rows = REBIRTHS.filter(r =>
       (!path || r.path === path) && r.droids.some(d => matchesRequirement(d, filter)));
 
-    $("tables-title").textContent = `${path ? `Caminho ${path}` : "Todos os caminhos"}: ${plural(rows.length, "nível", "níveis")}`;
+    $("tables-title").textContent = `${path ? `Path ${path}` : "All paths"}: ${plural(rows.length, "level", "levels")}`;
     $("tables-rows").innerHTML = rows.map(r => `<tr>
         <td>${r.path}</td>
         <td class="name">${r.level}</td>
@@ -796,7 +830,7 @@
         ${r.droids.map(d => `<td class="${active && matchesRequirement(d, filter) ? "hit" : ""}">
           <strong>${d.name}</strong><span class="sub">${variantTag(d.variant)} <span class="rarity ${DROIDS[d.name].rarity}">${DROIDS[d.name].rarity}</span></span>
         </td>`).join("")}
-      </tr>`).join("") || emptyRow(6, "Nenhum nível com esses filtros.");
+      </tr>`).join("") || emptyRow(6, "No levels match these filters.");
   };
 
   // The target is always above the current level; keep the user's choice when it is still valid.
@@ -810,14 +844,14 @@
   };
 
   // ============ Setup ============
-  const pathOptions = Object.keys(PATHS).map(p => [p, `Caminho ${p}`]);
+  const pathOptions = Object.keys(PATHS).map(p => [p, `Path ${p}`]);
   setOptions($("path"), pathOptions);
-  setOptions($("tables-path"), [[0, "Todos"], ...pathOptions]);
+  setOptions($("tables-path"), [[0, "All"], ...pathOptions]);
   $("tables-path").value = 1;
   setOptions($("level"), Array.from({ length: MAX_LEVEL + 1 }, (_, i) => [i, i]));
   ["calc", "tables"].forEach(prefix => {
-    setOptions($(`${prefix}-rarity`), [["", "Todas"], ...RARITIES.map(r => [r, r])]);
-    setOptions($(`${prefix}-variant`), [["", "Todas"], ...VARIANTS.map(v => [v, v])]);
+    setOptions($(`${prefix}-rarity`), [["", "All"], ...RARITIES.map(r => [r, r])]);
+    setOptions($(`${prefix}-variant`), [["", "All"], ...VARIANTS.map(v => [v, v])]);
     ["name", "rarity", "variant"].forEach(f =>
       $(`${prefix}-${f}`).addEventListener("input", prefix === "calc" ? renderCalc : renderTables));
   });

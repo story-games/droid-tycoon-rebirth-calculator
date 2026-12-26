@@ -1,39 +1,39 @@
-# Fontes e conferência dos dados
+# Data sources and checks
 
-Conferido em 26/12/2026.
+Checked on 2026-12-26.
 
-| Fonte | Versão ou data | Níveis | Uso |
+| Source | Version or date | Levels | Use |
 |---|---|---|---|
-| [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) | v1.43.2, 22/12/2026 | 1 a 55 | Base das tabelas |
-| [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/) | 26/11/2026 | 1 a 40 | Conferência |
-| Imagens "Super Rebirth - Cycle 1 a 6", feitas por fãs | v1.35, 17/10/2026 | 1 a 40 | Conferência; validadas por quem joga |
-| [AllThings.How](https://allthings.how/droid-tycoon-rebirth-requirements/) | 24/12/2026 | 1 a 50 | Regras e amostra das tabelas |
-| [Dilly](https://dillyapp.gg/droidex/rebirths) | 23/12/2026 | 1 a 46 | Descartada: omite droids |
+| [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) | v1.43.2, 2026-12-22 | 1 to 55 | Base of the tables |
+| [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/) | 2026-11-26 | 1 to 40 | Cross-check |
+| Fan-made "Super Rebirth - Cycle 1 to 6" charts | v1.35, 2026-10-17 | 1 to 40 | Cross-check; validated by players |
+| [AllThings.How](https://allthings.how/droid-tycoon-rebirth-requirements/) | 2026-12-24 | 1 to 50 | Rules and a sample of the tables |
+| [Dilly](https://dillyapp.gg/droidex/rebirths) | 2026-12-23 | 1 to 46 | Discarded: it omits droids |
 
-O Tycoon Tools avisa que não será mais atualizado. As imagens foram transcritas e não ficam no repositório.
+Tycoon Tools says it will no longer be updated. The charts were transcribed and are not kept in the repository.
 
-## Resultado
+## Result
 
-As 240 linhas (6 caminhos × 40 níveis) foram comparadas por script, droid e variante:
+All 240 rows (6 paths × 40 levels) were compared by script, droid and variant:
 
-- DubTrackr e Tycoon Tools: **nenhuma diferença**.
-- Imagens e sites: **238 de 240 linhas iguais**.
-- Recompensas dos níveis 12 a 40: imagens e Tycoon Tools iguais.
+- DubTrackr and Tycoon Tools: **no differences**.
+- Charts and sites: **238 of 240 rows match**.
+- Rewards for levels 12 to 40: charts and Tycoon Tools match.
 
-## Divergências
+## Differences
 
-As duas estão no caminho 2. As tabelas usam o valor dos sites, que são mais recentes.
+Both rows are on path 2. The tables use the value from the sites, which are more recent.
 
-| Nível | Droid | Imagens | Sites |
+| Level | Droid | Charts | Sites |
 |---|---|---|---|
 | 3 | BDX EXPLORER | Base | Gold |
 | 4 | BAL-CORE | Base | Gold |
 | 4 | 2BB | Base | Gold |
 
-## A validar no jogo
+## To validate in-game
 
-- [ ] As divergências acima.
-- [x] Uma variante superior à pedida serve (confirmado por quem joga).
-- [x] Um droid de fusão conta como os droids da receita (confirmado por quem joga).
-- [ ] O renascimento comum mantém os droids. As imagens indicam que sim, pois mostram quando vender cada um.
-- [ ] Níveis 41 a 55 (v0.3.0): só o DubTrackr tem todos.
+- [ ] The differences above.
+- [x] A variant higher than the required one works (confirmed by players).
+- [x] A fusion droid counts as the droids in its recipe (confirmed by players).
+- [ ] A normal rebirth keeps your droids. The charts suggest so, since they show when to sell each one.
+- [ ] Levels 41 to 55 (v0.3.0): only DubTrackr has all of them.

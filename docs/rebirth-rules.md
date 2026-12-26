@@ -1,50 +1,50 @@
-# Regras do renascimento
+# Rebirth rules
 
-## Caminhos
+## Paths
 
-- Existem **6 caminhos** (também chamados de ciclos), cada um com a sua lista de droids.
-- Todo mundo começa no caminho 1.
-- Cada **Super Rebirth** leva ao caminho seguinte e volta o nível a 0. Depois do 6, volta ao 1.
-- O Super Rebirth pode ser feito a partir do nível 12.
-- Para descobrir o seu caminho, compare os droids pedidos na estação de Rebirth com as [tabelas](rebirth-tables.md).
+- There are **6 paths** (also called cycles), each with its own list of droids.
+- Everyone starts on path 1.
+- Each **Super Rebirth** moves you to the next path and resets your level to 0. After path 6 you go back to path 1.
+- Super Rebirth is available from level 12.
+- To find your path, compare the droids your Rebirth station asks for with the [tables](rebirth-tables.md).
 
-O custo em créditos e os desbloqueios são iguais em todos os caminhos. Só os droids mudam.
+Credit costs and unlocks are the same on every path. Only the droids change.
 
-## O que cada nível pede
+## What each level requires
 
-Créditos e **3 droids**, cada um em uma variante mínima. Os droids precisam estar na base; constar só no Droidex não basta.
+Credits and **3 droids**, each at a minimum variant. The droids must be in your base; being listed in the Droidex is not enough.
 
-Raridade e variante são coisas diferentes:
+Rarity and variant are different things:
 
-- **Raridade** é fixa por droid: Common, Rare, Epic, Legendary, Mythic.
-- **Variante** é a qualidade, que pode ser melhorada: Base < Gold < Diamond < Rainbow < Beskar < Galactic < Stellar < Kyber.
+- **Rarity** is fixed per droid: Common, Rare, Epic, Legendary, Mythic.
+- **Variant** is the quality, which can be upgraded: Base < Gold < Diamond < Rainbow < Beskar < Galactic < Stellar < Kyber.
 
-A variante pedida é a **mínima**: uma superior também serve.
+The required variant is the **minimum**: a higher one also works.
 
-### Casos especiais
+### Special cases
 
-- **Fusão** (desde a v1.38.0): um droid de fusão na variante pedida, ou superior, conta como cada droid da receita dele. Um X-ONK Galactic cobre um KX Galactic e um GONK Galactic.
-- **Scourge** (desde a v1.36.0): serve no lugar de Gold, Stellar ou Kyber.
-- **Kyber inativo** não conta; é preciso ativá-lo.
+- **Fusion** (since v1.38.0): a fusion droid at the required variant or higher counts as each droid in its recipe. One Galactic X-ONK covers a Galactic KX and a Galactic GONK.
+- **Scourge** (since v1.36.0): works in place of Gold, Stellar or Kyber.
+- **Inactive Kyber** does not count; it must be activated.
 
-## Quando um droid pode ser vendido
+## When a droid can be sold
 
-Depende do **nível alvo**, escolhido pela pessoa: até onde ela pretende ir no caminho atual. Olhe os níveis depois do atual, até o alvo:
+It depends on the **target level** chosen by the player: how far they plan to go on the current path. Look at the levels after the current one, up to the target:
 
-| Situação | O que fazer |
+| Situation | What to do |
 |---|---|
-| O droid não é pedido em nenhum deles | Pode vender |
-| O droid é pedido em algum deles | Guardar até o último nível em que ele aparece, melhorando a variante conforme o pedido |
+| None of them requires the droid | It can be sold |
+| Some of them require the droid | Keep it until the last level that requires it, upgrading the variant as needed |
 
-Se o droid volta a ser pedido **depois** do alvo, ele pode ser vendido, mas a página avisa em qual nível ele volta. Assim a pessoa decide se vale guardar.
+If the droid is required again **after** the target, it can be sold, but the page shows the level where it returns, so the player can decide whether to keep it.
 
-A regra vale só dentro do caminho atual. O Super Rebirth remove os droids da base, segundo as fontes.
+The rule only applies to the current path. According to the sources, Super Rebirth removes the droids from your base.
 
-## Recompensas por nível
+## Rewards per level
 
-Nova Crystals no Super Rebirth, bônus de crédito e bônus de XP são o que se recebe ao fazer o Super Rebirth naquele nível.
+The Super Rebirth Nova Crystals, credit bonus and XP bonus are what you get for doing a Super Rebirth at that level.
 
-| Nível | Desbloqueio | Nova Crystals no rebirth | Nova Crystals no Super Rebirth | Bônus de crédito | Bônus de XP |
+| Level | Unlock | Nova Crystals (rebirth) | Nova Crystals (Super Rebirth) | Credit bonus | XP bonus |
 |---|---|---|---|---|---|
 | 1 | Worker Slot | — | — | — | — |
 | 2 | Astromech Slot · Production Protocol Income Slot | — | — | — | — |
@@ -87,11 +87,11 @@ Nova Crystals no Super Rebirth, bônus de crédito e bônus de XP são o que se 
 | 39 | — | 300 | 497 | +994% | +4970% |
 | 40 | — | 300 | 529 | +1058% | +5290% |
 
-## Custo de melhoria (chips)
+## Upgrade cost (chips)
 
-Valores da imagem de referência (v1.35). Ela não diz se o custo é a partir da Base ou da variante anterior.
+Values from the reference chart (v1.35). It does not say whether the cost is from Base or from the previous variant.
 
-| Variante | Common | Rare | Epic | Legendary | Mythic |
+| Variant | Common | Rare | Epic | Legendary | Mythic |
 |---|---|---|---|---|---|
 | Gold | 10 | 30 | 120 | 400 | 4000 |
 | Diamond | 25 | 60 | 180 | 1200 | 8000 |

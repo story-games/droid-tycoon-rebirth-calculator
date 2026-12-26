@@ -1,20 +1,62 @@
-# Droid Tycoon Rebirth Calcultor
+# Droid Tycoon Rebirth Calculator v0.1.0
 
-Este projeto é uma calculadora feita em HTML para ajudar jogador de Fortnite na ilha Droid Tycoon a entender quais droides são uteis ou não.
+Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
-## Versions
+## Features
 
-### v0.1.0 - MVP
+- **Calculator**: pick your path, current rebirth level and target level to see:
+  - the next rebirth: credits, the 3 required droids and what it unlocks;
+  - every droid still required up to your target level;
+  - the droids you can sell, with a warning when one is required again after your target.
+- **Tables**: the requirements of all 6 paths, levels 1 to 40.
+- **Filters** by droid name, rarity and variant.
 
-- Aba com todas as tabelas de fusões, onde vai mostrar quais droids e raridades precisa para renascer com filtro de nome do droid, raridade e variante
-- O usuario deve ser capaz de informar o seu nivel de renascimento e qual o caminho (isso determinar qual tabela usar)
-- O usuario escolhe o nivel alvo: um droid pode ser vendido quando não é mais pedido até esse nivel
-- Explicações de como usar 
+## How to use
 
-### V0.2.0
+Open `index.html` in your browser. No build or dependencies needed.
 
-Depois da versão inicial, vamos criar uma versão onde teremos um controle de estoque do usuario (podendo salvar algo no localstorage para se manter por sessões), afinal essa pagina vai ficar disponivel diretamente no navegador do usuario. A ideia é que o usuario informe quais droids ele tem, o nivel de renascimento, o caminho dele e o sistema vai dizer se esse droid ele vai ser necessario em qual raridade.
+### English
 
-### V0.3.0
+1. **Path**: if you have never done a Super Rebirth, you are on path 1. Each Super Rebirth moves you to the next path, and after path 6 you go back to path 1. If in doubt, compare the droids your Rebirth station asks for with the **Tables** tab.
+2. **Current rebirth level**: how many rebirths you have done on this path. Use 0 if you have not done any yet.
+3. **Target level**: how far you plan to go before your Super Rebirth. A droid can be sold when it is not required again up to this level.
 
-Entender como funciona os 6 caminhos depois do nivel 40+, pois o material que eu achei vai ate o nivel 40.
+The variant shown is the **minimum**: if the game asks for Gold and you have Diamond, you meet the requirement. A fusion droid counts as the droids in its recipe.
+
+### Português do Brasil
+
+1. **Caminho (Path)**: quem nunca fez Super Rebirth está no caminho 1. Cada Super Rebirth leva ao próximo caminho, e depois do 6 volta ao 1. Na dúvida, compare os droids pedidos na estação de Rebirth com a aba **Tables**.
+2. **Nível atual (Current rebirth level)**: quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.
+3. **Nível alvo (Target level)**: até onde você pretende ir antes do Super Rebirth. Um droid pode ser vendido quando não é mais pedido até esse nível.
+
+A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, você cumpre o requisito. Um droid de fusão conta como os droids da receita dele.
+
+## Roadmap
+
+| Version | Scope | Status |
+|---|---|---|
+| v0.1.0 | Calculator, tables for the 6 paths up to level 40, filters and target level | Current |
+| v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Planned |
+| v0.3.0 | Levels above 40 | Planned |
+
+## Structure
+
+- `index.html`: single page (HTML + CSS + vanilla JS).
+- `docs/`: rules, tables, data sources and scope ([start here](docs/README.md)).
+
+## Data
+
+Based on [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) (v1.43.2) and cross-checked with [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/) and fan-made charts. Three values on path 2 are still to be checked in-game: see [docs/data-sources.md](docs/data-sources.md).
+
+## Credits
+
+Made by **hckoalla** at **Story Games**.
+
+- [Discord](https://www.storygames.com.br/p/discord.html)
+- [Facebook](https://www.facebook.com/storydevgames/)
+- [Instagram](https://www.instagram.com/storydevgames/)
+- [X](https://x.com/storydevgames)
+- [itch.io](https://storydevgames.itch.io/)
+- [Website](https://www.storygames.com.br/)
+
+Fan-made tool. Not affiliated with Epic Games, Lucasfilm or Disney. Fortnite and Star Wars are trademarks of their respective owners.

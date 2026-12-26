@@ -1,31 +1,32 @@
-# Escopo da v0.1.0 (MVP)
+# v0.1.0 scope (MVP)
 
-Uma página única (`index.html`) que responde: **"o que eu preciso para renascer, e quais droids ainda vão ser úteis?"**
+A single page (`index.html`) that answers: **"what do I need to rebirth, and which droids will still be useful?"**
 
-## Entrada
+## Input
 
-- **Caminho**: 1 a 6.
-- **Nível de renascimento atual**: 0 a 40.
-- **Nível alvo**: até onde a pessoa pretende ir neste caminho, no máximo 40. Define o que ainda é útil e o que pode ser vendido.
+- **Path**: 1 to 6.
+- **Current rebirth level**: 0 to 40.
+- **Target level**: how far the player plans to go on this path, 40 at most. It decides what is still useful and what can be sold.
 
-## Tela
+## Screen
 
-1. **Próximo renascimento**, em destaque: créditos, os 3 droids com a variante mínima e o que é desbloqueado.
-2. **O que ainda será pedido** até o nível alvo, com filtro por nome do droid, raridade e variante.
-3. **O que pode ser vendido**: droids que não são mais pedidos até o nível alvo (regra em [rebirth-rules.md](rebirth-rules.md#quando-um-droid-pode-ser-vendido)).
-4. **Tabelas completas** dos 6 caminhos, com os mesmos filtros.
-5. **Como usar**: explicação curta, incluindo como descobrir o próprio caminho.
+1. **Next rebirth**, highlighted: credits, the 3 droids with their minimum variant and what it unlocks.
+2. **What is still required** up to the target level, filtered by droid name, rarity and variant.
+3. **What can be sold**: droids not required again up to the target level (rule in [rebirth-rules.md](rebirth-rules.md#when-a-droid-can-be-sold)).
+4. **Full tables** for the 6 paths, with the same filters.
+5. **How to use**: a short guide in English and Brazilian Portuguese, including how to find your path.
 
-No nível 40 não há próximo renascimento a mostrar nesta versão. A página deve dizer isso, e não que o jogo acabou.
+At level 40 there is no next rebirth to show in this version. The page must say so, instead of implying the game is over.
 
-## Fora do MVP
+## Out of the MVP
 
-| Versão | O que entra |
+| Version | What it adds |
 |---|---|
-| v0.2.0 | Estoque de droids da pessoa, salvo no `localStorage` |
-| v0.3.0 | Níveis acima de 40 |
+| v0.2.0 | The player's droid inventory, saved in `localStorage` |
+| v0.3.0 | Levels above 40 |
 
-## Decisões
+## Decisions
 
-- O filtro é duplo: raridade (Common a Mythic) e variante (Base a Kyber), porque são conceitos diferentes no jogo.
-- "Pode vender" depende do nível alvo escolhido, e não de um limite fixo.
+- There are two filters, rarity (Common to Mythic) and variant (Base to Kyber), because they are different concepts in the game.
+- "Can sell" depends on the chosen target level, not on a fixed limit.
+- The project is in English by default. Only "How to use" also has a Brazilian Portuguese version.

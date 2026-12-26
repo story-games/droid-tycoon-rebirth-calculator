@@ -1,10 +1,10 @@
-# Documentação
+# Documentation
 
-Calculadora de renascimento (rebirth) da ilha Droid Tycoon, do Fortnite.
+Rebirth calculator for the Fortnite island Droid Tycoon.
 
-| Documento | Conteúdo |
+| Document | Content |
 |---|---|
-| [mvp.md](mvp.md) | O que a v0.1.0 faz e o que fica para depois |
-| [rebirth-rules.md](rebirth-rules.md) | Como o renascimento funciona: caminhos, variantes, venda, recompensas |
-| [rebirth-tables.md](rebirth-tables.md) | Droids pedidos em cada nível, nos 6 caminhos (1 a 40) |
-| [data-sources.md](data-sources.md) | De onde vêm os dados, como foram conferidos e o que falta validar |
+| [mvp.md](mvp.md) | What v0.1.0 does and what comes later |
+| [rebirth-rules.md](rebirth-rules.md) | How rebirth works: paths, variants, selling, rewards |
+| [rebirth-tables.md](rebirth-tables.md) | Droids required at each level on the 6 paths (1 to 40) |
+| [data-sources.md](data-sources.md) | Where the data comes from, how it was checked and what is left to validate |

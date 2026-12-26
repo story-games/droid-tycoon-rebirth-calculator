@@ -1,14 +1,14 @@
-# Tabelas de renascimento (níveis 1 a 40)
+# Rebirth tables (levels 1 to 40)
 
-Droids e variante **mínima** de cada nível, por caminho. O nível é o que se alcança: a linha 10 é o renascimento 9 → 10.
+Droids and **minimum** variant for each level, by path. The level is the one you reach: row 10 is the 9 → 10 rebirth.
 
-As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferência, em [data-sources.md](data-sources.md).
+See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](data-sources.md) for the sources and checks.
 
-> ⚠️ Linhas com divergência entre as fontes, a conferir no jogo.
+> ⚠️ Values the sources disagree on, still to be checked in-game.
 
-## Caminho 1
+## Path 1
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | CB (Base) | PIT (Base) | DRK-1 PROBE (Base) |
 | 2 | 150K | BDX EXPLORER (Base) | 2BB (Base) | BAL-CORE (Base) |
@@ -51,9 +51,9 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | R7 (Kyber) | PROTO-ROLLER (Kyber) | IG (Kyber) |
 | 40 | 15Qa | SNOW MOUSE (Kyber) | DRFT-R (Kyber) | CYCLENS (Kyber) |
 
-## Caminho 2
+## Path 2
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | ID10 (Base) | MOUSE (Base) | GONK (Base) |
 | 2 | 150K | ROLL-R (Base) | SENATE HOVERCAM (Base) | NAV-EX (Base) |
@@ -96,9 +96,9 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | MECHA-DROID (Kyber) | CYCLO-GRAV (Kyber) | KX (Kyber) |
 | 40 | 15Qa | RIC (Kyber) | LOADLIFTER (Kyber) | LEP (Kyber) |
 
-## Caminho 3
+## Path 3
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | MOUSE (Base) | PIT (Base) | GONK (Base) |
 | 2 | 150K | R3 (Base) | 2BB (Base) | SENATE HOVERCAM (Base) |
@@ -141,9 +141,9 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | MONO-WLKR (Kyber) | BB9 (Kyber) | RIC-1200 (Kyber) |
 | 40 | 15Qa | MO-TRAK (Kyber) | TRI-TEK (Kyber) | IG (Kyber) |
 
-## Caminho 4
+## Path 4
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | ID10 (Base) | PIT (Base) | DRK-1 PROBE (Base) |
 | 2 | 150K | R3 (Base) | 2BB (Base) | SENATE HOVERCAM (Base) |
@@ -186,9 +186,9 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | PROTO-ROLLER (Kyber) | B2-RP (Kyber) | SNOW MOUSE (Kyber) |
 | 40 | 15Qa | DRFT-R (Kyber) | CYCLENS (Kyber) | KX (Kyber) |
 
-## Caminho 5
+## Path 5
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | ID10 (Base) | MOUSE (Base) | GONK (Base) |
 | 2 | 150K | 2BB (Base) | IMPERIAL PROBE (Gold) | ROLL-R (Base) |
@@ -231,9 +231,9 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | CYCLO-GRAV (Kyber) | OPTI-STRK (Kyber) | RIC (Kyber) |
 | 40 | 15Qa | LOADLIFTER (Kyber) | LEP (Kyber) | RIC-1200 (Kyber) |
 
-## Caminho 6
+## Path 6
 
-| Nível | Créditos | Droid 1 | Droid 2 | Droid 3 |
+| Level | Credits | Droid 1 | Droid 2 | Droid 3 |
 |---|---|---|---|---|
 | 1 | 10K | GONK (Base) | MOUSE (Base) | ID10 (Base) |
 | 2 | 150K | PIT (Base) | EG-58 (Base) | 2BB (Base) |
@@ -276,11 +276,11 @@ As regras estão em [rebirth-rules.md](rebirth-rules.md); as fontes e a conferê
 | 39 | 8Qa | JO9-4MN (Kyber) | CYCLO-GRAV (Kyber) | TRI-TEK (Kyber) |
 | 40 | 15Qa | PLNK (Kyber) | ECG (Kyber) | DRFT-R (Kyber) |
 
-## Droids pedidos
+## Required droids
 
-São 69 droids distintos até o nível 40.
+69 different droids are required up to level 40.
 
-| Raridade | Tipo | Droids |
+| Rarity | Type | Droids |
 |---|---|---|
 | Common | Astromech | CB, R3, R5, R8 |
 | Common | Battle | B1 BATTLE, DRK-1 PROBE, ID10, IMPERIAL PROBE |
