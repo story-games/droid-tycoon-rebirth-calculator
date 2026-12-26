@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droid Tycoon Rebirth Calculator v0.1.0</title>
+<style>
+  :root {
+    --bg: #f4f5fb;
+    --card: #ffffff;
+    --header: #4a5a8c;
+    --accent: #dfe3fa;
+    --text: #1d2233;
+    --muted: #5c6380;
+    --common: #5b6270;
+    --rare: #2563eb;
+    --epic: #9333ea;
+    --legendary: #b45309;
+    --mythic: #dc2626;
+    --sell: #166534;
+    --sell-bg: #dcfce7;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+    --shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  h2 { font-size: 1.15rem; color: var(--header); margin: 28px 0 4px; }
+  .version { font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .subtitle { margin: 0 0 20px; color: var(--muted); font-style: italic; }
+  .hint { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--header); margin-bottom: 20px; }
+  .tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background: var(--accent);
+    color: var(--header);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--header); color: #fff; }
+
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: end;
+    background: var(--card);
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .inputs.four { grid-template-columns: repeat(4, 1fr); }
+  .inputs.filters { margin: 12px 0; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .85rem; color: var(--header); min-width: 0; }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: #fff;
+  }
+  :is(input, select):focus { outline: none; border-color: var(--header); }
+  :is(button, a):focus-visible { outline: 3px solid var(--rare); outline-offset: 2px; }
+
+  .next { margin-top: 20px; padding: 20px; border-radius: 10px; background: var(--accent); }
+  .next .label { font-size: .8rem; font-weight: 700; color: var(--header); text-transform: uppercase; letter-spacing: .05em; }
+  .next .value { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
+  .next .unlock { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .card { background: var(--card); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); }
+  .card .name { font-size: 1.1rem; font-weight: 800; margin: 8px 0 2px; }
+  .card .meta { font-size: .85rem; }
+  .card .after { margin-top: 10px; font-size: .85rem; }
+
+  .variant {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(0,0,0,.15);
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .variant.Base { background: #e5e7eb; color: #1f2937; }
+  .variant.Gold { background: #fde047; color: #422006; }
+  .variant.Diamond { background: #a5e8ff; color: #083344; }
+  .variant.Rainbow { background: linear-gradient(90deg, #fecaca, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff); color: #1f2937; }
+  .variant.Beskar { background: #9ca3af; color: #111827; }
+  .variant.Galactic { background: #5b21b6; color: #fff; }
+  .variant.Stellar { background: #c2410c; color: #fff; }
+  .variant.Kyber { background: #f8fafc; color: #0f172a; border: 2px solid #64748b; }
+
+  .rarity { font-weight: 700; }
+  .rarity.Common { color: var(--common); }
+  .rarity.Rare { color: var(--rare); }
+  .rarity.Epic { color: var(--epic); }
+  .rarity.Legendary { color: var(--legendary); }
+  .rarity.Mythic { color: var(--mythic); }
+
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: .8rem; font-weight: 700; }
+  .badge.sell { background: var(--sell-bg); color: var(--sell); }
+  .badge.back { background: var(--warn-bg); color: var(--warn); }
+  .badge.keep { background: var(--accent); color: var(--header); }
+
+  .table-wrap { overflow-x: auto; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: var(--header); color: #fff; padding: 10px; font-size: .85rem; text-align: left; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--accent); font-size: .9rem; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.name { font-weight: 700; }
+  td.hit { background: #fef9c3; }
+  td.empty { text-align: center; color: var(--muted); padding: 24px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .step { white-space: nowrap; }
+  .sub { display: block; margin-top: 4px; }
+
+  .text { background: var(--card); padding: 12px 24px 20px; border-radius: 10px; box-shadow: var(--shadow); line-height: 1.5; }
+  .text + .text { margin-top: 20px; }
+  .text h2 { margin-top: 16px; }
+  .text h3 { margin: 18px 0 4px; font-size: 1rem; }
+  .text li { margin-bottom: 6px; }
+  .text a { color: var(--header); font-weight: 600; }
+  .social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .social a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--header); color: #fff; text-decoration: none; }
+  .social a:hover { opacity: .9; }
+  .disclaimer { margin-top: 20px; color: var(--muted); font-size: .8rem; }
+
+  @media (max-width: 640px) {
+    .inputs, .inputs.four, .cards { grid-template-columns: 1fr; }
+    .tab { padding: 10px 12px; font-size: .9rem; }
+    .need th:nth-child(2), .need td:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.0</span></h1>
+  <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
+
+  <nav class="tabs">
+    <button class="tab active" type="button" data-tab="calc">Calculator</button>
+    <button class="tab" type="button" data-tab="tables">Tables</button>
+    <button class="tab" type="button" data-tab="help">How to use</button>
+    <button class="tab" type="button" data-tab="credits">Credits</button>
+  </nav>
+
+  <!-- ===================== CALCULATOR ===================== -->
+  <section class="panel" id="panel-calc">
+    <section class="inputs">
+      <label>Path <select id="path"></select></label>
+      <label>Current rebirth level <select id="level"></select></label>
+      <label>Target level <select id="target"></select></label>
+    </section>
+
+    <section class="next" id="next" aria-live="polite"></section>
+
+    <section class="inputs filters">
+      <label>Droid name <input id="calc-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Rarity <select id="calc-rarity"></select></label>
+      <label>Variant <select id="calc-variant"></select></label>
+    </section>
+
+    <h2 id="need-title"></h2>
+    <p class="hint">Variants are the minimum: a higher one also works.</p>
+    <div class="table-wrap">
+      <table class="need">
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Required at levels</th><th>When to sell</th></tr></thead>
+        <tbody id="need-rows"></tbody>
+      </table>
+    </div>
+
+    <h2 id="sell-title"></h2>
+    <p class="hint">Not required between your current level and your target level on this path. The variant filter does not apply here.</p>
+    <p class="hint" id="sell-warning"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell yet.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Status</th></tr></thead>
+        <tbody id="sell-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== TABLES ===================== -->
+  <section class="panel" id="panel-tables" hidden>
+    <section class="inputs four">
+      <label>Path <select id="tables-path"></select></label>
+      <label>Droid name <input id="tables-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Rarity <select id="tables-rarity"></select></label>
+      <label>Variant <select id="tables-variant"></select></label>
+    </section>
+    <h2 id="tables-title"></h2>
+    <p class="hint">With a filter on, matching droids are highlighted.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Path</th><th>Level</th><th>Credits</th><th>Droid 1</th><th>Droid 2</th><th>Droid 3</th></tr></thead>
+        <tbody id="tables-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== HOW TO USE (English, then pt-BR) ===================== -->
+  <section class="panel" id="panel-help" hidden>
+    <section class="text">
+      <h2>How to use</h2>
+      <h3>Step by step</h3>
+      <ol>
+        <li><strong>Path:</strong> if you have never done a Super Rebirth, you are on path 1. Each Super Rebirth moves you to the next path, and after path 6 you go back to path 1. If in doubt, compare the droids your Rebirth station asks for with the Tables tab.</li>
+        <li><strong>Current rebirth level:</strong> how many rebirths you have done on this path. If you have not done any yet, use 0.</li>
+        <li><strong>Target level:</strong> how far you plan to go before your Super Rebirth. It decides which droids are still useful.</li>
+      </ol>
+
+      <h3>Rarity and variant</h3>
+      <ul>
+        <li><strong>Rarity</strong> is fixed for each droid: Common, Rare, Epic, Legendary and Mythic.</li>
+        <li><strong>Variant</strong> is the quality, which you can upgrade: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar and Kyber, from lowest to highest.</li>
+        <li>The variant shown is the <strong>minimum</strong>. If the game asks for Gold and you have Diamond, you meet the requirement.</li>
+      </ul>
+
+      <h3>Can I sell it?</h3>
+      <ul>
+        <li><span class="badge sell">Can sell</span> The droid is not required again up to your target level.</li>
+        <li><span class="badge back">Returns at level X</span> You can sell it, but it is required again after your target. If you may go further, keep it.</li>
+        <li>This version goes up to level 40. Some droids are required again after that.</li>
+      </ul>
+
+      <h3>Good to know</h3>
+      <ul>
+        <li>A <strong>fusion</strong> droid counts as the droids in its recipe, at the required variant or higher. Check this before selling one.</li>
+        <li>The required droids must be in your base.</li>
+        <li>An inactive Kyber does not count: you need to activate it.</li>
+      </ul>
+    </section>
+
+    <section class="text" lang="pt-BR">
+      <h2>Como usar (português do Brasil)</h2>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><strong>Caminho (Path):</strong> quem nunca fez Super Rebirth está no caminho 1. Cada Super Rebirth leva ao próximo, e depois do 6 volta ao 1. Na dúvida, compare os droids pedidos na estação de Rebirth com a aba Tables.</li>
+        <li><strong>Nível atual (Current rebirth level):</strong> quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.</li>
+        <li><strong>Nível alvo (Target level):</strong> até onde você pretende ir antes do Super Rebirth. É ele que define o que ainda é útil.</li>
+      </ol>
+
+      <h3>Raridade e variante</h3>
+      <ul>
+        <li><strong>Raridade</strong> é fixa em cada droid: Common, Rare, Epic, Legendary e Mythic.</li>
+        <li><strong>Variante</strong> é a qualidade, que você melhora: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar e Kyber, da menor para a maior.</li>
+        <li>A variante pedida é a <strong>mínima</strong>. Se o jogo pede Gold e você tem Diamond, você cumpre o requisito.</li>
+      </ul>
+
+      <h3>Posso vender?</h3>
+      <ul>
+        <li><span class="badge sell">Can sell</span> (pode vender) O droid não é mais pedido até o seu nível alvo.</li>
+        <li><span class="badge back">Returns at level X</span> (volta no nível X) Dá para vender, mas ele volta a ser pedido depois do alvo. Se você pensa em ir além, guarde.</li>
+        <li>Esta versão vai até o nível 40. Alguns droids voltam a ser pedidos depois dele.</li>
+      </ul>
+
+      <h3>Bom saber</h3>
+      <ul>
+        <li>Um droid de <strong>fusão</strong> conta como os droids da receita dele, na variante pedida ou superior. Confira isso antes de vender um.</li>
+        <li>Os droids pedidos precisam estar na sua base.</li>
+        <li>Um Kyber inativo não conta: é preciso ativá-lo.</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ===================== CREDITS ===================== -->
+  <section class="panel" id="panel-credits" hidden>
+    <section class="text">
+      <h2>Credits</h2>
+      <p>Made by <strong>hckoalla</strong> at <strong>Story Games</strong>.</p>
+      <p>
+        Data:
+        <a href="https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/" target="_blank" rel="noopener">DubTrackr</a> (v1.43.2),
+        cross-checked with
+        <a href="https://tycoon-tools.com/droid-tycoon/rebirth-requirements/" target="_blank" rel="noopener">Tycoon Tools</a>
+        and fan-made charts.
+      </p>
+      <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): Base or Gold. This page uses Gold.</p>
+
+      <h2>Follow Story Games</h2>
+      <ul class="social">
+        <li><a href="https://www.storygames.com.br/p/discord.html" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="https://www.facebook.com/storydevgames/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/storydevgames/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://x.com/storydevgames" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://storydevgames.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+        <li><a href="https://www.storygames.com.br/" target="_blank" rel="noopener">Website</a></li>
+      </ul>
+      <p class="disclaimer">Fan-made tool. Not affiliated with Epic Games, Lucasfilm or Disney. Fortnite and Star Wars are trademarks of their respective owners.</p>
+    </section>
+  </section>
+
+  <datalist id="droids"></datalist>
+</main>
+
+<script>
+  // ============ Data (single source of truth) — see docs/data-sources.md ============
+  const RARITIES = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
+  const VARIANTS = ["Base", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"]; // low → high
+
+  // Same for every path. Index 0 = rebirth level 1.
+  const LEVELS = [
+    { credits: "10K", unlock: "Worker Slot" },
+    { credits: "150K", unlock: "Astromech Slot · Production Protocol Income Slot" },
+    { credits: "975K", unlock: "Battle Slot" },
+    { credits: "2.95M", unlock: "Worker Slot" },
+    { credits: "5.35M", unlock: "Astromech Slot" },
+    { credits: "9.85M", unlock: "Battle Slot · Shipyard Protocol Income Slot" },
+    { credits: "14.5M", unlock: "Worker Slot" },
+    { credits: "36M", unlock: "Astromech Slot" },
+    { credits: "89M", unlock: "Battle Slot" },
+    { credits: "220M", unlock: "Worker Slot · Firing Range Protocol Income Slot" },
+    { credits: "550M", unlock: "Astromech Slot" },
+    { credits: "1.36B", unlock: "Worker Slot" },
+    { credits: "3.4B", unlock: "Astromech Slot" },
+    { credits: "8.45B", unlock: "Worker Slot · Production Protocol Crafting Slot" },
+    { credits: "21B", unlock: "Astromech Slot" },
+    { credits: "52B", unlock: "Worker Slot" },
+    { credits: "130B", unlock: "Lounge Slot · Battle Slot" },
+    { credits: "325B", unlock: "Lounge Slot · Battle Slot · Shipyard Protocol Crafting Slot" },
+    { credits: "810B", unlock: "Lounge Slot · Battle Slot" },
+    { credits: "2T", unlock: "Lounge Slot · Battle Slot" },
+    { credits: "3T", unlock: "Battle Slot" },
+    { credits: "4.50T", unlock: "Battle Slot · Firing Range Protocol Crafting Slot" },
+    { credits: "6T", unlock: "" },
+    { credits: "9T", unlock: "" },
+    { credits: "13.50T", unlock: "" },
+    { credits: "21T", unlock: "" },
+    { credits: "32T", unlock: "" },
+    { credits: "45T", unlock: "" },
+    { credits: "68T", unlock: "" },
+    { credits: "100T", unlock: "" },
+    { credits: "150T", unlock: "" },
+    { credits: "230T", unlock: "" },
+    { credits: "345T", unlock: "" },
+    { credits: "520T", unlock: "" },
+    { credits: "778T", unlock: "" },
+    { credits: "1.2Qa", unlock: "" },
+    { credits: "2.5Qa", unlock: "" },
+    { credits: "4.5Qa", unlock: "" },
+    { credits: "8Qa", unlock: "" },
+    { credits: "15Qa", unlock: "" },
+  ];
+
+  const DROIDS = {
+    "B1 BATTLE": { rarity: "Common", type: "Battle" },
+    "CB": { rarity: "Common", type: "Astromech" },
+    "DRK-1 PROBE": { rarity: "Common", type: "Battle" },
+    "GONK": { rarity: "Common", type: "Worker" },
+    "ID10": { rarity: "Common", type: "Battle" },
+    "IMPERIAL PROBE": { rarity: "Common", type: "Battle" },
+    "MOUSE": { rarity: "Common", type: "Worker" },
+    "PIT": { rarity: "Common", type: "Worker" },
+    "R3": { rarity: "Common", type: "Astromech" },
+    "R5": { rarity: "Common", type: "Astromech" },
+    "R8": { rarity: "Common", type: "Astromech" },
+    "2BB": { rarity: "Rare", type: "Astromech" },
+    "A-LT": { rarity: "Rare", type: "Astromech" },
+    "ARG": { rarity: "Rare", type: "Worker" },
+    "B-U4D": { rarity: "Rare", type: "Worker" },
+    "B1 SECURITY": { rarity: "Rare", type: "Battle" },
+    "BAL-CORE": { rarity: "Rare", type: "Worker" },
+    "BDX EXPLORER": { rarity: "Rare", type: "Worker" },
+    "EG-58": { rarity: "Rare", type: "Worker" },
+    "HOV-R": { rarity: "Rare", type: "Battle" },
+    "NAV-EX": { rarity: "Rare", type: "Battle" },
+    "R4": { rarity: "Rare", type: "Astromech" },
+    "R9": { rarity: "Rare", type: "Astromech" },
+    "ROLL-R": { rarity: "Rare", type: "Worker" },
+    "SENATE HOVERCAM": { rarity: "Rare", type: "Worker" },
+    "VECT-ARM": { rarity: "Rare", type: "Battle" },
+    "AMP WALKER": { rarity: "Epic", type: "Worker" },
+    "B1 HEAVY": { rarity: "Epic", type: "Battle" },
+    "B2 HEAVY": { rarity: "Epic", type: "Battle" },
+    "B2 SUPER": { rarity: "Epic", type: "Battle" },
+    "BB": { rarity: "Epic", type: "Astromech" },
+    "EGL": { rarity: "Epic", type: "Worker" },
+    "GROUNDMECH": { rarity: "Epic", type: "Worker" },
+    "GUNRUNNER": { rarity: "Epic", type: "Worker" },
+    "HAUL-R": { rarity: "Epic", type: "Battle" },
+    "KT": { rarity: "Epic", type: "Worker" },
+    "LNG-SHOT": { rarity: "Epic", type: "Battle" },
+    "LO": { rarity: "Epic", type: "Worker" },
+    "MPH": { rarity: "Epic", type: "Astromech" },
+    "OPTI-POD": { rarity: "Epic", type: "Worker" },
+    "ORB-WALKER": { rarity: "Epic", type: "Astromech" },
+    "R2": { rarity: "Epic", type: "Astromech" },
+    "R6": { rarity: "Epic", type: "Astromech" },
+    "SEN-TRI": { rarity: "Epic", type: "Worker" },
+    "STRIKE-ORB": { rarity: "Epic", type: "Battle" },
+    "TRAK-R": { rarity: "Epic", type: "Astromech" },
+    "UTIL-TEC": { rarity: "Epic", type: "Astromech" },
+    "B2-RP": { rarity: "Legendary", type: "Battle" },
+    "BB9": { rarity: "Legendary", type: "Astromech" },
+    "CYCLO-GRAV": { rarity: "Legendary", type: "Battle" },
+    "JO9-4MN": { rarity: "Legendary", type: "Worker" },
+    "MECHA-DROID": { rarity: "Legendary", type: "Worker" },
+    "MONO-WLKR": { rarity: "Legendary", type: "Worker" },
+    "OPTI-STRK": { rarity: "Legendary", type: "Battle" },
+    "PLNK": { rarity: "Legendary", type: "Worker" },
+    "PROTO-ROLLER": { rarity: "Legendary", type: "Worker" },
+    "R7": { rarity: "Legendary", type: "Astromech" },
+    "CYCLENS": { rarity: "Mythic", type: "Astromech" },
+    "DRFT-R": { rarity: "Mythic", type: "Astromech" },
+    "ECG": { rarity: "Mythic", type: "Astromech" },
+    "IG": { rarity: "Mythic", type: "Battle" },
+    "KX": { rarity: "Mythic", type: "Battle" },
+    "LEP": { rarity: "Mythic", type: "Worker" },
+    "LOADLIFTER": { rarity: "Mythic", type: "Worker" },
+    "MO-TRAK": { rarity: "Mythic", type: "Astromech" },
+    "RIC": { rarity: "Mythic", type: "Worker" },
+    "RIC-1200": { rarity: "Mythic", type: "Worker" },
+    "SNOW MOUSE": { rarity: "Mythic", type: "Worker" },
+    "TRI-TEK": { rarity: "Mythic", type: "Astromech" },
+  };
+
+  // One line per rebirth level (first line = level 1): "<droid> <minimum variant>".
+  const PATHS = {
+    1: [
+      "CB Base, PIT Base, DRK-1 PROBE Base",
+      "BDX EXPLORER Base, 2BB Base, BAL-CORE Base",
+      "A-LT Base, B-U4D Base, R9 Gold",
+      "ARG Gold, B1 SECURITY Gold, GROUNDMECH Base",
+      "B-U4D Gold, HOV-R Gold, R9 Diamond",
+      "A-LT Diamond, ARG Diamond, GROUNDMECH Gold",
+      "B-U4D Diamond, B1 SECURITY Diamond, BB Gold",
+      "HOV-R Diamond, LO Gold, UTIL-TEC Gold",
+      "TRAK-R Gold, R6 Gold, GROUNDMECH Rainbow",
+      "STRIKE-ORB Gold, HAUL-R Rainbow, LO Rainbow",
+      "AMP WALKER Rainbow, B1 HEAVY Rainbow, BB9 Base",
+      "PROTO-ROLLER Gold, MECHA-DROID Base, MONO-WLKR Base",
+      "R7 Base, CYCLO-GRAV Base, B2-RP Base",
+      "OPTI-STRK Base, MONO-WLKR Gold, MECHA-DROID Gold",
+      "B2-RP Gold, BB9 Gold, R7 Gold",
+      "OPTI-STRK Gold, MONO-WLKR Diamond, PROTO-ROLLER Diamond",
+      "B2-RP Diamond, CYCLO-GRAV Diamond, MECHA-DROID Diamond",
+      "BB9 Diamond, R7 Diamond, MONO-WLKR Rainbow",
+      "B2-RP Rainbow, CYCLO-GRAV Rainbow, PROTO-ROLLER Rainbow",
+      "R7 Rainbow, OPTI-STRK Rainbow, MECHA-DROID Rainbow",
+      "BB Beskar, ORB-WALKER Beskar, GROUNDMECH Beskar",
+      "AMP WALKER Beskar, B1 HEAVY Beskar, PROTO-ROLLER Beskar",
+      "OPTI-STRK Beskar, MONO-WLKR Beskar, R7 Beskar",
+      "BB9 Beskar, CYCLO-GRAV Beskar, MO-TRAK Base",
+      "B2-RP Beskar, IG Base, DRFT-R Gold",
+      "CYCLENS Gold, LOADLIFTER Diamond, RIC-1200 Rainbow",
+      "KX Diamond, TRI-TEK Rainbow, SNOW MOUSE Beskar",
+      "MO-TRAK Rainbow, DRFT-R Beskar, PROTO-ROLLER Galactic",
+      "IG Beskar, MONO-WLKR Galactic, MECHA-DROID Galactic",
+      "B2-RP Galactic, CYCLENS Beskar, LOADLIFTER Galactic",
+      "SEN-TRI Stellar, PROTO-ROLLER Beskar, KX Beskar",
+      "ORB-WALKER Galactic, OPTI-POD Galactic, RIC Beskar",
+      "B1 HEAVY Stellar, CYCLO-GRAV Galactic, DRFT-R Galactic",
+      "GROUNDMECH Stellar, BB Stellar, CYCLENS Galactic",
+      "BB9 Stellar, IG Stellar, SNOW MOUSE Stellar",
+      "BDX EXPLORER Kyber, 2BB Kyber, A-LT Kyber",
+      "B1 HEAVY Kyber, GROUNDMECH Kyber, BB Kyber",
+      "R2 Kyber, R6 Kyber, BB9 Kyber",
+      "R7 Kyber, PROTO-ROLLER Kyber, IG Kyber",
+      "SNOW MOUSE Kyber, DRFT-R Kyber, CYCLENS Kyber",
+    ],
+    2: [
+      "ID10 Base, MOUSE Base, GONK Base",
+      "ROLL-R Base, SENATE HOVERCAM Base, NAV-EX Base",
+      "R4 Base, VECT-ARM Base, BDX EXPLORER Gold",
+      "2BB Gold, BAL-CORE Gold, ORB-WALKER Base",
+      "R4 Gold, VECT-ARM Gold, NAV-EX Gold",
+      "GUNRUNNER Base, 2BB Diamond, BAL-CORE Diamond",
+      "ROLL-R Diamond, BDX EXPLORER Diamond, R2 Gold",
+      "R4 Diamond, B2 SUPER Gold, GUNRUNNER Gold",
+      "NAV-EX Rainbow, STRIKE-ORB Gold, AMP WALKER Gold",
+      "VECT-ARM Rainbow, R2 Diamond, B2 SUPER Diamond",
+      "STRIKE-ORB Diamond, B2 HEAVY Diamond, BAL-CORE Rainbow",
+      "ORB-WALKER Rainbow, R2 Rainbow, BB9 Base",
+      "B2 SUPER Rainbow, MECHA-DROID Base, PROTO-ROLLER Base",
+      "B2 HEAVY Rainbow, B2-RP Base, R7 Gold",
+      "STRIKE-ORB Rainbow, BB9 Gold, PROTO-ROLLER Gold",
+      "AMP WALKER Rainbow, MECHA-DROID Gold, B2-RP Diamond",
+      "OPTI-POD Rainbow, MONO-WLKR Gold, R7 Diamond",
+      "UTIL-TEC Rainbow, BB9 Diamond, PROTO-ROLLER Diamond",
+      "MECHA-DROID Diamond, R7 Rainbow, B2-RP Rainbow",
+      "MONO-WLKR Rainbow, OPTI-STRK Rainbow, CYCLO-GRAV Rainbow",
+      "LO Beskar, R6 Beskar, HAUL-R Beskar",
+      "SEN-TRI Beskar, STRIKE-ORB Beskar, PROTO-ROLLER Beskar",
+      "BB9 Beskar, CYCLO-GRAV Beskar, B2-RP Beskar",
+      "OPTI-STRK Beskar, B2-RP Beskar, SNOW MOUSE Base",
+      "MONO-WLKR Beskar, TRI-TEK Gold, RIC-1200 Base",
+      "KX Gold, DRFT-R Diamond, IG Rainbow",
+      "LEP Diamond, LOADLIFTER Rainbow, MO-TRAK Beskar",
+      "SNOW MOUSE Rainbow, TRI-TEK Beskar, MECHA-DROID Galactic",
+      "RIC Beskar, CYCLO-GRAV Galactic, R7 Galactic",
+      "OPTI-STRK Galactic, KX Beskar, DRFT-R Galactic",
+      "B2 SUPER Stellar, B2-RP Beskar, LOADLIFTER Beskar",
+      "GUNRUNNER Galactic, B1 HEAVY Galactic, LEP Beskar",
+      "R2 Stellar, OPTI-STRK Galactic, KX Galactic",
+      "R6 Stellar, LO Stellar, RIC Galactic",
+      "R7 Stellar, DRFT-R Stellar, CYCLENS Stellar",
+      "B1 SECURITY Kyber, R4 Kyber, R9 Kyber",
+      "LO Kyber, TRAK-R Kyber, ORB-WALKER Kyber",
+      "B2 SUPER Kyber, B2 HEAVY Kyber, B2-RP Kyber",
+      "MECHA-DROID Kyber, CYCLO-GRAV Kyber, KX Kyber",
+      "RIC Kyber, LOADLIFTER Kyber, LEP Kyber",
+    ],
+    3: [
+      "MOUSE Base, PIT Base, GONK Base",
+      "R3 Base, 2BB Base, SENATE HOVERCAM Base",
+      "R8 Base, R5 Base, R4 Base",
+      "B1 BATTLE Gold, R9 Gold, B1 SECURITY Gold",
+      "R3 Gold, 2BB Gold, SENATE HOVERCAM Gold",
+      "R5 Diamond, R4 Diamond, BDX EXPLORER Diamond",
+      "R8 Diamond, B1 BATTLE Diamond, R9 Diamond",
+      "R3 Rainbow, B1 SECURITY Rainbow, 2BB Rainbow",
+      "R5 Rainbow, R4 Rainbow, BDX EXPLORER Rainbow",
+      "SENATE HOVERCAM Rainbow, GROUNDMECH Base, TRAK-R Base",
+      "B2 HEAVY Base, B2 SUPER Base, UTIL-TEC Base",
+      "BAL-CORE Rainbow, GROUNDMECH Gold, TRAK-R Gold",
+      "B2 SUPER Rainbow, MECHA-DROID Base, PROTO-ROLLER Base",
+      "B2 HEAVY Rainbow, B2-RP Base, R7 Gold",
+      "STRIKE-ORB Rainbow, BB9 Gold, PROTO-ROLLER Gold",
+      "AMP WALKER Rainbow, MECHA-DROID Gold, B2-RP Diamond",
+      "OPTI-POD Rainbow, MONO-WLKR Gold, R7 Diamond",
+      "UTIL-TEC Rainbow, BB9 Diamond, PROTO-ROLLER Diamond",
+      "MECHA-DROID Diamond, R7 Rainbow, B2-RP Rainbow",
+      "MONO-WLKR Rainbow, OPTI-STRK Rainbow, CYCLO-GRAV Rainbow",
+      "B2 SUPER Beskar, OPTI-POD Beskar, R2 Beskar",
+      "GUNRUNNER Beskar, LNG-SHOT Beskar, B2-RP Beskar",
+      "MONO-WLKR Beskar, CYCLO-GRAV Beskar, MECHA-DROID Beskar",
+      "BB9 Beskar, B2-RP Beskar, RIC Base",
+      "PROTO-ROLLER Beskar, LOADLIFTER Base, MO-TRAK Gold",
+      "LEP Gold, TRI-TEK Diamond, SNOW MOUSE Rainbow",
+      "RIC-1200 Diamond, IG Rainbow, DRFT-R Beskar",
+      "RIC Rainbow, MO-TRAK Beskar, BB9 Galactic",
+      "IG Beskar, MECHA-DROID Galactic, OPTI-STRK Galactic",
+      "R7 Galactic, LEP Beskar, DRFT-R Galactic",
+      "B2 HEAVY Stellar, MECHA-DROID Beskar, RIC-1200 Beskar",
+      "GROUNDMECH Galactic, BB Galactic, MO-TRAK Beskar",
+      "TRAK-R Stellar, MONO-WLKR Galactic, LOADLIFTER Galactic",
+      "ORB-WALKER Stellar, B2 SUPER Stellar, LEP Galactic",
+      "PROTO-ROLLER Stellar, KX Stellar, RIC Stellar",
+      "ARG Kyber, SENATE HOVERCAM Kyber, B-U4D Kyber",
+      "STRIKE-ORB Kyber, AMP WALKER Kyber, UTIL-TEC Kyber",
+      "HAUL-R Kyber, LNG-SHOT Kyber, OPTI-STRK Kyber",
+      "MONO-WLKR Kyber, BB9 Kyber, RIC-1200 Kyber",
+      "MO-TRAK Kyber, TRI-TEK Kyber, IG Kyber",
+    ],
+    4: [
+      "ID10 Base, PIT Base, DRK-1 PROBE Base",
+      "R3 Base, 2BB Base, SENATE HOVERCAM Base",
+      "R5 Gold, R8 Gold, R4 Base",
+      "B1 BATTLE Gold, R9 Gold, B1 SECURITY Gold",
+      "R3 Gold, 2BB Gold, SENATE HOVERCAM Gold",
+      "R5 Diamond, R4 Diamond, BDX EXPLORER Diamond",
+      "R8 Diamond, B1 BATTLE Diamond, R9 Diamond",
+      "R3 Rainbow, B1 SECURITY Rainbow, 2BB Rainbow",
+      "R5 Rainbow, R4 Rainbow, BDX EXPLORER Rainbow",
+      "SENATE HOVERCAM Rainbow, GROUNDMECH Base, TRAK-R Base",
+      "B2 HEAVY Base, B2 SUPER Base, UTIL-TEC Base",
+      "BAL-CORE Rainbow, GROUNDMECH Gold, TRAK-R Gold",
+      "B2 SUPER Rainbow, MECHA-DROID Base, PROTO-ROLLER Base",
+      "BAL-CORE Diamond, GROUNDMECH Diamond, TRAK-R Rainbow",
+      "B2 HEAVY Diamond, B2 SUPER Rainbow, B2-RP Base",
+      "UTIL-TEC Rainbow, BB9 Base, R7 Gold",
+      "OPTI-STRK Base, CYCLO-GRAV Gold, MECHA-DROID Gold",
+      "B2-RP Gold, BB9 Gold, R7 Diamond",
+      "MECHA-DROID Diamond, R7 Rainbow, B2-RP Rainbow",
+      "MONO-WLKR Rainbow, OPTI-STRK Rainbow, CYCLO-GRAV Rainbow",
+      "AMP WALKER Beskar, GROUNDMECH Beskar, HAUL-R Beskar",
+      "GUNRUNNER Beskar, STRIKE-ORB Beskar, B2 SUPER Beskar",
+      "MONO-WLKR Beskar, CYCLO-GRAV Beskar, B2-RP Beskar",
+      "MECHA-DROID Beskar, PROTO-ROLLER Beskar, MO-TRAK Base",
+      "OPTI-STRK Beskar, TRI-TEK Base, DRFT-R Gold",
+      "CYCLENS Gold, LEP Diamond, MO-TRAK Rainbow",
+      "RIC-1200 Diamond, SNOW MOUSE Rainbow, LOADLIFTER Beskar",
+      "IG Rainbow, KX Beskar, OPTI-STRK Galactic",
+      "TRI-TEK Beskar, R7 Galactic, BB9 Galactic",
+      "MONO-WLKR Galactic, CYCLENS Beskar, IG Galactic",
+      "TRAK-R Stellar, CYCLO-GRAV Beskar, TRI-TEK Beskar",
+      "R2 Galactic, R6 Galactic, IG Beskar",
+      "B2 HEAVY Stellar, BB9 Galactic, RIC-1200 Galactic",
+      "STRIKE-ORB Stellar, AMP WALKER Stellar, MO-TRAK Galactic",
+      "B2-RP Stellar, LOADLIFTER Stellar, LEP Stellar",
+      "NAV-EX Kyber, BAL-CORE Kyber, VECT-ARM Kyber",
+      "SEN-TRI Kyber, OPTI-POD Kyber, GUNRUNNER Kyber",
+      "B1 HEAVY Kyber, GROUNDMECH Kyber, R7 Kyber",
+      "PROTO-ROLLER Kyber, B2-RP Kyber, SNOW MOUSE Kyber",
+      "DRFT-R Kyber, CYCLENS Kyber, KX Kyber",
+    ],
+    5: [
+      "ID10 Base, MOUSE Base, GONK Base",
+      "2BB Base, IMPERIAL PROBE Gold, ROLL-R Base",
+      "R4 Base, VECT-ARM Base, BDX EXPLORER Gold",
+      "R9 Gold, B1 BATTLE Gold, B1 SECURITY Gold",
+      "BAL-CORE Gold, R4 Gold, R3 Gold",
+      "GUNRUNNER Base, 2BB Diamond, BDX EXPLORER Diamond",
+      "ROLL-R Diamond, R5 Diamond, R2 Gold",
+      "B2 SUPER Gold, R8 Diamond, B1 BATTLE Diamond",
+      "NAV-EX Rainbow, STRIKE-ORB Gold, AMP WALKER Gold",
+      "IMPERIAL PROBE Beskar, GROUNDMECH Base, TRAK-R Base",
+      "B2 HEAVY Base, B2 SUPER Base, UTIL-TEC Base",
+      "BAL-CORE Rainbow, GROUNDMECH Gold, TRAK-R Gold",
+      "B2 SUPER Gold, B2 HEAVY Gold, R2 Diamond",
+      "GROUNDMECH Diamond, TRAK-R Diamond, UTIL-TEC Rainbow",
+      "B2 HEAVY Diamond, B2 SUPER Diamond, B2-RP Base",
+      "BB9 Base, R7 Gold, PROTO-ROLLER Gold",
+      "OPTI-STRK Base, CYCLO-GRAV Gold, MECHA-DROID Gold",
+      "BB9 Gold, B2-RP Gold, R7 Diamond",
+      "OPTI-STRK Diamond, CYCLO-GRAV Diamond, MECHA-DROID Rainbow",
+      "B2-RP Rainbow, BB9 Rainbow, R7 Rainbow",
+      "LO Beskar, STRIKE-ORB Beskar, HAUL-R Beskar",
+      "SEN-TRI Beskar, R6 Beskar, GUNRUNNER Beskar",
+      "BB9 Beskar, CYCLO-GRAV Beskar, B2-RP Beskar",
+      "MONO-WLKR Beskar, OPTI-STRK Beskar, MO-TRAK Base",
+      "MECHA-DROID Beskar, RIC Base, TRI-TEK Gold",
+      "CYCLENS Gold, LEP Diamond, SNOW MOUSE Rainbow",
+      "RIC-1200 Diamond, IG Rainbow, LOADLIFTER Beskar",
+      "RIC Rainbow, MO-TRAK Beskar, BB9 Galactic",
+      "IG Beskar, MECHA-DROID Galactic, OPTI-STRK Galactic",
+      "R7 Galactic, LEP Beskar, CYCLENS Galactic",
+      "AMP WALKER Stellar, OPTI-STRK Beskar, SNOW MOUSE Beskar",
+      "LO Galactic, TRAK-R Galactic, DRFT-R Beskar",
+      "UTIL-TEC Stellar, R7 Galactic, TRI-TEK Galactic",
+      "HAUL-R Stellar, LNG-SHOT Stellar, IG Galactic",
+      "MECHA-DROID Stellar, RIC-1200 Stellar, MO-TRAK Stellar",
+      "ROLL-R Kyber, HOV-R Kyber, MOUSE Kyber",
+      "BB Kyber, R2 Kyber, R6 Kyber",
+      "LO Kyber, TRAK-R Kyber, MECHA-DROID Kyber",
+      "CYCLO-GRAV Kyber, OPTI-STRK Kyber, RIC Kyber",
+      "LOADLIFTER Kyber, LEP Kyber, RIC-1200 Kyber",
+    ],
+    6: [
+      "GONK Base, MOUSE Base, ID10 Base",
+      "PIT Base, EG-58 Base, 2BB Base",
+      "R3 Base, R4 Base, ROLL-R Base",
+      "EG-58 Gold, R9 Gold, B1 SECURITY Gold",
+      "GONK Gold, R5 Gold, VECT-ARM Gold",
+      "EGL Base, EG-58 Diamond, 2BB Diamond",
+      "KT Base, R4 Diamond, R9 Diamond",
+      "MPH Base, B1 SECURITY Diamond, NAV-EX Diamond",
+      "GONK Diamond, EGL Gold, STRIKE-ORB Gold",
+      "GROUNDMECH Base, TRAK-R Base, AMP WALKER Base",
+      "B2 SUPER Base, HAUL-R Base, R2 Base",
+      "GONK Rainbow, GROUNDMECH Gold, TRAK-R Gold",
+      "KT Gold, MPH Gold, PROTO-ROLLER Base",
+      "EGL Diamond, B2 SUPER Gold, B2-RP Base",
+      "JO9-4MN Base, KT Diamond, MPH Diamond",
+      "PLNK Base, BB9 Base, R7 Gold",
+      "EGL Rainbow, JO9-4MN Gold, MECHA-DROID Base",
+      "KT Rainbow, MPH Rainbow, PLNK Gold",
+      "JO9-4MN Diamond, PROTO-ROLLER Gold, R7 Diamond",
+      "PLNK Rainbow, MECHA-DROID Rainbow, B2-RP Rainbow",
+      "GONK Beskar, EGL Beskar, HAUL-R Beskar",
+      "KT Beskar, GROUNDMECH Beskar, R2 Beskar",
+      "MPH Beskar, JO9-4MN Beskar, BB9 Beskar",
+      "PLNK Beskar, PROTO-ROLLER Beskar, ECG Base",
+      "R7 Beskar, IG Base, LOADLIFTER Base",
+      "MO-TRAK Gold, ECG Gold, DRFT-R Diamond",
+      "CYCLENS Rainbow, SNOW MOUSE Rainbow, TRI-TEK Beskar",
+      "EGL Galactic, JO9-4MN Galactic, BB9 Galactic",
+      "KT Galactic, PLNK Galactic, IG Beskar",
+      "MPH Galactic, B2-RP Galactic, DRFT-R Galactic",
+      "EGL Stellar, EG-58 Beskar, SNOW MOUSE Beskar",
+      "ECG Galactic, TRAK-R Galactic, CYCLENS Beskar",
+      "KT Stellar, CYCLO-GRAV Galactic, TRI-TEK Galactic",
+      "MPH Stellar, HAUL-R Stellar, IG Galactic",
+      "JO9-4MN Stellar, PLNK Stellar, ECG Stellar",
+      "GONK Kyber, EG-58 Kyber, ROLL-R Kyber",
+      "EGL Kyber, R2 Kyber, B2 SUPER Kyber",
+      "KT Kyber, MPH Kyber, SNOW MOUSE Kyber",
+      "JO9-4MN Kyber, CYCLO-GRAV Kyber, TRI-TEK Kyber",
+      "PLNK Kyber, ECG Kyber, DRFT-R Kyber",
+    ],
+  };
+
+  // ============ Domain logic (no DOM) ============
+  const MAX_LEVEL = LEVELS.length;
+
+  const parseRequirement = text => {
+    const cut = text.lastIndexOf(" ");
+    return { name: text.slice(0, cut), variant: text.slice(cut + 1) };
+  };
+
+  const REBIRTHS = Object.entries(PATHS).flatMap(([path, lines]) =>
+    lines.map((line, i) => ({
+      path: Number(path),
+      level: i + 1,
+      ...LEVELS[i],
+      droids: line.split(", ").map(parseRequirement),
+    })));
+
+  // Every level of a path that asks for the droid, in order.
+  const requirementsOf = (path, name) =>
+    REBIRTHS.filter(r => r.path === path)
+      .flatMap(r => r.droids.filter(d => d.name === name).map(d => ({ level: r.level, variant: d.variant })));
+
+  // A droid is useful while some level in (current, target] asks for it.
+  const droidStatus = (path, name, current, target) => {
+    const upcoming = requirementsOf(path, name).filter(r => r.level > current);
+    return {
+      name,
+      ...DROIDS[name],
+      steps: upcoming.filter(r => r.level <= target),
+      returnsAt: upcoming.find(r => r.level > target) || null,
+    };
+  };
+
+  const planFor = (path, current, target) => {
+    const all = Object.keys(DROIDS).map(name => droidStatus(path, name, current, target));
+    return {
+      next: REBIRTHS.find(r => r.path === path && r.level === current + 1) || null,
+      needed: all.filter(d => d.steps.length > 0)
+        .sort((a, b) => a.steps[0].level - b.steps[0].level || a.name.localeCompare(b.name)),
+      sellable: all.filter(d => d.steps.length === 0)
+        .sort((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity) || a.name.localeCompare(b.name)),
+    };
+  };
+
+  const normalize = v => v.trim().toUpperCase().replace(/\s+/g, " ");
+
+  const matchesDroid = (name, filter) =>
+    name.includes(filter.name) && (!filter.rarity || DROIDS[name].rarity === filter.rarity);
+
+  const matchesRequirement = (droid, filter) =>
+    matchesDroid(droid.name, filter) && (!filter.variant || droid.variant === filter.variant);
+
+  // ============ UI ============
+  const $ = id => document.getElementById(id);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const variantTag = v => `<span class="variant ${v}">${v}</span>`;
+  const rarityTag = name => `<span class="rarity ${DROIDS[name].rarity}">${DROIDS[name].rarity}</span> · ${DROIDS[name].type}`;
+  const emptyRow = (cols, text) => `<tr><td class="empty" colspan="${cols}">${text}</td></tr>`;
+  const setOptions = (select, items) => {
+    select.innerHTML = items.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
+  };
+  const readFilter = prefix => ({
+    name: normalize($(`${prefix}-name`).value),
+    rarity: $(`${prefix}-rarity`).value,
+    variant: $(`${prefix}-variant`).value,
+  });
+
+  const sellAfter = ({ steps, returnsAt }) => {
+    const last = steps[steps.length - 1];
+    return `<span class="badge sell">After level ${last.level}</span>` + returnBadge(returnsAt);
+  };
+  const returnBadge = r => r
+    ? `<span class="sub"><span class="badge back">Returns at level ${r.level}</span> ${variantTag(r.variant)}</span>`
+    : "";
+
+  const renderNext = (next, needed) => {
+    if (!next) {
+      $("next").innerHTML = `
+        <div class="label">Next rebirth</div>
+        <div class="value">You reached level ${MAX_LEVEL}</div>
+        <p class="unlock">This version goes up to level ${MAX_LEVEL}. Higher levels are coming in v0.3.0.</p>`;
+      return;
+    }
+    const cards = next.droids.map(d => {
+      const status = needed.find(n => n.name === d.name);
+      const later = status.steps[1];
+      const after = later
+        ? `<span class="badge keep">Keep</span> Required again at level ${later.level} ${variantTag(later.variant)}`
+        : `<span class="badge sell">Can sell afterwards</span>${returnBadge(status.returnsAt)}`;
+      return `<div class="card">
+        ${variantTag(d.variant)}
+        <div class="name">${d.name}</div>
+        <div class="meta">${rarityTag(d.name)}</div>
+        <div class="after">${after}</div>
+      </div>`;
+    }).join("");
+    $("next").innerHTML = `
+      <div class="label">Next rebirth: level ${next.level}</div>
+      <div class="value">${next.credits} credits</div>
+      ${next.unlock ? `<p class="unlock">Unlocks: ${next.unlock}</p>` : ""}
+      <div class="cards">${cards}</div>`;
+  };
+
+  const renderCalc = () => {
+    const path = Number($("path").value);
+    const current = Number($("level").value);
+    const target = Number($("target").value);
+    const filter = readFilter("calc");
+    const { next, needed, sellable } = planFor(path, current, target);
+
+    renderNext(next, needed);
+
+    const shown = needed.filter(d => d.steps.some(s => matchesRequirement({ name: d.name, variant: s.variant }, filter)));
+    $("need-title").textContent = `Still useful up to level ${target}: ${plural(shown.length, "droid", "droids")}`;
+    $("need-rows").innerHTML = shown.map(d => `<tr>
+        <td class="name">${d.name}</td>
+        <td>${rarityTag(d.name)}</td>
+        <td><div class="steps">${d.steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div></td>
+        <td>${sellAfter(d)}</td>
+      </tr>`).join("") || emptyRow(4, needed.length ? "No droids match these filters." : "No droids required up to the target level.");
+
+    $("sell-warning").hidden = target < MAX_LEVEL;
+    const sell = sellable.filter(d => matchesDroid(d.name, filter));
+    $("sell-title").textContent = `Can sell: ${plural(sell.length, "droid", "droids")}`;
+    $("sell-rows").innerHTML = sell.map(d => `<tr>
+        <td class="name">${d.name}</td>
+        <td>${rarityTag(d.name)}</td>
+        <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
+      </tr>`).join("") || emptyRow(3, "No droids match these filters.");
+  };
+
+  const renderTables = () => {
+    const path = Number($("tables-path").value); // 0 = all
+    const filter = readFilter("tables");
+    const active = Boolean(filter.name || filter.rarity || filter.variant);
+    const rows = REBIRTHS.filter(r =>
+      (!path || r.path === path) && r.droids.some(d => matchesRequirement(d, filter)));
+
+    $("tables-title").textContent = `${path ? `Path ${path}` : "All paths"}: ${plural(rows.length, "level", "levels")}`;
+    $("tables-rows").innerHTML = rows.map(r => `<tr>
+        <td>${r.path}</td>
+        <td class="name">${r.level}</td>
+        <td>${r.credits}</td>
+        ${r.droids.map(d => `<td class="${active && matchesRequirement(d, filter) ? "hit" : ""}">
+          <strong>${d.name}</strong><span class="sub">${variantTag(d.variant)} <span class="rarity ${DROIDS[d.name].rarity}">${DROIDS[d.name].rarity}</span></span>
+        </td>`).join("")}
+      </tr>`).join("") || emptyRow(6, "No levels match these filters.");
+  };
+
+  // The target is always above the current level; keep the user's choice when it is still valid.
+  const syncTarget = () => {
+    const current = Number($("level").value);
+    const chosen = Number($("target").value) || MAX_LEVEL;
+    const first = Math.min(current + 1, MAX_LEVEL);
+    setOptions($("target"), Array.from({ length: MAX_LEVEL - first + 1 }, (_, i) => [first + i, first + i]));
+    $("target").value = Math.max(chosen, first);
+    $("target").disabled = current >= MAX_LEVEL;
+  };
+
+  // ============ Setup ============
+  const pathOptions = Object.keys(PATHS).map(p => [p, `Path ${p}`]);
+  setOptions($("path"), pathOptions);
+  setOptions($("tables-path"), [[0, "All"], ...pathOptions]);
+  $("tables-path").value = 1;
+  setOptions($("level"), Array.from({ length: MAX_LEVEL + 1 }, (_, i) => [i, i]));
+  ["calc", "tables"].forEach(prefix => {
+    setOptions($(`${prefix}-rarity`), [["", "All"], ...RARITIES.map(r => [r, r])]);
+    setOptions($(`${prefix}-variant`), [["", "All"], ...VARIANTS.map(v => [v, v])]);
+    ["name", "rarity", "variant"].forEach(f =>
+      $(`${prefix}-${f}`).addEventListener("input", prefix === "calc" ? renderCalc : renderTables));
+  });
+  $("droids").innerHTML = Object.keys(DROIDS).sort().map(n => `<option value="${n}">`).join("");
+
+  $("level").addEventListener("change", () => { syncTarget(); renderCalc(); });
+  $("path").addEventListener("change", renderCalc);
+  $("target").addEventListener("change", renderCalc);
+  $("tables-path").addEventListener("change", renderTables);
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+      document.querySelectorAll(".panel").forEach(p => (p.hidden = p.id !== `panel-${tab.dataset.tab}`));
+    });
+  });
+
+  syncTarget();
+  renderCalc();
+  renderTables();
+</script>
+</body>
+</html>
