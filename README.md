@@ -58,11 +58,14 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 | v0.3.0 | Levels above 40 | Planned |
 | v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 
+What we already know about the next versions is in [docs/roadmap.md](docs/roadmap.md).
+
 ## Structure
 
 - `index.html`: single page (HTML + CSS + vanilla JS).
 - `tests/`: logic tests, run with `node --test` (no dependencies).
-- `docs/`: rules, tables, inventory logic, data sources and scope ([start here](docs/README.md)).
+- `docs/`: rules, tables, inventory logic, data sources, scope and next versions ([start here](docs/README.md)).
+- `handoff/`: daily work log, in Brazilian Portuguese.
 
 ## Data
 

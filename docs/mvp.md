@@ -1,5 +1,7 @@
 # v0.1.0 scope (MVP)
 
+This is the scope of the first version. See the [README](../README.md#roadmap) for what was added since, and [roadmap.md](roadmap.md) for what comes next.
+
 A single page (`index.html`) that answers: **"what do I need to rebirth, and which droids will still be useful?"**
 
 ## Input
@@ -24,6 +26,7 @@ At level 40 there is no next rebirth to show in this version. The page must say 
 |---|---|
 | v0.2.0 | The player's droid inventory, saved in `localStorage` |
 | v0.3.0 | Levels above 40 |
+| v0.4.0 | Chip planner |
 
 ## Decisions
 
