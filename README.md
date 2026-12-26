@@ -2,7 +2,7 @@
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
-**Live:** https://story-games.github.io/droid-tycoon-rebirth-calcutor/
+**Live:** https://story-games.github.io/droid-tycoon-rebirth-calculator/
 
 > **Looking for a fusion calculator?** Try the [Droid Tycoon Fusion Calculator](https://story-games.github.io/droid-tycoon-fusion-calculator/).
 
