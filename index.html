@@ -3,15 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.1.0</title>
+<title>Droid Tycoon Rebirth Calculator v0.1.1</title>
+<script>
+  // Runs before first paint so a saved light theme does not flash dark.
+  // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
+  try {
+    if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+  } catch { /* storage blocked: keep the dark default */ }
+</script>
 <style>
+  /* Dark is the default theme; light overrides it through <html data-theme="light">. */
   :root {
+    color-scheme: dark;
+    --bg: #0f1220;
+    --card: #1a1f33;
+    --field: #12162a;
+    --header: #4a5a8c;
+    --heading: #b4c0f0;
+    --accent: #2a3150;
+    --text: #e6e9f5;
+    --muted: #a6aecb;
+    --hit-bg: #332c0c;
+    --common: #a3aab8;
+    --rare: #60a5fa;
+    --epic: #c084fc;
+    --legendary: #fbbf24;
+    --mythic: #f87171;
+    --sell: #86efac;
+    --sell-bg: #173a2a;
+    --warn: #fcd34d;
+    --warn-bg: #453411;
+    --shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
     --bg: #f4f5fb;
     --card: #ffffff;
-    --header: #4a5a8c;
+    --field: #ffffff;
+    --heading: #4a5a8c;
     --accent: #dfe3fa;
     --text: #1d2233;
     --muted: #5c6380;
+    --hit-bg: #fef9c3;
     --common: #5b6270;
     --rare: #2563eb;
     --epic: #9333ea;
@@ -33,22 +66,25 @@
   }
   main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { margin: 0 0 4px; font-size: 1.6rem; }
-  h2 { font-size: 1.15rem; color: var(--header); margin: 28px 0 4px; }
+  h2 { font-size: 1.15rem; color: var(--heading); margin: 28px 0 4px; }
   .version { font-size: .9rem; font-weight: 600; color: var(--muted); }
   .subtitle { margin: 0; color: var(--muted); font-style: italic; }
 
   .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; margin-bottom: 20px; }
-  .topbar a {
-    display: inline-block;
+  .topbar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .topbar a, .topbar button {
     padding: 8px 14px;
     border: 2px solid var(--header);
     border-radius: 8px;
+    font: inherit;
     font-size: .9rem;
     font-weight: 600;
-    color: var(--header);
     text-decoration: none;
+    cursor: pointer;
   }
-  .topbar a:hover { background: var(--header); color: #fff; }
+  .topbar a { background: var(--header); color: #fff; }
+  .topbar button { background: transparent; color: var(--heading); }
+  .topbar a:hover, .topbar button:hover { opacity: .9; }
   .hint { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--header); margin-bottom: 20px; }
@@ -57,7 +93,7 @@
     border: none;
     border-radius: 8px 8px 0 0;
     background: var(--accent);
-    color: var(--header);
+    color: var(--heading);
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
@@ -76,7 +112,7 @@
   }
   .inputs.four { grid-template-columns: repeat(4, 1fr); }
   .inputs.filters { margin: 12px 0; }
-  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .85rem; color: var(--header); min-width: 0; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .85rem; color: var(--heading); min-width: 0; }
   input, select {
     width: 100%;
     padding: 10px 12px;
@@ -85,13 +121,13 @@
     color: var(--text);
     border: 2px solid var(--accent);
     border-radius: 8px;
-    background: #fff;
+    background: var(--field);
   }
-  :is(input, select):focus { outline: none; border-color: var(--header); }
+  :is(input, select):focus { outline: none; border-color: var(--heading); }
   :is(button, a):focus-visible { outline: 3px solid var(--rare); outline-offset: 2px; }
 
   .next { margin-top: 20px; padding: 20px; border-radius: 10px; background: var(--accent); }
-  .next .label { font-size: .8rem; font-weight: 700; color: var(--header); text-transform: uppercase; letter-spacing: .05em; }
+  .next .label { font-size: .8rem; font-weight: 700; color: var(--heading); text-transform: uppercase; letter-spacing: .05em; }
   .next .value { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
   .next .unlock { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
@@ -128,7 +164,7 @@
   .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: .8rem; font-weight: 700; }
   .badge.sell { background: var(--sell-bg); color: var(--sell); }
   .badge.back { background: var(--warn-bg); color: var(--warn); }
-  .badge.keep { background: var(--accent); color: var(--header); }
+  .badge.keep { background: var(--accent); color: var(--heading); }
 
   .table-wrap { overflow-x: auto; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); }
   table { width: 100%; border-collapse: collapse; }
@@ -136,7 +172,7 @@
   td { padding: 8px 10px; border-bottom: 1px solid var(--accent); font-size: .9rem; vertical-align: top; }
   tr:last-child td { border-bottom: none; }
   td.name { font-weight: 700; }
-  td.hit { background: #fef9c3; }
+  td.hit { background: var(--hit-bg); }
   td.empty { text-align: center; color: var(--muted); padding: 24px; }
   .steps { display: flex; flex-wrap: wrap; gap: 6px 12px; }
   .step { white-space: nowrap; }
@@ -147,7 +183,7 @@
   .text h2 { margin-top: 16px; }
   .text h3 { margin: 18px 0 4px; font-size: 1rem; }
   .text li { margin-bottom: 6px; }
-  .text a { color: var(--header); font-weight: 600; }
+  .text a { color: var(--heading); font-weight: 600; }
   .social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .social a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--header); color: #fff; text-decoration: none; }
   .social a:hover { opacity: .9; }
@@ -164,11 +200,12 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.0</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.1</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
       <a href="https://story-games.github.io/droid-tycoon-fusion-calculator/">Fusion Calculator</a>
+      <button id="theme-toggle" type="button">Light mode</button>
     </div>
   </header>
 
@@ -862,6 +899,18 @@
     $("target").value = Math.max(chosen, first);
     $("target").disabled = current >= MAX_LEVEL;
   };
+
+  // ============ Theme (dark by default) ============
+  const isLight = () => document.documentElement.dataset.theme === "light";
+  const labelThemeToggle = () => ($("theme-toggle").textContent = isLight() ? "Dark mode" : "Light mode");
+
+  $("theme-toggle").addEventListener("click", () => {
+    const theme = isLight() ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    labelThemeToggle();
+    try { localStorage.setItem("theme", theme); } catch { /* storage blocked: lasts until reload */ }
+  });
+  labelThemeToggle();
 
   // ============ Setup ============
   const pathOptions = Object.keys(PATHS).map(p => [p, `Path ${p}`]);
