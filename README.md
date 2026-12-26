@@ -1,4 +1,4 @@
-# Droid Tycoon Rebirth Calculator v0.2.1
+# Droid Tycoon Rebirth Calculator v0.2.2
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
@@ -53,7 +53,8 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 | v0.1.0 | Calculator, tables for the 6 paths up to level 40, filters and target level | Done |
 | v0.1.1 | Dark mode by default, light toggle and fusion calculator link | Done |
 | v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Done |
-| v0.2.1 | Path, current level and target level can also be changed in the My droids tab | Current |
+| v0.2.1 | Path, current level and target level can also be changed in the My droids tab | Done |
+| v0.2.2 | Droid picker that filters as you type, made for phones, and a clearer My droids tab | Current |
 | v0.3.0 | Levels above 40 | Planned |
 | v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 
