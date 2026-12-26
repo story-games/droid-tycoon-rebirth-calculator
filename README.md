@@ -1,4 +1,4 @@
-# Droid Tycoon Rebirth Calculator v0.1.1
+# Droid Tycoon Rebirth Calculator v0.2.0
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
@@ -12,6 +12,7 @@ Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids y
   - the next rebirth: credits, the 3 required droids and what it unlocks;
   - every droid still required up to your target level;
   - the droids you can sell, with a warning when one is required again after your target.
+- **My droids**: register every droid you own, with its variant, and see which ones are ready, which ones to upgrade, which ones are spare and what is still missing. Fusion droids count too. The list is saved in your browser and can be exported to a file.
 - **Tables**: the requirements of all 6 paths, levels 1 to 40.
 - **Filters** by droid name, rarity and variant.
 
@@ -27,6 +28,8 @@ The page opens in **dark mode**. Use the button at the top to switch to light mo
 2. **Current rebirth level**: how many rebirths you have done on this path. Use 0 if you have not done any yet.
 3. **Target level**: how far you plan to go before your Super Rebirth. A droid can be sold when it is not required again up to this level.
 
+4. **My droids** (optional): add every copy you own, with its variant. The page tells you which ones to keep, upgrade or sell. A rebirth does not consume your droids, but a Super Rebirth removes them, so update your list after one.
+
 The variant shown is the **minimum**: if the game asks for Gold and you have Diamond, you meet the requirement. A fusion droid counts as the droids in its recipe.
 
 ### Português do Brasil
@@ -35,6 +38,8 @@ The variant shown is the **minimum**: if the game asks for Gold and you have Dia
 2. **Nível atual (Current rebirth level)**: quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.
 3. **Nível alvo (Target level)**: até onde você pretende ir antes do Super Rebirth. Um droid pode ser vendido quando não é mais pedido até esse nível.
 
+4. **Meus droids (My droids)** (opcional): adicione cada cópia que você tem, com a variante dela. A página diz quais guardar, melhorar ou vender. O renascimento não gasta os droids, mas o Super Rebirth remove, então atualize a lista depois dele.
+
 A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, você cumpre o requisito. Um droid de fusão conta como os droids da receita dele.
 
 ## Roadmap
@@ -42,14 +47,16 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 | Version | Scope | Status |
 |---|---|---|
 | v0.1.0 | Calculator, tables for the 6 paths up to level 40, filters and target level | Done |
-| v0.1.1 | Dark mode by default, light toggle and fusion calculator link | Current |
-| v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Planned |
+| v0.1.1 | Dark mode by default, light toggle and fusion calculator link | Done |
+| v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Current |
 | v0.3.0 | Levels above 40 | Planned |
+| v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 
 ## Structure
 
 - `index.html`: single page (HTML + CSS + vanilla JS).
-- `docs/`: rules, tables, data sources and scope ([start here](docs/README.md)).
+- `tests/`: logic tests, run with `node --test` (no dependencies).
+- `docs/`: rules, tables, inventory logic, data sources and scope ([start here](docs/README.md)).
 
 ## Data
 
