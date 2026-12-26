@@ -10,6 +10,11 @@ The "My droids" tab (v0.2.0) compares the droids the player owns with everything
 - A fusion droid counts as itself and as every droid in its recipe, all at once.
 - **Scourge** replaces any variant, so it ranks above Kyber.
 
+## Input
+
+- Path, current level and target level are one block of fields, shared with the Calculator tab.
+- The droid is chosen in a picker that filters as you type. It ignores case, spaces and hyphens: "xonk" finds X-ONK. The filters in the Calculator and Tables tabs use the same picker.
+
 ## Status of each copy
 
 | Status | Meaning |

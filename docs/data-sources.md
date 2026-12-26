@@ -39,4 +39,4 @@ LOW-MO is listed as Worker by DubTrackr and as Astromech by our fusion calculato
 - [x] A fusion droid counts as the droids in its recipe (confirmed by players).
 - [x] A normal rebirth keeps your droids (confirmed by players).
 - [x] A fusion droid can be upgraded with chips after the fusion (confirmed by players).
-- [ ] Levels 41 to 55 (v0.3.0): only DubTrackr has all of them.
+- [ ] Levels 41 to 55 (v0.3.0): only DubTrackr has all of them. See [roadmap.md](roadmap.md).
