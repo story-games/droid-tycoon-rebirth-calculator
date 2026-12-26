@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.2.1</title>
+<title>Droid Tycoon Rebirth Calculator v0.2.2</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -130,6 +130,31 @@
   :is(input, select):focus { outline: none; border-color: var(--heading); }
   :is(button, a):focus-visible { outline: 3px solid var(--rare); outline-offset: 2px; }
 
+  /* Droid picker: a field with its own list, because browsers draw <datalist> differently on phones. */
+  .picker { position: relative; min-width: 0; scroll-margin-top: 8px; }
+  .picker-list {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 280px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    background: var(--field);
+    border: 2px solid var(--header);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+  .picker-list li { min-height: 44px; padding: 6px 10px; border-radius: 6px; font-size: .8rem; }
+  .picker-list strong { display: block; font-size: 1rem; }
+  .picker-list [role="option"] { cursor: pointer; }
+  .picker-list [role="option"]:hover, .picker-list [aria-selected="true"] { background: var(--accent); }
+  .picker-list .none { padding: 12px 10px; color: var(--muted); }
+
   .next { margin-top: 20px; padding: 20px; border-radius: 10px; background: var(--accent); }
   .next .label { font-size: .8rem; font-weight: 700; color: var(--heading); text-transform: uppercase; letter-spacing: .05em; }
   .next .value { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
@@ -185,7 +210,7 @@
   .step { white-space: nowrap; }
   .sub { display: block; margin-top: 4px; }
 
-  .add-form { margin-top: 20px; grid-template-columns: 2fr 1fr 1fr auto; }
+  .add-form { margin-top: 12px; grid-template-columns: 2fr 1fr 1fr auto; }
   .btn {
     padding: 10px 16px;
     border: 2px solid var(--header);
@@ -237,7 +262,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.1</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.2</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -266,7 +291,7 @@
     <section class="next" id="next" aria-live="polite"></section>
 
     <section class="inputs filters">
-      <label>Droid name <input id="calc-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Droid name <input id="calc-name" type="search" autocomplete="off" placeholder="e.g. BB9"></label>
       <label>Rarity <select id="calc-rarity"></select></label>
       <label>Variant <select id="calc-variant"></select></label>
     </section>
@@ -293,15 +318,15 @@
 
   <!-- ===================== MY DROIDS ===================== -->
   <section class="panel" id="panel-droids" hidden>
+    <h2 id="inv-title"></h2>
     <form class="inputs add-form" id="add-form">
-      <label>Droid <input id="add-name" type="search" list="all-droids" autocomplete="off" placeholder="e.g. R2"></label>
+      <label>Droid <input id="add-name" type="search" autocomplete="off" placeholder="e.g. R2"></label>
       <label>Variant <select id="add-variant"></select></label>
       <label>Quantity <input id="add-qty" type="number" min="1" max="99" value="1"></label>
       <button class="btn primary" type="submit">Add</button>
     </form>
     <p class="message" id="inv-message" role="status"></p>
 
-    <h2 id="inv-title"></h2>
     <div class="counts" id="inv-counts"></div>
     <label class="inline-filter">Status <select id="inv-status"></select></label>
     <div class="table-wrap">
@@ -334,7 +359,7 @@
   <section class="panel" id="panel-tables" hidden>
     <section class="inputs four">
       <label>Path <select id="tables-path"></select></label>
-      <label>Droid name <input id="tables-name" type="search" list="droids" autocomplete="off" placeholder="e.g. BB9"></label>
+      <label>Droid name <input id="tables-name" type="search" autocomplete="off" placeholder="e.g. BB9"></label>
       <label>Rarity <select id="tables-rarity"></select></label>
       <label>Variant <select id="tables-variant"></select></label>
     </section>
@@ -466,8 +491,6 @@
     </section>
   </section>
 
-  <datalist id="droids"></datalist>
-  <datalist id="all-droids"></datalist>
 </main>
 
 <script>
@@ -929,10 +952,19 @@
     };
   };
 
-  const normalize = v => v.trim().toUpperCase().replace(/\s+/g, " ");
+  // Ignores case, spaces and hyphens, so "xonk" finds X-ONK.
+  const searchKey = text => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  // Names containing the text; the ones starting with it come first.
+  const searchDroids = (names, text) => {
+    const key = searchKey(text);
+    const found = names.filter(n => searchKey(n).includes(key)).sort((a, b) => a.localeCompare(b));
+    const starts = n => searchKey(n).startsWith(key);
+    return [...found.filter(starts), ...found.filter(n => !starts(n))];
+  };
 
   const matchesDroid = (name, filter) =>
-    name.includes(filter.name) && (!filter.rarity || DROIDS[name].rarity === filter.rarity);
+    searchKey(name).includes(searchKey(filter.name)) && (!filter.rarity || DROIDS[name].rarity === filter.rarity);
 
   const matchesRequirement = (droid, filter) =>
     matchesDroid(droid.name, filter) && (!filter.variant || droid.variant === filter.variant);
@@ -1069,7 +1101,7 @@
     select.innerHTML = items.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
   };
   const readFilter = prefix => ({
-    name: normalize($(`${prefix}-name`).value),
+    name: $(`${prefix}-name`).value,
     rarity: $(`${prefix}-rarity`).value,
     variant: $(`${prefix}-variant`).value,
   });
@@ -1202,7 +1234,7 @@
   const renderTables = () => {
     const path = Number($("tables-path").value); // 0 = all
     const filter = readFilter("tables");
-    const active = Boolean(filter.name || filter.rarity || filter.variant);
+    const active = Boolean(searchKey(filter.name) || filter.rarity || filter.variant);
     const rows = REBIRTHS.filter(r =>
       (!path || r.path === path) && r.droids.some(d => matchesRequirement(d, filter)));
 
@@ -1225,6 +1257,83 @@
     setOptions($("target"), Array.from({ length: MAX_LEVEL - first + 1 }, (_, i) => [first + i, first + i]));
     $("target").value = Math.max(chosen, first);
     $("target").disabled = current >= MAX_LEVEL;
+  };
+
+  // ============ Droid picker ============
+  // Follows the ARIA combobox pattern: focus stays in the field, arrows move through the list.
+  const addPicker = (input, names) => {
+    const box = document.createElement("div");
+    const list = document.createElement("ul");
+    const label = input.closest("label");
+    box.className = "picker";
+    label.replaceWith(box);
+    box.append(label, list); // outside the label, or a tap on an option would also click the field
+    list.className = "picker-list";
+    list.id = `${input.id}-list`;
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Droids");
+    const attributes = { role: "combobox", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": list.id };
+    Object.entries(attributes).forEach(([key, value]) => input.setAttribute(key, value));
+
+    let active = -1;
+    const options = () => [...list.querySelectorAll("[role=option]")];
+    const setActive = index => {
+      active = index;
+      options().forEach((option, i) => option.setAttribute("aria-selected", i === index));
+      if (index < 0) { input.removeAttribute("aria-activedescendant"); return; }
+      input.setAttribute("aria-activedescendant", options()[index].id);
+      options()[index].scrollIntoView({ block: "nearest" });
+    };
+    const close = () => {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      setActive(-1);
+    };
+    const open = () => {
+      const wasClosed = list.hidden;
+      list.innerHTML = searchDroids(names, input.value).map((name, i) =>
+        `<li role="option" id="${list.id}-${i}" data-name="${name}"><strong>${name}</strong>${rarityTag(name)}${FUSIONS[name] ? " · Fusion" : ""}</li>`
+      ).join("") || `<li class="none" role="presentation">No droids found.</li>`;
+      list.hidden = false;
+      list.scrollTop = 0;
+      input.setAttribute("aria-expanded", "true");
+      setActive(-1);
+      // On phones, leave room for the list above the keyboard.
+      if (wasClosed && matchMedia("(max-width: 640px)").matches) box.scrollIntoView({ block: "start" });
+    };
+    const pick = option => {
+      input.value = option.dataset.name;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      close();
+    };
+
+    input.addEventListener("input", open);
+    input.addEventListener("click", open);
+    input.addEventListener("blur", close);
+    input.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (list.hidden) open();
+        const count = options().length;
+        if (!count) return;
+        const down = event.key === "ArrowDown";
+        setActive(active < 0 ? (down ? 0 : count - 1) : (active + (down ? 1 : count - 1)) % count);
+      } else if (event.key === "Enter" && active >= 0) {
+        event.preventDefault();
+        pick(options()[active]);
+      } else if (event.key === "Escape" && !list.hidden) {
+        event.preventDefault();
+        close();
+      }
+    });
+    list.addEventListener("mousedown", event => event.preventDefault()); // keeps the field focused until the click
+    list.addEventListener("click", event => {
+      const option = event.target.closest("[role=option]");
+      if (!option) return;
+      pick(option);
+      input.blur(); // hides the phone keyboard
+    });
   };
 
   // ============ Theme (dark by default) ============
@@ -1299,7 +1408,8 @@
     ["name", "rarity", "variant"].forEach(f =>
       $(`${prefix}-${f}`).addEventListener("input", prefix === "calc" ? renderCalc : renderTables));
   });
-  $("droids").innerHTML = Object.keys(DROIDS).sort().map(n => `<option value="${n}">`).join("");
+  addPicker($("calc-name"), Object.keys(DROIDS));
+  addPicker($("tables-name"), Object.keys(DROIDS));
 
   const readPlan = () => update({ path: Number($("path").value), level: Number($("level").value), target: Number($("target").value) });
   $("level").addEventListener("change", () => { syncTarget(); readPlan(); });
@@ -1316,7 +1426,7 @@
   });
 
   // ---- My droids ----
-  $("all-droids").innerHTML = Object.keys(CATALOG).sort().map(n => `<option value="${n}">`).join("");
+  addPicker($("add-name"), Object.keys(CATALOG));
   setOptions($("add-variant"), OWNED_VARIANTS.map(v => [v, v]));
   setOptions($("inv-status"), [["", "All"], ...Object.entries(STATUS).map(([id, s]) => [id, s.label])]);
   $("inv-status").addEventListener("change", renderInventory);
@@ -1324,10 +1434,11 @@
 
   $("add-form").addEventListener("submit", event => {
     event.preventDefault();
-    const name = normalize($("add-name").value);
+    const key = searchKey($("add-name").value);
+    const name = Object.keys(CATALOG).find(n => searchKey(n) === key);
     const quantity = Number($("add-qty").value);
     const variant = $("add-variant").value;
-    if (!Object.hasOwn(CATALOG, name)) {
+    if (!name) {
       $("add-name").classList.add("invalid");
       $("add-name").focus();
       say("Droid not found. Pick one from the list.", true);

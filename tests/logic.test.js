@@ -10,7 +10,8 @@ const script = read("index.html").split("<script>").pop().split("</script>")[0];
 const [logic, ui] = script.split("// ============ UI ============");
 assert.ok(ui, "UI marker not found in index.html");
 const app = new Function(`${logic}; return { REBIRTHS, DROIDS, FUSIONS, CATALOG, VARIANTS, OWNED_VARIANTS, MAX_LEVEL,
-  planFor, droidStatus, countsAs, rankOf, analyzeInventory, requirementStatus, serializeState, parseState };`)();
+  planFor, droidStatus, countsAs, rankOf, analyzeInventory, requirementStatus, serializeState, parseState,
+  searchKey, searchDroids, matchesDroid };`)();
 
 const copy = text => {
   const cut = text.lastIndexOf(" ");
@@ -157,6 +158,16 @@ test("selling every spare droid never loses a requirement (random inventories)",
     }
   }
   assert.ok(spares > 1000);
+});
+
+test("droid search ignores case, spaces and hyphens, and lists names starting with the text first", () => {
+  const names = Object.keys(app.CATALOG);
+  assert.equal(new Set(names.map(app.searchKey)).size, names.length, "two droids share the same search key");
+  assert.deepEqual(app.searchDroids(names, "xonk"), ["X-ONK"]);
+  assert.deepEqual(app.searchDroids(["AB-R2", "R2", "BB9", "R2-X"], " r 2"), ["R2", "R2-X", "AB-R2"]);
+  assert.equal(app.searchDroids(names, "").length, names.length);
+  assert.deepEqual(app.searchDroids(names, "nope"), []);
+  assert.ok(app.matchesDroid("BAL-CORE", { name: "balcore", rarity: "" }));
 });
 
 test("saved state survives a round trip", () => {
