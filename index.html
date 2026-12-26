@@ -35,7 +35,20 @@
   h1 { margin: 0 0 4px; font-size: 1.6rem; }
   h2 { font-size: 1.15rem; color: var(--header); margin: 28px 0 4px; }
   .version { font-size: .9rem; font-weight: 600; color: var(--muted); }
-  .subtitle { margin: 0 0 20px; color: var(--muted); font-style: italic; }
+  .subtitle { margin: 0; color: var(--muted); font-style: italic; }
+
+  .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; margin-bottom: 20px; }
+  .topbar a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 2px solid var(--header);
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--header);
+    text-decoration: none;
+  }
+  .topbar a:hover { background: var(--header); color: #fff; }
   .hint { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--header); margin-bottom: 20px; }
@@ -149,8 +162,15 @@
 </head>
 <body>
 <main>
-  <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.0</span></h1>
-  <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
+  <header class="page-header">
+    <div>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.0</span></h1>
+      <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
+    </div>
+    <div class="topbar">
+      <a href="https://story-games.github.io/droid-tycoon-fusion-calculator/">Fusion Calculator</a>
+    </div>
+  </header>
 
   <nav class="tabs">
     <button class="tab active" type="button" data-tab="calc">Calculator</button>

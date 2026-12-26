@@ -2,6 +2,10 @@
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
+**Live:** https://story-games.github.io/droid-tycoon-rebirth-calcutor/
+
+> **Looking for a fusion calculator?** Try the [Droid Tycoon Fusion Calculator](https://story-games.github.io/droid-tycoon-fusion-calculator/).
+
 ## Features
 
 - **Calculator**: pick your path, current rebirth level and target level to see:
@@ -13,7 +17,7 @@ Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids y
 
 ## How to use
 
-Open `index.html` in your browser. No build or dependencies needed.
+Open the live link above, or open `index.html` in your browser. No build or dependencies needed.
 
 ### English
 
@@ -60,3 +64,7 @@ Made by **hckoalla** at **Story Games**.
 - [Website](https://www.storygames.com.br/)
 
 Fan-made tool. Not affiliated with Epic Games, Lucasfilm or Disney. Fortnite and Star Wars are trademarks of their respective owners.
+
+## Related project
+
+- [Droid Tycoon Fusion Calculator](https://github.com/story-games/droid-tycoon-fusion-calculator) (repository)
