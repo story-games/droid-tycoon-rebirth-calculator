@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.1.1</title>
+<title>Droid Tycoon Rebirth Calculator v0.2.0</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -33,6 +33,8 @@
     --sell-bg: #173a2a;
     --warn: #fcd34d;
     --warn-bg: #453411;
+    --fail: #fca5a5;
+    --fail-bg: #43202a;
     --shadow: 0 1px 3px rgba(0,0,0,.3);
   }
   :root[data-theme="light"] {
@@ -54,6 +56,8 @@
     --sell-bg: #dcfce7;
     --warn: #92400e;
     --warn-bg: #fef3c7;
+    --fail: #991b1b;
+    --fail-bg: #fde2e2;
     --shadow: 0 1px 3px rgba(0,0,0,.08);
   }
   * { box-sizing: border-box; }
@@ -154,6 +158,8 @@
   .variant.Stellar { background: #c2410c; color: #fff; }
   .variant.Kyber { background: #f8fafc; color: #0f172a; border: 2px solid #64748b; }
 
+  .variant.Scourge { background: #7f1d1d; color: #fff; }
+
   .rarity { font-weight: 700; }
   .rarity.Common { color: var(--common); }
   .rarity.Rare { color: var(--rare); }
@@ -164,6 +170,7 @@
   .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: .8rem; font-weight: 700; }
   .badge.sell { background: var(--sell-bg); color: var(--sell); }
   .badge.back { background: var(--warn-bg); color: var(--warn); }
+  .badge.missing { background: var(--fail-bg); color: var(--fail); }
   .badge.keep { background: var(--accent); color: var(--heading); }
 
   .table-wrap { overflow-x: auto; background: var(--card); border-radius: 10px; box-shadow: var(--shadow); }
@@ -178,6 +185,29 @@
   .step { white-space: nowrap; }
   .sub { display: block; margin-top: 4px; }
 
+  .add-form { grid-template-columns: 2fr 1fr 1fr auto; }
+  .btn {
+    padding: 10px 16px;
+    border: 2px solid var(--header);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--heading);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--header); color: #fff; }
+  .btn:hover { opacity: .9; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.small { padding: 4px 10px; font-size: .85rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .message { min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+  .message.error { color: var(--fail); }
+  input.invalid { border-color: var(--mythic); }
+  .counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .inline-filter { max-width: 260px; margin-bottom: 12px; }
+  td select { min-width: 110px; padding: 6px 8px; font-size: .9rem; }
+
   .text { background: var(--card); padding: 12px 24px 20px; border-radius: 10px; box-shadow: var(--shadow); line-height: 1.5; }
   .text + .text { margin-top: 20px; }
   .text h2 { margin-top: 16px; }
@@ -190,8 +220,14 @@
   .disclaimer { margin-top: 20px; color: var(--muted); font-size: .8rem; }
 
   @media (max-width: 640px) {
-    .inputs, .inputs.four, .cards { grid-template-columns: 1fr; }
+    .inputs, .inputs.four, .add-form, .cards { grid-template-columns: 1fr; }
     .tab { padding: 10px 12px; font-size: .9rem; }
+    .inventory thead { display: none; }
+    .inventory tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px; border-bottom: 1px solid var(--accent); }
+    .inventory td { padding: 0; border: none; }
+    .inventory td:nth-child(4) { grid-column: 1 / -1; order: 1; }
+    .inventory td:nth-child(5) { text-align: right; }
+    .inventory td.empty { grid-column: 1 / -1; }
     .need th:nth-child(2), .need td:nth-child(2) { display: none; }
   }
 </style>
@@ -200,7 +236,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.1.1</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.0</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -211,6 +247,7 @@
 
   <nav class="tabs">
     <button class="tab active" type="button" data-tab="calc">Calculator</button>
+    <button class="tab" type="button" data-tab="droids">My droids</button>
     <button class="tab" type="button" data-tab="tables">Tables</button>
     <button class="tab" type="button" data-tab="help">How to use</button>
     <button class="tab" type="button" data-tab="credits">Credits</button>
@@ -252,6 +289,46 @@
     </div>
   </section>
 
+  <!-- ===================== MY DROIDS ===================== -->
+  <section class="panel" id="panel-droids" hidden>
+    <p class="hint" id="inv-context"></p>
+    <form class="inputs add-form" id="add-form">
+      <label>Droid <input id="add-name" type="search" list="all-droids" autocomplete="off" placeholder="e.g. R2"></label>
+      <label>Variant <select id="add-variant"></select></label>
+      <label>Quantity <input id="add-qty" type="number" min="1" max="99" value="1"></label>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <p class="message" id="inv-message" role="status"></p>
+
+    <h2 id="inv-title"></h2>
+    <div class="counts" id="inv-counts"></div>
+    <label class="inline-filter">Status <select id="inv-status"></select></label>
+    <div class="table-wrap">
+      <table class="inventory">
+        <thead><tr><th>Droid</th><th>Variant</th><th>Status</th><th>Details</th><th></th></tr></thead>
+        <tbody id="inv-rows"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="inv-warning" style="margin-top:12px"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell spare droids yet.</p>
+
+    <h2 id="missing-title"></h2>
+    <p class="hint">Required up to your target level, and none of your droids covers these levels yet.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Levels to cover</th></tr></thead>
+        <tbody id="missing-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="inv-export" type="button">Export to file</button>
+      <button class="btn" id="inv-import" type="button">Import from file</button>
+      <button class="btn" id="inv-clear" type="button">Remove all droids</button>
+      <input id="inv-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="hint" style="margin-top:12px">Everything is saved only in this browser. Export a file to keep a backup or to move to another device.</p>
+  </section>
+
   <!-- ===================== TABLES ===================== -->
   <section class="panel" id="panel-tables" hidden>
     <section class="inputs four">
@@ -280,6 +357,18 @@
         <li><strong>Current rebirth level:</strong> how many rebirths you have done on this path. If you have not done any yet, use 0.</li>
         <li><strong>Target level:</strong> how far you plan to go before your Super Rebirth. It decides which droids are still useful.</li>
       </ol>
+
+      <h3>My droids</h3>
+      <ul>
+        <li>Add every copy you own, with its variant. Fusion droids too. Register a Kyber only after you activate it.</li>
+        <li><span class="badge sell">Ready</span> Keep it: it already has the highest variant you will need.</li>
+        <li><span class="badge back">Upgrade</span> Keep it and upgrade it to the variants shown, by those levels.</li>
+        <li><span class="badge keep">Keep for now</span> A fusion droid that covers only some levels, or that counts as a droid you are missing but has a variant that is too low.</li>
+        <li><span class="badge missing">Spare</span> Not required up to your target level, or already covered by another droid you own. It can be sold.</li>
+        <li>A rebirth does not consume your droids: you only need to own them. One copy, upgraded over time, is enough.</li>
+        <li>A Super Rebirth removes your droids, so update your list after one.</li>
+        <li>Your list is saved only in this browser. Use Export to keep a backup.</li>
+      </ul>
 
       <h3>Rarity and variant</h3>
       <ul>
@@ -311,6 +400,18 @@
         <li><strong>Nível atual (Current rebirth level):</strong> quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.</li>
         <li><strong>Nível alvo (Target level):</strong> até onde você pretende ir antes do Super Rebirth. É ele que define o que ainda é útil.</li>
       </ol>
+
+      <h3>Meus droids (My droids)</h3>
+      <ul>
+        <li>Adicione cada cópia que você tem, com a variante dela. Os droids de fusão também. Só registre um Kyber depois de ativá-lo.</li>
+        <li><span class="badge sell">Ready</span> (pronto) Guarde: ele já tem a maior variante de que você vai precisar.</li>
+        <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore até as variantes indicadas, até aqueles níveis.</li>
+        <li><span class="badge keep">Keep for now</span> (guarde por enquanto) Um droid de fusão que cobre só alguns níveis, ou que conta como um droid que falta, mas está com a variante baixa.</li>
+        <li><span class="badge missing">Spare</span> (sobrando) Não é pedido até o seu nível alvo, ou outro droid seu já cobre o pedido. Pode vender.</li>
+        <li>O renascimento não gasta os droids: você só precisa ter. Uma cópia, melhorada aos poucos, é suficiente.</li>
+        <li>O Super Rebirth remove os seus droids, então atualize a lista depois dele.</li>
+        <li>A lista fica salva só neste navegador. Use Export para guardar uma cópia.</li>
+      </ul>
 
       <h3>Raridade e variante</h3>
       <ul>
@@ -363,6 +464,7 @@
   </section>
 
   <datalist id="droids"></datalist>
+  <datalist id="all-droids"></datalist>
 </main>
 
 <script>
@@ -484,6 +586,45 @@
     "RIC-1200": { rarity: "Mythic", type: "Worker" },
     "SNOW MOUSE": { rarity: "Mythic", type: "Worker" },
     "TRI-TEK": { rarity: "Mythic", type: "Astromech" },
+  };
+
+  // Not required up to level 40, but players may own them.
+  const EXTRA_DROIDS = {
+    "LOM": { rarity: "Epic", type: "Protocol" },
+    "PZ": { rarity: "Legendary", type: "Protocol" },
+    "TDA": { rarity: "Mythic", type: "Protocol" },
+  };
+
+  // Same recipes as the fusion calculator. A fusion droid counts as every droid in its recipe.
+  const FUSIONS = {
+    "ION PROBE": { rarity: "Common", type: "Worker", recipe: ["MOUSE", "MOUSE", "ID10"] },
+    "QUAD SENTRY": { rarity: "Common", type: "Astromech", recipe: ["R5", "R5", "ID10"] },
+    "LFT-3R": { rarity: "Common", type: "Battle", recipe: ["IMPERIAL PROBE", "IMPERIAL PROBE", "GONK"] },
+    "WHL-EX": { rarity: "Rare", type: "Worker", recipe: ["ARG", "MOUSE", "MOUSE"] },
+    "ZRO-TEC": { rarity: "Rare", type: "Astromech", recipe: ["ID10", "ID10", "2BB"] },
+    "BTL-R": { rarity: "Rare", type: "Battle", recipe: ["R9", "BDX EXPLORER", "B1 BATTLE"] },
+    "N-UL": { rarity: "Epic", type: "Worker", recipe: ["B1 HEAVY", "GUNRUNNER", "BB"] },
+    "SCRP-R": { rarity: "Epic", type: "Astromech", recipe: ["GONK", "GROUNDMECH", "R6"] },
+    "ARM-CORE": { rarity: "Epic", type: "Battle", recipe: ["ARG", "ARG", "B2 HEAVY"] },
+    "OPT-AR": { rarity: "Epic", type: "Battle", recipe: ["R2", "R2", "B2 SUPER"] },
+    "STRD-3": { rarity: "Epic", type: "Worker", recipe: ["SENATE HOVERCAM", "SENATE HOVERCAM", "MPH"] },
+    "BI-BIT": { rarity: "Epic", type: "Astromech", recipe: ["R9", "R9", "EGL"] },
+    "RO-TOR": { rarity: "Legendary", type: "Worker", recipe: ["BB9", "PIT", "B1 BATTLE"] },
+    "FUS-3": { rarity: "Legendary", type: "Worker", recipe: ["R7", "B-U4D", "B-U4D"] },
+    "ORB-XL": { rarity: "Legendary", type: "Battle", recipe: ["CB", "GUNRUNNER", "B2-RP"] },
+    "QIK-BIT": { rarity: "Legendary", type: "Astromech", recipe: ["GROUNDMECH", "GROUNDMECH", "BB9"] },
+    "TOR-Q": { rarity: "Legendary", type: "Battle", recipe: ["KT", "KT", "B2-RP"] },
+    "HV-EE": { rarity: "Legendary", type: "Astromech", recipe: ["JO9-4MN", "BB9", "BB9"] },
+    "RIV-3T": { rarity: "Mythic", type: "Worker", recipe: ["KX", "IG", "RIC"] },
+    "LUG-G": { rarity: "Mythic", type: "Worker", recipe: ["LOADLIFTER", "ID10", "R5"] },
+    "X-ONK": { rarity: "Mythic", type: "Battle", recipe: ["KX", "KX", "GONK"] },
+    "SRV-O": { rarity: "Mythic", type: "Battle", recipe: ["RIC-1200", "B1 HEAVY", "B1 HEAVY"] },
+    "AXI-POD": { rarity: "Mythic", type: "Astromech", recipe: ["RIC", "BDX EXPLORER", "R7"] },
+    "LOW-MO": { rarity: "Mythic", type: "Astromech", recipe: ["A-LT", "A-LT", "LOADLIFTER"] },
+    "AX-L": { rarity: "Mythic", type: "Battle", recipe: ["MPH", "IG", "IG"] },
+    "MO-TRO": { rarity: "Mythic", type: "Astromech", recipe: ["A-LT", "A-LT", "ECG"] },
+    "SKM-MR": { rarity: "Mythic", type: "Astromech", recipe: ["A-LT", "A-LT", "SNOW MOUSE"] },
+    "KL-NK": { rarity: "Mythic", type: "Protocol", recipe: ["PZ", "PZ", "RIC"] },
   };
 
   // One line per rebirth level (first line = level 1): "<droid> <minimum variant>".
@@ -793,11 +934,127 @@
   const matchesRequirement = (droid, filter) =>
     matchesDroid(droid.name, filter) && (!filter.variant || droid.variant === filter.variant);
 
+  // ============ Inventory logic (no DOM) — see docs/inventory.md ============
+  const CATALOG = { ...DROIDS, ...EXTRA_DROIDS, ...FUSIONS };
+  // Scourge replaces any variant the station asks for, so it ranks above Kyber here.
+  const OWNED_VARIANTS = [...VARIANTS, "Scourge"];
+  const rankOf = variant => OWNED_VARIANTS.indexOf(variant);
+
+  // The droids a copy counts as: itself plus, for a fusion droid, its recipe.
+  const countsAs = name => [...new Set([name, ...(FUSIONS[name]?.recipe || [])])];
+
+  // Steps that raise the variant above the given rank, in level order.
+  const upgradesFrom = (rank, steps) => {
+    let top = rank;
+    return steps.filter(s => rankOf(s.variant) > top && (top = rankOf(s.variant), true));
+  };
+
+  // copies: [{ name, variant }]. Rebirths do not consume droids, so one copy can cover every level.
+  // Status: ready | upgrade | keep (fusion covering only some levels, or none yet) | spare.
+  const analyzeInventory = (path, current, target, copies) => {
+    const needed = planFor(path, current, target).needed.map(d => ({
+      name: d.name,
+      steps: d.steps,
+      top: Math.max(...d.steps.map(s => rankOf(s.variant))),
+    }));
+    const result = copies.map(c => ({ ...c, rank: rankOf(c.variant), status: "spare", covers: [], upgrades: [], tooLow: [], coveredBy: null, returnsAt: null }));
+    const byRank = (a, b) => b.rank - a.rank;
+    const plainOf = name => result.filter(c => c.name === name).sort(byRank);
+    const fusionsOf = name => result.filter(c => c.name !== name && countsAs(c.name).includes(name)).sort(byRank);
+    const keeperOf = {};
+    const missing = [];
+
+    // 1. Fusions that fully cover droids, the one covering the most first.
+    let open = needed;
+    const fusions = result.filter(c => FUSIONS[c.name]).sort(byRank);
+    for (;;) {
+      const options = fusions.filter(c => c.status === "spare")
+        .map(c => ({ copy: c, full: open.filter(d => c.rank >= d.top && countsAs(c.name).includes(d.name)) }))
+        .filter(o => o.full.length > 0)
+        .sort((a, b) => b.full.length - a.full.length);
+      if (options.length === 0) break;
+      const { copy, full } = options[0];
+      copy.status = "ready";
+      full.forEach(d => { copy.covers.push({ name: d.name, upTo: null }); keeperOf[d.name] = copy; });
+      open = open.filter(d => !full.includes(d));
+    }
+
+    // 2. For the others, the best copy of the droid itself, plus a fusion if it helps in the meantime.
+    open.forEach(d => {
+      const main = plainOf(d.name)[0];
+      if (main) {
+        main.upgrades = upgradesFrom(main.rank, d.steps);
+        main.status = main.upgrades.length ? "upgrade" : "ready";
+        main.covers.push({ name: d.name, upTo: null });
+        keeperOf[d.name] = main;
+      }
+      const reach = main ? main.rank : -1;
+      const helper = fusionsOf(d.name)[0];
+      const helps = helper && d.steps.some(s => rankOf(s.variant) > reach && rankOf(s.variant) <= helper.rank);
+      if (helps) {
+        if (helper.status === "spare") helper.status = "keep";
+        helper.covers.push({ name: d.name, upTo: helper.variant });
+        keeperOf[d.name] = keeperOf[d.name] || helper;
+      } else if (helper && !main) {
+        // Nothing else counts as this droid, so do not suggest selling the fusion.
+        if (helper.status === "spare") helper.status = "keep";
+        helper.tooLow.push({ name: d.name, ...d.steps[0] });
+        keeperOf[d.name] = helper;
+      }
+      if (!main) missing.push({ name: d.name, steps: d.steps.filter(s => rankOf(s.variant) > (helps ? helper.rank : -1)) });
+    });
+
+    // 3. Explain the spare ones.
+    result.filter(c => c.status === "spare").forEach(c => {
+      const keeper = countsAs(c.name).map(n => keeperOf[n]).find(Boolean);
+      if (keeper) c.coveredBy = { name: keeper.name, variant: keeper.variant };
+      else c.returnsAt = countsAs(c.name).map(n => droidStatus(path, n, current, target).returnsAt)
+        .filter(Boolean).sort((a, b) => a.level - b.level)[0] || null;
+    });
+
+    return { copies: result, missing };
+  };
+
+  // How the inventory stands for one requirement: have | upgrade | missing.
+  const requirementStatus = ({ name, variant }, copies) => {
+    const best = list => list.reduce((top, c) => (!top || rankOf(c.variant) > rankOf(top.variant) ? c : top), null);
+    const any = best(copies.filter(c => countsAs(c.name).includes(name)));
+    if (any && rankOf(any.variant) >= rankOf(variant)) return { status: "have", copy: any };
+    const own = best(copies.filter(c => c.name === name));
+    return own ? { status: "upgrade", copy: own } : { status: "missing", copy: null };
+  };
+
+  const APP_ID = "droid-tycoon-rebirth-calculator";
+  const DEFAULT_STATE = { path: 1, level: 0, target: MAX_LEVEL, droids: [] };
+
+  const serializeState = ({ path, level, target, droids }) => JSON.stringify({
+    app: APP_ID, version: 1, path, level, target,
+    droids: droids.map(({ name, variant }) => ({ name, variant })),
+  }, null, 2);
+
+  // Throws when the text is not ours; unknown droids are left out and reported in "ignored".
+  const parseState = text => {
+    const data = JSON.parse(text);
+    if (!data || data.app !== APP_ID || !Array.isArray(data.droids)) throw new Error("Not a rebirth calculator file");
+    const pick = (value, min, max, fallback) => Number.isInteger(value) && value >= min && value <= max ? value : fallback;
+    const level = pick(data.level, 0, MAX_LEVEL, DEFAULT_STATE.level);
+    const valid = data.droids.filter(d => d && Object.hasOwn(CATALOG, d.name) && OWNED_VARIANTS.includes(d.variant));
+    return {
+      state: {
+        path: pick(data.path, 1, Object.keys(PATHS).length, DEFAULT_STATE.path),
+        level,
+        target: pick(data.target, Math.min(level + 1, MAX_LEVEL), MAX_LEVEL, DEFAULT_STATE.target),
+        droids: valid.map(({ name, variant }) => ({ name, variant })),
+      },
+      ignored: data.droids.length - valid.length,
+    };
+  };
+
   // ============ UI ============
   const $ = id => document.getElementById(id);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const variantTag = v => `<span class="variant ${v}">${v}</span>`;
-  const rarityTag = name => `<span class="rarity ${DROIDS[name].rarity}">${DROIDS[name].rarity}</span> · ${DROIDS[name].type}`;
+  const rarityTag = name => `<span class="rarity ${CATALOG[name].rarity}">${CATALOG[name].rarity}</span> · ${CATALOG[name].type}`;
   const emptyRow = (cols, text) => `<tr><td class="empty" colspan="${cols}">${text}</td></tr>`;
   const setOptions = (select, items) => {
     select.innerHTML = items.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
@@ -815,6 +1072,17 @@
   const returnBadge = r => r
     ? `<span class="sub"><span class="badge back">Returns at level ${r.level}</span> ${variantTag(r.variant)}</span>`
     : "";
+
+  // Shown only once the player has registered droids.
+  const ownBadge = requirement => {
+    if (state.droids.length === 0) return "";
+    const { status, copy } = requirementStatus(requirement, state.droids);
+    if (status === "missing") return `<span class="badge missing">Missing</span>`;
+    const via = copy.name === requirement.name ? "" : ` ${copy.name}`;
+    return status === "have"
+      ? `<span class="badge sell">You have</span>${via} ${variantTag(copy.variant)}`
+      : `<span class="badge back">Upgrade yours</span> ${variantTag(copy.variant)}`;
+  };
 
   const renderNext = (next, needed) => {
     if (!next) {
@@ -834,6 +1102,7 @@
         ${variantTag(d.variant)}
         <div class="name">${d.name}</div>
         <div class="meta">${rarityTag(d.name)}</div>
+        ${state.droids.length ? `<div class="after">${ownBadge(d)}</div>` : ""}
         <div class="after">${after}</div>
       </div>`;
     }).join("");
@@ -870,6 +1139,55 @@
         <td>${rarityTag(d.name)}</td>
         <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
       </tr>`).join("") || emptyRow(3, "No droids match these filters.");
+  };
+
+  const STATUS = {
+    ready: { label: "Ready", badge: "sell" },
+    upgrade: { label: "Upgrade", badge: "back" },
+    keep: { label: "Keep for now", badge: "keep" },
+    spare: { label: "Spare", badge: "missing" },
+  };
+  const stepTags = steps => `<div class="steps">${steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div>`;
+
+  const copyDetails = (copy, target) => {
+    if (copy.status === "upgrade") return `Upgrade by level: ${stepTags(copy.upgrades)}`;
+    if (copy.status === "spare") {
+      return copy.coveredBy
+        ? `Covered by your ${copy.coveredBy.name} ${variantTag(copy.coveredBy.variant)}`
+        : `Not required up to level ${target}${returnBadge(copy.returnsAt)}`;
+    }
+    if (!FUSIONS[copy.name]) return `Nothing left to upgrade up to level ${target}`;
+    const covers = copy.covers.map(c => c.upTo ? `${c.name} (up to ${c.upTo})` : c.name).join(", ");
+    const tooLow = copy.tooLow.map(d => `<span class="sub">Too low for ${d.name}: level ${d.level} needs ${variantTag(d.variant)}</span>`).join("");
+    return (covers && `Covers ${covers}`) + tooLow;
+  };
+
+  const renderInventory = () => {
+    const { path, level, target, droids } = state;
+    const { copies, missing } = analyzeInventory(path, level, target, droids);
+    const filter = $("inv-status").value;
+    const shown = copies.filter(c => !filter || c.status === filter)
+      .sort((a, b) => a.name.localeCompare(b.name) || b.rank - a.rank || a.id - b.id);
+
+    $("inv-context").textContent = `Path ${path}, level ${level}, target level ${target}. Change them in the Calculator tab.`;
+    $("inv-title").textContent = `My droids: ${plural(copies.length, "copy", "copies")}`;
+    $("inv-counts").innerHTML = Object.entries(STATUS).map(([id, s]) =>
+      `<span class="badge ${s.badge}">${s.label}: ${copies.filter(c => c.status === id).length}</span>`).join("");
+    $("inv-rows").innerHTML = shown.map(c => `<tr>
+        <td class="name">${c.name}<span class="sub meta">${rarityTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span></td>
+        <td><select data-copy="${c.id}" aria-label="Variant of ${c.name}">${OWNED_VARIANTS.map(v =>
+          `<option${v === c.variant ? " selected" : ""}>${v}</option>`).join("")}</select></td>
+        <td><span class="badge ${STATUS[c.status].badge}">${STATUS[c.status].label}</span></td>
+        <td>${copyDetails(c, target)}</td>
+        <td><button class="btn small" type="button" data-remove="${c.id}" aria-label="Remove ${c.name} ${c.variant}">Remove</button></td>
+      </tr>`).join("") || emptyRow(5, copies.length ? "No droids with this status." : "Add the droids you own to see which ones to keep.");
+    $("inv-warning").hidden = target < MAX_LEVEL;
+    $("inv-export").disabled = $("inv-clear").disabled = droids.length === 0;
+
+    $("missing-title").textContent = `Still missing: ${plural(missing.length, "droid", "droids")}`;
+    $("missing-rows").innerHTML = missing.map(d => `<tr>
+        <td class="name">${d.name}</td><td>${rarityTag(d.name)}</td><td>${stepTags(d.steps)}</td>
+      </tr>`).join("") || emptyRow(3, "Nothing missing up to your target level.");
   };
 
   const renderTables = () => {
@@ -912,6 +1230,54 @@
   });
   labelThemeToggle();
 
+  // ============ State, saved in the browser ============
+  // The key is prefixed because the fusion calculator shares this origin.
+  const STORAGE_KEY = "rebirth-calculator:state";
+  let nextId = 1;
+  let state = { ...DEFAULT_STATE };
+
+  const withIds = s => ({ ...s, droids: s.droids.map(d => ({ ...d, id: nextId++ })) });
+  const say = (text, isError = false) => {
+    $("inv-message").textContent = text;
+    $("inv-message").classList.toggle("error", isError);
+  };
+  const ignoredNote = n => n ? ` ${plural(n, "unknown droid was", "unknown droids were")} left out.` : "";
+
+  const loadState = () => {
+    let text = null;
+    try { text = localStorage.getItem(STORAGE_KEY); } catch { /* storage blocked: start empty */ }
+    if (text === null) { state = { ...DEFAULT_STATE }; return; }
+    try {
+      const { state: saved, ignored } = parseState(text);
+      state = withIds(saved);
+      if (ignored) say(`Saved list loaded.${ignoredNote(ignored)}`, true);
+    } catch {
+      state = { ...DEFAULT_STATE };
+      try { localStorage.setItem(`${STORAGE_KEY}:backup`, text); } catch { /* nothing else to do */ }
+      say("The saved list could not be read, so this one starts empty.", true);
+    }
+  };
+
+  const saveState = () => {
+    try { localStorage.setItem(STORAGE_KEY, serializeState(state)); }
+    catch { say("This browser is blocking storage: your list will be lost when you close the page. Use Export.", true); }
+  };
+
+  const showState = () => {
+    $("path").value = state.path;
+    $("level").value = state.level;
+    syncTarget();
+    $("target").value = state.target;
+    renderCalc();
+    renderInventory();
+  };
+
+  const update = changes => {
+    state = { ...state, ...changes };
+    saveState();
+    showState();
+  };
+
   // ============ Setup ============
   const pathOptions = Object.keys(PATHS).map(p => [p, `Path ${p}`]);
   setOptions($("path"), pathOptions);
@@ -926,9 +1292,10 @@
   });
   $("droids").innerHTML = Object.keys(DROIDS).sort().map(n => `<option value="${n}">`).join("");
 
-  $("level").addEventListener("change", () => { syncTarget(); renderCalc(); });
-  $("path").addEventListener("change", renderCalc);
-  $("target").addEventListener("change", renderCalc);
+  const readPlan = () => update({ path: Number($("path").value), level: Number($("level").value), target: Number($("target").value) });
+  $("level").addEventListener("change", () => { syncTarget(); readPlan(); });
+  $("path").addEventListener("change", readPlan);
+  $("target").addEventListener("change", readPlan);
   $("tables-path").addEventListener("change", renderTables);
 
   document.querySelectorAll(".tab").forEach(tab => {
@@ -938,8 +1305,83 @@
     });
   });
 
-  syncTarget();
-  renderCalc();
+  // ---- My droids ----
+  $("all-droids").innerHTML = Object.keys(CATALOG).sort().map(n => `<option value="${n}">`).join("");
+  setOptions($("add-variant"), OWNED_VARIANTS.map(v => [v, v]));
+  setOptions($("inv-status"), [["", "All"], ...Object.entries(STATUS).map(([id, s]) => [id, s.label])]);
+  $("inv-status").addEventListener("change", renderInventory);
+  $("add-name").addEventListener("input", () => $("add-name").classList.remove("invalid"));
+
+  $("add-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = normalize($("add-name").value);
+    const quantity = Number($("add-qty").value);
+    const variant = $("add-variant").value;
+    if (!Object.hasOwn(CATALOG, name)) {
+      $("add-name").classList.add("invalid");
+      $("add-name").focus();
+      say("Droid not found. Pick one from the list.", true);
+      return;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+      say("The quantity must be between 1 and 99.", true);
+      return;
+    }
+    say(`Added ${quantity} × ${name} ${variant}.`);
+    update({ droids: [...state.droids, ...Array.from({ length: quantity }, () => ({ id: nextId++, name, variant }))] });
+    $("add-name").value = "";
+    $("add-qty").value = 1;
+    $("add-name").focus();
+  });
+
+  $("inv-rows").addEventListener("change", event => {
+    const id = Number(event.target.dataset.copy);
+    if (!id) return;
+    update({ droids: state.droids.map(d => d.id === id ? { ...d, variant: event.target.value } : d) });
+    document.querySelector(`[data-copy="${id}"]`)?.focus();
+  });
+  $("inv-rows").addEventListener("click", event => {
+    const id = Number(event.target.dataset.remove);
+    if (!id) return;
+    const { name, variant } = state.droids.find(d => d.id === id);
+    say(`Removed ${name} ${variant}.`);
+    update({ droids: state.droids.filter(d => d.id !== id) });
+  });
+  $("inv-clear").addEventListener("click", () => {
+    if (!confirm(`Remove all ${state.droids.length} droids from your list?`)) return;
+    say("All droids removed.");
+    update({ droids: [] });
+  });
+
+  $("inv-export").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([serializeState(state)], { type: "application/json" }));
+    const link = Object.assign(document.createElement("a"), { href: url, download: "my-droids.json" });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("inv-import").addEventListener("click", () => $("inv-file").click());
+  $("inv-file").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const { state: imported, ignored } = parseState(await file.text());
+      if (state.droids.length && !confirm(`Replace your ${state.droids.length} droids with the ${imported.droids.length} in this file?`)) return;
+      say(`Imported ${plural(imported.droids.length, "droid", "droids")}.${ignoredNote(ignored)}`, ignored > 0);
+      update(withIds(imported));
+    } catch {
+      say("This file is not a valid export from this page. Nothing was changed.", true);
+    } finally {
+      event.target.value = "";
+    }
+  });
+
+  // Keep other open tabs in sync, so an old tab does not overwrite newer changes.
+  addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY) { loadState(); showState(); }
+  });
+
+  loadState();
+  showState();
   renderTables();
 </script>
 </body>

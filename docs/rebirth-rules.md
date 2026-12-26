@@ -21,6 +21,8 @@ Rarity and variant are different things:
 
 The required variant is the **minimum**: a higher one also works.
 
+A rebirth does not consume the droids: you need to own them, and you keep them afterwards.
+
 ### Special cases
 
 - **Fusion** (since v1.38.0): a fusion droid at the required variant or higher counts as each droid in its recipe. One Galactic X-ONK covers a Galactic KX and a Galactic GONK.

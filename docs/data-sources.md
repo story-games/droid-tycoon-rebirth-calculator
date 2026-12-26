@@ -30,10 +30,13 @@ Both rows are on path 2. The tables use the value from the sites, which are more
 | 4 | BAL-CORE | Base | Gold |
 | 4 | 2BB | Base | Gold |
 
+LOW-MO is listed as Worker by DubTrackr and as Astromech by our fusion calculator. The page follows the fusion calculator.
+
 ## To validate in-game
 
 - [ ] The differences above.
 - [x] A variant higher than the required one works (confirmed by players).
 - [x] A fusion droid counts as the droids in its recipe (confirmed by players).
-- [ ] A normal rebirth keeps your droids. The charts suggest so, since they show when to sell each one.
+- [x] A normal rebirth keeps your droids (confirmed by players).
+- [ ] Whether a fusion droid can be upgraded after the fusion.
 - [ ] Levels 41 to 55 (v0.3.0): only DubTrackr has all of them.
