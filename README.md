@@ -1,4 +1,4 @@
-# Droid Tycoon Rebirth Calculator v0.2.0
+# Droid Tycoon Rebirth Calculator v0.2.1
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
@@ -30,6 +30,8 @@ The page opens in **dark mode**. Use the button at the top to switch to light mo
 
 4. **My droids** (optional): add every copy you own, with its variant. The page tells you which ones to keep, upgrade or sell. A rebirth does not consume your droids, but a Super Rebirth removes them, so update your list after one.
 
+> **Path**, **Current rebirth level** and **Target level** are shared by the **Calculator** and **My droids** tabs. Change them in either tab and both are updated.
+
 The variant shown is the **minimum**: if the game asks for Gold and you have Diamond, you meet the requirement. A fusion droid counts as the droids in its recipe.
 
 ### Português do Brasil
@@ -40,6 +42,8 @@ The variant shown is the **minimum**: if the game asks for Gold and you have Dia
 
 4. **Meus droids (My droids)** (opcional): adicione cada cópia que você tem, com a variante dela. A página diz quais guardar, melhorar ou vender. O renascimento não gasta os droids, mas o Super Rebirth remove, então atualize a lista depois dele.
 
+> **Path**, **Current rebirth level** e **Target level** são os mesmos nas abas **Calculator** e **My droids**. Mude em qualquer uma delas e as duas são atualizadas.
+
 A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, você cumpre o requisito. Um droid de fusão conta como os droids da receita dele.
 
 ## Roadmap
@@ -48,7 +52,8 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 |---|---|---|
 | v0.1.0 | Calculator, tables for the 6 paths up to level 40, filters and target level | Done |
 | v0.1.1 | Dark mode by default, light toggle and fusion calculator link | Done |
-| v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Current |
+| v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Done |
+| v0.2.1 | Path, current level and target level can also be changed in the My droids tab | Current |
 | v0.3.0 | Levels above 40 | Planned |
 | v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 

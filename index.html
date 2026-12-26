@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.2.0</title>
+<title>Droid Tycoon Rebirth Calculator v0.2.1</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -185,7 +185,7 @@
   .step { white-space: nowrap; }
   .sub { display: block; margin-top: 4px; }
 
-  .add-form { grid-template-columns: 2fr 1fr 1fr auto; }
+  .add-form { margin-top: 20px; grid-template-columns: 2fr 1fr 1fr auto; }
   .btn {
     padding: 10px 16px;
     border: 2px solid var(--header);
@@ -213,6 +213,7 @@
   .text h2 { margin-top: 16px; }
   .text h3 { margin: 18px 0 4px; font-size: 1rem; }
   .text li { margin-bottom: 6px; }
+  .text .note { padding: 10px 14px; border: 2px solid var(--accent); border-radius: 8px; }
   .text a { color: var(--heading); font-weight: 600; }
   .social { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .social a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--header); color: #fff; text-decoration: none; }
@@ -236,7 +237,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.0</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.1</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -253,14 +254,15 @@
     <button class="tab" type="button" data-tab="credits">Credits</button>
   </nav>
 
+  <!-- Shared by the Calculator and My droids tabs -->
+  <section class="inputs" id="plan">
+    <label>Path <select id="path"></select></label>
+    <label>Current rebirth level <select id="level"></select></label>
+    <label>Target level <select id="target"></select></label>
+  </section>
+
   <!-- ===================== CALCULATOR ===================== -->
   <section class="panel" id="panel-calc">
-    <section class="inputs">
-      <label>Path <select id="path"></select></label>
-      <label>Current rebirth level <select id="level"></select></label>
-      <label>Target level <select id="target"></select></label>
-    </section>
-
     <section class="next" id="next" aria-live="polite"></section>
 
     <section class="inputs filters">
@@ -291,7 +293,6 @@
 
   <!-- ===================== MY DROIDS ===================== -->
   <section class="panel" id="panel-droids" hidden>
-    <p class="hint" id="inv-context"></p>
     <form class="inputs add-form" id="add-form">
       <label>Droid <input id="add-name" type="search" list="all-droids" autocomplete="off" placeholder="e.g. R2"></label>
       <label>Variant <select id="add-variant"></select></label>
@@ -357,6 +358,7 @@
         <li><strong>Current rebirth level:</strong> how many rebirths you have done on this path. If you have not done any yet, use 0.</li>
         <li><strong>Target level:</strong> how far you plan to go before your Super Rebirth. It decides which droids are still useful.</li>
       </ol>
+      <p class="note"><span class="badge keep">Shared</span> <strong>Path</strong>, <strong>Current rebirth level</strong> and <strong>Target level</strong> are shared by the <strong>Calculator</strong> and <strong>My droids</strong> tabs. Change them in either tab and both are updated.</p>
 
       <h3>My droids</h3>
       <ul>
@@ -400,6 +402,7 @@
         <li><strong>Nível atual (Current rebirth level):</strong> quantos renascimentos você já fez neste caminho. Se ainda não fez nenhum, use 0.</li>
         <li><strong>Nível alvo (Target level):</strong> até onde você pretende ir antes do Super Rebirth. É ele que define o que ainda é útil.</li>
       </ol>
+      <p class="note"><span class="badge keep">Compartilhado</span> <strong>Path</strong>, <strong>Current rebirth level</strong> e <strong>Target level</strong> são os mesmos nas abas <strong>Calculator</strong> e <strong>My droids</strong>. Mude em qualquer uma delas e as duas são atualizadas.</p>
 
       <h3>Meus droids (My droids)</h3>
       <ul>
@@ -1176,7 +1179,6 @@
     const shown = copies.filter(c => !filter || c.status === filter)
       .sort((a, b) => a.name.localeCompare(b.name) || b.rank - a.rank || a.id - b.id);
 
-    $("inv-context").textContent = `Path ${path}, level ${level}, target level ${target}. Change them in the Calculator tab.`;
     $("inv-title").textContent = `My droids: ${plural(copies.length, "copy", "copies")}`;
     $("inv-counts").innerHTML = Object.entries(STATUS).map(([id, s]) =>
       `<span class="badge ${s.badge}">${s.label}: ${copies.filter(c => c.status === id).length}</span>`).join("");
@@ -1309,6 +1311,7 @@
     tab.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
       document.querySelectorAll(".panel").forEach(p => (p.hidden = p.id !== `panel-${tab.dataset.tab}`));
+      $("plan").hidden = !["calc", "droids"].includes(tab.dataset.tab);
     });
   });
 
