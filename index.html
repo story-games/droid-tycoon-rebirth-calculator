@@ -312,7 +312,7 @@
     <p class="hint" id="inv-warning" style="margin-top:12px"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell spare droids yet.</p>
 
     <h2 id="missing-title"></h2>
-    <p class="hint">Required up to your target level, and none of your droids covers these levels yet.</p>
+    <p class="hint">Required up to your target level, and none of your droids counts as them.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Droid</th><th>Rarity</th><th>Levels to cover</th></tr></thead>
@@ -362,8 +362,8 @@
       <ul>
         <li>Add every copy you own, with its variant. Fusion droids too. Register a Kyber only after you activate it.</li>
         <li><span class="badge sell">Ready</span> Keep it: it already has the highest variant you will need.</li>
-        <li><span class="badge back">Upgrade</span> Keep it and upgrade it to the variants shown, by those levels.</li>
-        <li><span class="badge keep">Keep for now</span> A fusion droid that covers only some levels, or that counts as a droid you are missing but has a variant that is too low.</li>
+        <li><span class="badge back">Upgrade</span> Keep it and upgrade it with chips to the variants shown, by those levels. This works for fusion droids too.</li>
+        <li><span class="badge keep">Keep for now</span> A fusion droid that covers some levels until you upgrade another copy.</li>
         <li><span class="badge missing">Spare</span> Not required up to your target level, or already covered by another droid you own. It can be sold.</li>
         <li>A rebirth does not consume your droids: you only need to own them. One copy, upgraded over time, is enough.</li>
         <li>A Super Rebirth removes your droids, so update your list after one.</li>
@@ -405,8 +405,8 @@
       <ul>
         <li>Adicione cada cópia que você tem, com a variante dela. Os droids de fusão também. Só registre um Kyber depois de ativá-lo.</li>
         <li><span class="badge sell">Ready</span> (pronto) Guarde: ele já tem a maior variante de que você vai precisar.</li>
-        <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore até as variantes indicadas, até aqueles níveis.</li>
-        <li><span class="badge keep">Keep for now</span> (guarde por enquanto) Um droid de fusão que cobre só alguns níveis, ou que conta como um droid que falta, mas está com a variante baixa.</li>
+        <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore com chips até as variantes indicadas, até aqueles níveis. Vale também para droids de fusão.</li>
+        <li><span class="badge keep">Keep for now</span> (guarde por enquanto) Um droid de fusão que cobre alguns níveis até você melhorar outra cópia.</li>
         <li><span class="badge missing">Spare</span> (sobrando) Não é pedido até o seu nível alvo, ou outro droid seu já cobre o pedido. Pode vender.</li>
         <li>O renascimento não gasta os droids: você só precisa ter. Uma cópia, melhorada aos poucos, é suficiente.</li>
         <li>O Super Rebirth remove os seus droids, então atualize a lista depois dele.</li>
@@ -950,14 +950,14 @@
   };
 
   // copies: [{ name, variant }]. Rebirths do not consume droids, so one copy can cover every level.
-  // Status: ready | upgrade | keep (fusion covering only some levels, or none yet) | spare.
+  // Status: ready | upgrade | keep (fusion that helps until another copy is upgraded) | spare.
   const analyzeInventory = (path, current, target, copies) => {
     const needed = planFor(path, current, target).needed.map(d => ({
       name: d.name,
       steps: d.steps,
       top: Math.max(...d.steps.map(s => rankOf(s.variant))),
     }));
-    const result = copies.map(c => ({ ...c, rank: rankOf(c.variant), status: "spare", covers: [], upgrades: [], tooLow: [], coveredBy: null, returnsAt: null }));
+    const result = copies.map(c => ({ ...c, rank: rankOf(c.variant), status: "spare", covers: [], upgrades: [], upgradeFor: [], coveredBy: null, returnsAt: null }));
     const byRank = (a, b) => b.rank - a.rank;
     const plainOf = name => result.filter(c => c.name === name).sort(byRank);
     const fusionsOf = name => result.filter(c => c.name !== name && countsAs(c.name).includes(name)).sort(byRank);
@@ -979,32 +979,38 @@
       open = open.filter(d => !full.includes(d));
     }
 
-    // 2. For the others, the best copy of the droid itself, plus a fusion if it helps in the meantime.
+    // 2. For the others, upgrade the best copy of the droid itself. A better fusion is kept in the meantime.
+    const orphans = [];
     open.forEach(d => {
       const main = plainOf(d.name)[0];
-      if (main) {
-        main.upgrades = upgradesFrom(main.rank, d.steps);
-        main.status = main.upgrades.length ? "upgrade" : "ready";
-        main.covers.push({ name: d.name, upTo: null });
-        keeperOf[d.name] = main;
-      }
-      const reach = main ? main.rank : -1;
+      if (!main) { orphans.push(d); return; }
+      main.upgrades = upgradesFrom(main.rank, d.steps);
+      main.status = main.upgrades.length ? "upgrade" : "ready";
+      main.covers.push({ name: d.name, upTo: null });
+      keeperOf[d.name] = main;
       const helper = fusionsOf(d.name)[0];
-      const helps = helper && d.steps.some(s => rankOf(s.variant) > reach && rankOf(s.variant) <= helper.rank);
-      if (helps) {
+      if (helper && d.steps.some(s => rankOf(s.variant) > main.rank && rankOf(s.variant) <= helper.rank)) {
         if (helper.status === "spare") helper.status = "keep";
         helper.covers.push({ name: d.name, upTo: helper.variant });
-        keeperOf[d.name] = keeperOf[d.name] || helper;
-      } else if (helper && !main) {
-        // Nothing else counts as this droid, so do not suggest selling the fusion.
-        if (helper.status === "spare") helper.status = "keep";
-        helper.tooLow.push({ name: d.name, ...d.steps[0] });
-        keeperOf[d.name] = helper;
       }
-      if (!main) missing.push({ name: d.name, steps: d.steps.filter(s => rankOf(s.variant) > (helps ? helper.rank : -1)) });
     });
 
-    // 3. Explain the spare ones.
+    // 3. Droids that only a fusion counts as: upgrade the best fusion, preferring the one that solves more of them.
+    const solves = c => orphans.filter(d => countsAs(c.name).includes(d.name)).length;
+    orphans.forEach(d => {
+      const fusion = fusionsOf(d.name).sort((x, y) => y.rank - x.rank || solves(y) - solves(x))[0];
+      if (!fusion) { missing.push({ name: d.name, steps: d.steps }); return; }
+      fusion.status = "upgrade";
+      fusion.upgradeFor.push(d.name);
+      keeperOf[d.name] = fusion;
+    });
+    result.filter(c => c.upgradeFor.length).forEach(c => {
+      const steps = orphans.filter(d => c.upgradeFor.includes(d.name)).flatMap(d => d.steps)
+        .sort((x, y) => x.level - y.level || rankOf(y.variant) - rankOf(x.variant));
+      c.upgrades = upgradesFrom(c.rank, steps);
+    });
+
+    // 4. Explain the spare ones.
     result.filter(c => c.status === "spare").forEach(c => {
       const keeper = countsAs(c.name).map(n => keeperOf[n]).find(Boolean);
       if (keeper) c.coveredBy = { name: keeper.name, variant: keeper.variant };
@@ -1020,7 +1026,7 @@
     const best = list => list.reduce((top, c) => (!top || rankOf(c.variant) > rankOf(top.variant) ? c : top), null);
     const any = best(copies.filter(c => countsAs(c.name).includes(name)));
     if (any && rankOf(any.variant) >= rankOf(variant)) return { status: "have", copy: any };
-    const own = best(copies.filter(c => c.name === name));
+    const own = best(copies.filter(c => c.name === name)) || any;
     return own ? { status: "upgrade", copy: own } : { status: "missing", copy: null };
   };
 
@@ -1081,7 +1087,7 @@
     const via = copy.name === requirement.name ? "" : ` ${copy.name}`;
     return status === "have"
       ? `<span class="badge sell">You have</span>${via} ${variantTag(copy.variant)}`
-      : `<span class="badge back">Upgrade yours</span> ${variantTag(copy.variant)}`;
+      : `<span class="badge back">Upgrade yours</span>${via} ${variantTag(copy.variant)}`;
   };
 
   const renderNext = (next, needed) => {
@@ -1150,16 +1156,17 @@
   const stepTags = steps => `<div class="steps">${steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div>`;
 
   const copyDetails = (copy, target) => {
-    if (copy.status === "upgrade") return `Upgrade by level: ${stepTags(copy.upgrades)}`;
     if (copy.status === "spare") {
       return copy.coveredBy
         ? `Covered by your ${copy.coveredBy.name} ${variantTag(copy.coveredBy.variant)}`
         : `Not required up to level ${target}${returnBadge(copy.returnsAt)}`;
     }
-    if (!FUSIONS[copy.name]) return `Nothing left to upgrade up to level ${target}`;
+    const upgrade = copy.upgrades.length
+      ? `Upgrade by level${copy.upgradeFor.length ? `, for ${copy.upgradeFor.join(", ")}` : ""}: ${stepTags(copy.upgrades)}`
+      : "";
+    if (!FUSIONS[copy.name]) return upgrade || `Nothing left to upgrade up to level ${target}`;
     const covers = copy.covers.map(c => c.upTo ? `${c.name} (up to ${c.upTo})` : c.name).join(", ");
-    const tooLow = copy.tooLow.map(d => `<span class="sub">Too low for ${d.name}: level ${d.level} needs ${variantTag(d.variant)}</span>`).join("");
-    return (covers && `Covers ${covers}`) + tooLow;
+    return (covers && `Covers ${covers}. `) + upgrade;
   };
 
   const renderInventory = () => {

@@ -95,17 +95,23 @@ test("one fusion covers several droids and makes their copies spare", () => {
 });
 
 test("a fusion that covers only some levels never replaces the droid itself", () => {
-  const { copies } = analyze(["OPT-AR Diamond", "R2 Gold"]);
-  assert.deepEqual(copies.map(c => c.status), ["keep", "upgrade"]);
-  const alone = analyze(["OPT-AR Diamond"]);
-  assert.deepEqual(alone.missing.find(d => d.name === "R2").steps, [{ level: 12, variant: "Rainbow" }]);
+  const { copies } = analyze(["OPT-AR Diamond", "R2 Gold", "B2 SUPER Gold"]);
+  assert.deepEqual(copies.map(c => c.status), ["keep", "upgrade", "upgrade"]);
 });
 
-test("a fusion with a low variant is kept while nothing else counts as the droid", () => {
-  const [fusion] = analyze(["OPT-AR Gold", "R2 Diamond"]).copies;
-  assert.equal(fusion.status, "keep");
-  assert.deepEqual(fusion.tooLow, [{ name: "B2 SUPER", level: 10, variant: "Diamond" }]);
+test("a fusion is upgraded when it is the only one that counts as a droid", () => {
+  const { copies: [fusion], missing } = analyze(["OPT-AR Gold", "R2 Diamond"]);
+  assert.equal(fusion.status, "upgrade");
+  assert.deepEqual(fusion.upgradeFor, ["B2 SUPER"]);
+  assert.deepEqual(fusion.upgrades, [{ level: 10, variant: "Diamond" }, { level: 13, variant: "Rainbow" }]);
+  assert.ok(!missing.some(d => d.name === "B2 SUPER"));
   assert.equal(analyze(["OPT-AR Gold", "R2 Diamond", "B2 SUPER Gold"]).copies[0].status, "spare");
+});
+
+test("one fusion upgrade serves several droids, without repeated steps", () => {
+  const [fusion] = analyze(["OPT-AR Gold"]).copies;
+  assert.deepEqual([...fusion.upgradeFor].sort(), ["B2 SUPER", "R2"]);
+  assert.deepEqual(fusion.upgrades, [{ level: 10, variant: "Diamond" }, { level: 12, variant: "Rainbow" }]);
 });
 
 test("next rebirth status: have, upgrade or missing", () => {
@@ -115,7 +121,7 @@ test("next rebirth status: have, upgrade or missing", () => {
   assert.equal(status("R2 Diamond", "R2 Gold"), "upgrade");
   assert.equal(status("R2 Diamond", "BB9 Kyber"), "missing");
   assert.equal(status("KX Galactic", "X-ONK Galactic"), "have");
-  assert.equal(status("KX Galactic", "X-ONK Gold"), "missing");
+  assert.equal(status("KX Galactic", "X-ONK Gold"), "upgrade");
   assert.equal(status("R2 Kyber", "R2 Scourge"), "have");
 });
 
@@ -143,7 +149,11 @@ test("selling every spare droid never loses a requirement (random inventories)",
         assert.equal(after === "have", before === "have", `path ${p}, ${level} to ${target}: ${name} ${variant}`);
       }
       assert.equal(counts(kept, name), counts(droids, name), `${name} lost every copy`);
-      if (!counts(droids, name)) assert.ok(missing.some(m => m.name === name), `${name} should be missing`);
+      assert.equal(missing.some(m => m.name === name), !counts(droids, name), `${name} missing`);
+      // Following the advice must be enough: some kept copy reaches the highest variant.
+      const top = Math.max(...steps.map(s => app.rankOf(s.variant)));
+      const reach = c => Math.max(c.rank, ...c.upgrades.map(u => app.rankOf(u.variant)));
+      if (counts(droids, name)) assert.ok(kept.some(c => app.countsAs(c.name).includes(name) && reach(c) >= top), `${name} plan is not enough`);
     }
   }
   assert.ok(spares > 1000);

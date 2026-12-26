@@ -15,20 +15,20 @@ The "My droids" tab (v0.2.0) compares the droids the player owns with everything
 | Status | Meaning |
 |---|---|
 | Ready | Keep it. It already has the highest variant that will be required |
-| Upgrade | Keep it and upgrade it. The page lists the variants and levels |
-| Keep for now | A fusion droid that covers only some levels, or that counts as a missing droid but has a variant that is too low |
+| Upgrade | Keep it and upgrade it with chips. The page lists the variants and levels |
+| Keep for now | A fusion droid that covers some levels until another copy is upgraded |
 | Spare | Not required up to the target level, or another droid the player owns already covers it |
 
-The page never tells the player to upgrade a fusion droid, because we have not confirmed whether that is possible.
+Fusion droids can also be upgraded with chips (confirmed by players). The page only suggests it when no copy of the droid itself exists, because the cost depends on rarity: upgrading a Mythic fusion to cover a Common droid is much more expensive than upgrading that droid.
 
 ## How copies are chosen (`analyzeInventory`)
 
 1. Fusion droids that fully cover one or more required droids come first, starting with the one that covers the most.
 2. For the remaining droids, the copy with the highest variant is kept. A fusion droid is also kept if it covers levels that copy does not cover yet.
-3. If only a fusion droid counts as a required droid, it is kept even when its variant is too low.
+3. If only fusion droids count as a required droid, the one with the highest variant is upgraded. On a tie, the one that solves more droids wins.
 4. Everything else is spare.
 
-The main guarantee, checked by a randomized test: **selling every spare droid never makes a requirement harder to meet**.
+The main guarantee, checked by a randomized test: **selling every spare droid never makes a requirement harder to meet**, and following the suggested upgrades is enough for every droid the player has a copy or fusion of.
 
 ## Storage
 
