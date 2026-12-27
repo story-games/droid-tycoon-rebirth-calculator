@@ -65,7 +65,6 @@ What we already know about the next versions is in [docs/roadmap.md](docs/roadma
 - `index.html`: single page (HTML + CSS + vanilla JS).
 - `tests/`: logic tests, run with `node --test` (no dependencies).
 - `docs/`: rules, tables, inventory logic, data sources, scope and next versions ([start here](docs/README.md)).
-- `handoff/`: daily work log, in Brazilian Portuguese.
 
 ## Data
 
