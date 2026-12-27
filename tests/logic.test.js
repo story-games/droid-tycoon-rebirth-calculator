@@ -226,9 +226,11 @@ test("droid search ignores case, spaces and hyphens, and lists names starting wi
   assert.ok(app.matchesDroid("BAL-CORE", { name: "balcore", rarity: "" }));
 });
 
-test("every droid has its own photo, and no photo is left over", () => {
-  const files = fs.readdirSync(path.join(__dirname, "../images/droids")).map(f => `images/droids/${f}`);
-  assert.deepEqual(files.sort(), Object.keys(app.CATALOG).map(app.photoOf).sort());
+test("every droid has its own small and large photo, and no photo is left over", () => {
+  for (const folder of ["droids", "droids-large"]) {
+    const files = fs.readdirSync(path.join(__dirname, "../images", folder)).map(f => `images/${folder}/${f}`);
+    assert.deepEqual(files.sort(), Object.keys(app.CATALOG).map(name => app.photoOf(name, folder)).sort());
+  }
 });
 
 test("saved state survives a round trip", () => {

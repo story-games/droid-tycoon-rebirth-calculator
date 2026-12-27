@@ -1,4 +1,4 @@
-# Droid Tycoon Rebirth Calculator v0.3.1
+# Droid Tycoon Rebirth Calculator v0.3.2
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
@@ -14,7 +14,7 @@ Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids y
   - the droids you can sell, with a warning when one is required again after your target.
 - **My droids**: register every droid you own, with its variant, and see which ones are ready, which ones your next rebirth needs, which ones to upgrade, which ones are spare and what is still missing. A missing droid can be added to your list with one button. Fusion droids count too. The list is saved in your browser and can be exported to a file.
 - **Tables**: the requirements of all 6 paths, levels 1 to 55, including the Kyber color asked from level 43 on.
-- **Droid photos** in every list, so you can recognize each droid.
+- **Droid photos** in every list, so you can recognize each droid. Click one to enlarge it.
 - **Filters** by droid name, rarity and variant.
 
 ## How to use
@@ -57,7 +57,8 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 | v0.2.1 | Path, current level and target level can also be changed in the My droids tab | Done |
 | v0.2.2 | Droid picker that filters as you type, made for phones, and a clearer My droids tab | Done |
 | v0.3.0 | Levels 41 to 55, Kyber colors, and the My droids tab shows which levels need each droid | Done |
-| v0.3.1 | Droid photos, and an Add button in the Still missing list | Current |
+| v0.3.1 | Droid photos, and an Add button in the Still missing list | Done |
+| v0.3.2 | Click a droid photo to enlarge it | Current |
 | v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 
 What we already know about the next version is in [docs/roadmap.md](docs/roadmap.md).
@@ -65,7 +66,7 @@ What we already know about the next version is in [docs/roadmap.md](docs/roadmap
 ## Structure
 
 - `index.html`: single page (HTML + CSS + vanilla JS).
-- `images/droids/`: one photo per droid (128×128 WebP).
+- `images/droids/`: one photo per droid (128×128 WebP). `images/droids-large/` has the enlarged ones.
 - `tests/`: logic tests, run with `node --test` (no dependencies).
 - `docs/`: rules, tables, inventory logic, data sources, scope and next versions ([start here](docs/README.md)).
 
