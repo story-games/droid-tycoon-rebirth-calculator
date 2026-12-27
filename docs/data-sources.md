@@ -1,24 +1,36 @@
 # Data sources and checks
 
-Checked on 2026-12-26.
+Checked on 2026-12-26 (levels 1 to 40) and 2026-12-27 (levels 41 to 55).
 
 | Source | Version or date | Levels | Use |
 |---|---|---|---|
 | [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) | v1.43.2, 2026-12-22 | 1 to 55 | Base of the tables |
 | [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/) | 2026-11-26 | 1 to 40 | Cross-check |
 | Fan-made "Super Rebirth - Cycle 1 to 6" charts | v1.35, 2026-10-17 | 1 to 40 | Cross-check; validated by players |
-| [AllThings.How](https://allthings.how/droid-tycoon-rebirth-requirements/) | 2026-12-24 | 1 to 50 | Rules and a sample of the tables |
+| [AllThings.How](https://allthings.how/droid-tycoon-rebirth-requirements/) | 2026-12-27 | 1 to 50 | Rules and cross-check |
+| [Droid Tycoon Helper](https://droidtycoonhelper.com/rebirth-requirements/) | v1.43, 2026-12-23 | 1 to 50 | Cross-check; Kyber colors |
+| [Droid Tycoon Wiki](https://star-wars-droid-tycoon.fandom.com/wiki/Rebirths) | 2026-12-27 | 1 to 55 | Cross-check of 41 to 55; Kyber colors |
 | [Dilly](https://dillyapp.gg/droidex/rebirths) | 2026-12-23 | 1 to 46 | Discarded: it omits droids |
 
 Tycoon Tools says it will no longer be updated. The charts were transcribed and are not kept in the repository.
 
 ## Result
 
-All 240 rows (6 paths × 40 levels) were compared by script, droid and variant:
+Everything was compared by script, droid and variant.
 
-- DubTrackr and Tycoon Tools: **no differences**.
+Levels 1 to 40 (240 rows):
+
+- DubTrackr, Tycoon Tools, AllThings.How and Droid Tycoon Helper: **no differences**.
 - Charts and sites: **238 of 240 rows match**.
 - Rewards for levels 12 to 40: charts and Tycoon Tools match.
+
+Levels 41 to 55 (90 rows):
+
+- 41 to 50: DubTrackr, AllThings.How, Droid Tycoon Helper and the wiki match on all 60 rows.
+- 51 to 55: DubTrackr and the wiki match on all 30 rows. Epic's community page confirms the cap went from 50 to 55 with the Red Kyber event of 2026-12-26.
+- Kyber colors: DubTrackr does not list them. For levels 41 to 50, Droid Tycoon Helper and the wiki match on all 180 droids. **For 51 to 55 the wiki is the only source.**
+- The wiki writes colors as "Blue+", meaning that color or a higher one. The order was confirmed by a player.
+- Credits above 999Qa use Qi, as most sources do. DubTrackr writes Qt.
 
 ## Differences
 
@@ -39,4 +51,5 @@ LOW-MO is listed as Worker by DubTrackr and as Astromech by our fusion calculato
 - [x] A fusion droid counts as the droids in its recipe (confirmed by players).
 - [x] A normal rebirth keeps your droids (confirmed by players).
 - [x] A fusion droid can be upgraded with chips after the fusion (confirmed by players).
-- [ ] Levels 41 to 55 (v0.3.0): only DubTrackr has all of them. See [roadmap.md](roadmap.md).
+- [ ] Kyber colors of levels 51 to 55.
+- [ ] Whether a Scourge droid replaces a Kyber color.

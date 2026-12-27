@@ -1,4 +1,4 @@
-# Rebirth tables (levels 1 to 40)
+# Rebirth tables (levels 1 to 55)
 
 Droids and **minimum** variant for each level, by path. The level is the one you reach: row 10 is the 9 → 10 rebirth.
 
@@ -50,6 +50,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | R2 (Kyber) | R6 (Kyber) | BB9 (Kyber) |
 | 39 | 8Qa | R7 (Kyber) | PROTO-ROLLER (Kyber) | IG (Kyber) |
 | 40 | 15Qa | SNOW MOUSE (Kyber) | DRFT-R (Kyber) | CYCLENS (Kyber) |
+| 41 | 25Qa | SEN-TRI (Galactic) | SKM-MR (Stellar) | TDA (Kyber) |
+| 42 | 42Qa | HV-EE (Stellar) | PLNK (Kyber) | LNG-SHOT (Kyber) |
+| 43 | 70Qa | ARM-CORE (Stellar) | GUNRUNNER (Kyber) | ECG (Kyber Blue) |
+| 44 | 115Qa | FUS-3 (Kyber) | EGL (Kyber Blue) | LEP (Kyber Blue) |
+| 45 | 190Qa | SRV-O (Stellar) | B2 HEAVY (Kyber Blue) | HAUL-R (Kyber Purple) |
+| 46 | 310Qa | RO-TOR (Kyber) | PZ (Kyber Blue) | MPH (Kyber Purple) |
+| 47 | 500Qa | BI-BIT (Kyber Blue) | TRI-TEK (Kyber Purple) | STRIKE-ORB (Kyber Purple) |
+| 48 | 800Qa | STRD-3 (Kyber Blue) | UTIL-TEC (Kyber Purple) | SEN-TRI (Kyber Yellow) |
+| 49 | 1.3Qi | OPT-AR (Kyber Purple) | B2 SUPER (Kyber Purple) | TRAK-R (Kyber Yellow) |
+| 50 | 2.1Qi | N-UL (Kyber Purple) | RIC-1200 (Kyber Yellow) | JO9-4MN (Kyber Yellow) |
+| 51 | 3.5Qi | KL-NK (Kyber Yellow) | KT (Kyber Purple) | OPTI-POD (Kyber Yellow) |
+| 52 | 5.8Qi | RIV-3T (Kyber Yellow) | ORB-WALKER (Kyber Yellow) | LO (Kyber Yellow) |
+| 53 | 9.5Qi | LUG-G (Kyber Yellow) | AMP WALKER (Kyber Yellow) | LOADLIFTER (Kyber Yellow) |
+| 54 | 15.5Qi | X-ONK (Kyber Yellow) | MO-TRAK (Kyber Yellow) | OPTI-STRK (Kyber Red) |
+| 55 | 26Qi | AX-L (Kyber Yellow) | RIC (Kyber Red) | KX (Kyber Red) |
 
 ## Path 2
 
@@ -95,6 +110,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | B2 SUPER (Kyber) | B2 HEAVY (Kyber) | B2-RP (Kyber) |
 | 39 | 8Qa | MECHA-DROID (Kyber) | CYCLO-GRAV (Kyber) | KX (Kyber) |
 | 40 | 15Qa | RIC (Kyber) | LOADLIFTER (Kyber) | LEP (Kyber) |
+| 41 | 25Qa | X-ONK (Galactic) | LNG-SHOT (Stellar) | LOM (Kyber) |
+| 42 | 42Qa | QIK-BIT (Stellar) | JO9-4MN (Kyber) | EGL (Kyber) |
+| 43 | 70Qa | OPT-AR (Stellar) | BB (Kyber) | LNG-SHOT (Kyber Blue) |
+| 44 | 115Qa | BI-BIT (Kyber) | SEN-TRI (Kyber Blue) | KT (Kyber Blue) |
+| 45 | 190Qa | LOW-MO (Stellar) | PLNK (Kyber Blue) | CYCLENS (Kyber Purple) |
+| 46 | 310Qa | KL-NK (Kyber) | HAUL-R (Kyber Blue) | ECG (Kyber Purple) |
+| 47 | 500Qa | N-UL (Kyber Blue) | MO-TRAK (Kyber Purple) | RIC-1200 (Kyber Purple) |
+| 48 | 800Qa | AX-L (Kyber Blue) | GROUNDMECH (Kyber Purple) | IG (Kyber Yellow) |
+| 49 | 1.3Qi | STRD-3 (Kyber Purple) | OPTI-POD (Kyber Purple) | B1 HEAVY (Kyber Yellow) |
+| 50 | 2.1Qi | RO-TOR (Kyber Purple) | UTIL-TEC (Kyber Yellow) | MPH (Kyber Yellow) |
+| 51 | 3.5Qi | SCRP-R (Kyber Yellow) | R6 (Kyber Purple) | AMP WALKER (Kyber Yellow) |
+| 52 | 5.8Qi | ARM-CORE (Kyber Yellow) | SNOW MOUSE (Kyber Yellow) | GUNRUNNER (Kyber Yellow) |
+| 53 | 9.5Qi | ORB-XL (Kyber Yellow) | DRFT-R (Kyber Yellow) | MONO-WLKR (Kyber Yellow) |
+| 54 | 15.5Qi | FUS-3 (Kyber Yellow) | STRIKE-ORB (Kyber Yellow) | R2 (Kyber Red) |
+| 55 | 26Qi | RIV-3T (Kyber Yellow) | PZ (Kyber Red) | TRI-TEK (Kyber Red) |
 
 ## Path 3
 
@@ -140,6 +170,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | HAUL-R (Kyber) | LNG-SHOT (Kyber) | OPTI-STRK (Kyber) |
 | 39 | 8Qa | MONO-WLKR (Kyber) | BB9 (Kyber) | RIC-1200 (Kyber) |
 | 40 | 15Qa | MO-TRAK (Kyber) | TRI-TEK (Kyber) | IG (Kyber) |
+| 41 | 25Qa | AXI-POD (Galactic) | SEN-TRI (Stellar) | TDA (Kyber) |
+| 42 | 42Qa | STRD-3 (Stellar) | R6 (Kyber) | LO (Kyber) |
+| 43 | 70Qa | SCRP-R (Stellar) | B1 HEAVY (Kyber) | JO9-4MN (Kyber Blue) |
+| 44 | 115Qa | SRV-O (Kyber) | MPH (Kyber Blue) | OPTI-POD (Kyber Blue) |
+| 45 | 190Qa | FUS-3 (Stellar) | EGL (Kyber Blue) | GUNRUNNER (Kyber Purple) |
+| 46 | 310Qa | ORB-XL (Kyber) | KT (Kyber Blue) | R2 (Kyber Purple) |
+| 47 | 500Qa | RIV-3T (Kyber Blue) | SNOW MOUSE (Kyber Purple) | CYCLENS (Kyber Purple) |
+| 48 | 800Qa | MO-TRO (Kyber Blue) | PLNK (Kyber Purple) | PZ (Kyber Yellow) |
+| 49 | 1.3Qi | LOW-MO (Kyber Purple) | ORB-WALKER (Kyber Purple) | ECG (Kyber Yellow) |
+| 50 | 2.1Qi | HV-EE (Kyber Purple) | KX (Kyber Yellow) | BB (Kyber Yellow) |
+| 51 | 3.5Qi | KL-NK (Kyber Yellow) | SEN-TRI (Kyber Purple) | CYCLO-GRAV (Kyber Yellow) |
+| 52 | 5.8Qi | N-UL (Kyber Yellow) | RIC (Kyber Yellow) | LEP (Kyber Yellow) |
+| 53 | 9.5Qi | OPT-AR (Kyber Yellow) | B2 HEAVY (Kyber Yellow) | TRAK-R (Kyber Yellow) |
+| 54 | 15.5Qi | RO-TOR (Kyber Yellow) | GROUNDMECH (Kyber Yellow) | B2 SUPER (Kyber Red) |
+| 55 | 26Qi | QIK-BIT (Kyber Yellow) | LOADLIFTER (Kyber Red) | DRFT-R (Kyber Red) |
 
 ## Path 4
 
@@ -185,6 +230,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | B1 HEAVY (Kyber) | GROUNDMECH (Kyber) | R7 (Kyber) |
 | 39 | 8Qa | PROTO-ROLLER (Kyber) | B2-RP (Kyber) | SNOW MOUSE (Kyber) |
 | 40 | 15Qa | DRFT-R (Kyber) | CYCLENS (Kyber) | KX (Kyber) |
+| 41 | 25Qa | LUG-G (Galactic) | PZ (Stellar) | LNG-SHOT (Kyber) |
+| 42 | 42Qa | ORB-XL (Stellar) | ORB-WALKER (Kyber) | UTIL-TEC (Kyber) |
+| 43 | 70Qa | TOR-Q (Stellar) | RIC (Kyber) | PLNK (Kyber Blue) |
+| 44 | 115Qa | SCRP-R (Kyber) | ECG (Kyber Blue) | LO (Kyber Blue) |
+| 45 | 190Qa | AXI-POD (Stellar) | BB (Kyber Blue) | JO9-4MN (Kyber Purple) |
+| 46 | 310Qa | MO-TRO (Kyber) | R6 (Kyber Blue) | AMP WALKER (Kyber Purple) |
+| 47 | 500Qa | X-ONK (Kyber Blue) | EGL (Kyber Purple) | MPH (Kyber Purple) |
+| 48 | 800Qa | BI-BIT (Kyber Blue) | R2 (Kyber Purple) | KT (Kyber Yellow) |
+| 49 | 1.3Qi | SRV-O (Kyber Purple) | TDA (Kyber Purple) | HAUL-R (Kyber Yellow) |
+| 50 | 2.1Qi | SKM-MR (Kyber Purple) | LOADLIFTER (Kyber Yellow) | STRIKE-ORB (Kyber Yellow) |
+| 51 | 3.5Qi | LOW-MO (Kyber Yellow) | LEP (Kyber Purple) | B2 HEAVY (Kyber Yellow) |
+| 52 | 5.8Qi | AX-L (Kyber Yellow) | TRI-TEK (Kyber Yellow) | MO-TRAK (Kyber Yellow) |
+| 53 | 9.5Qi | HV-EE (Kyber Yellow) | IG (Kyber Yellow) | MONO-WLKR (Kyber Yellow) |
+| 54 | 15.5Qi | STRD-3 (Kyber Yellow) | TRAK-R (Kyber Yellow) | B2 SUPER (Kyber Red) |
+| 55 | 26Qi | N-UL (Kyber Yellow) | PZ (Kyber Red) | RIC-1200 (Kyber Red) |
 
 ## Path 5
 
@@ -230,6 +290,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | LO (Kyber) | TRAK-R (Kyber) | MECHA-DROID (Kyber) |
 | 39 | 8Qa | CYCLO-GRAV (Kyber) | OPTI-STRK (Kyber) | RIC (Kyber) |
 | 40 | 15Qa | LOADLIFTER (Kyber) | LEP (Kyber) | RIC-1200 (Kyber) |
+| 41 | 25Qa | RO-TOR (Galactic) | OPTI-POD (Stellar) | ECG (Kyber) |
+| 42 | 42Qa | N-UL (Stellar) | KT (Kyber) | MPH (Kyber) |
+| 43 | 70Qa | LOW-MO (Stellar) | ORB-WALKER (Kyber) | KX (Kyber Blue) |
+| 44 | 115Qa | LUG-G (Kyber) | PZ (Kyber Blue) | B1 HEAVY (Kyber Blue) |
+| 45 | 190Qa | SCRP-R (Stellar) | SEN-TRI (Kyber Blue) | GUNRUNNER (Kyber Purple) |
+| 46 | 310Qa | QIK-BIT (Kyber) | LOM (Kyber Blue) | OPTI-POD (Kyber Purple) |
+| 47 | 500Qa | ARM-CORE (Kyber Blue) | DRFT-R (Kyber Purple) | JO9-4MN (Kyber Purple) |
+| 48 | 800Qa | AXI-POD (Kyber Blue) | MONO-WLKR (Kyber Purple) | AMP WALKER (Kyber Yellow) |
+| 49 | 1.3Qi | ORB-XL (Kyber Purple) | LNG-SHOT (Kyber Purple) | PLNK (Kyber Yellow) |
+| 50 | 2.1Qi | TOR-Q (Kyber Purple) | EGL (Kyber Yellow) | SNOW MOUSE (Kyber Yellow) |
+| 51 | 3.5Qi | SRV-O (Kyber Yellow) | HAUL-R (Kyber Purple) | CYCLENS (Kyber Yellow) |
+| 52 | 5.8Qi | X-ONK (Kyber Yellow) | STRIKE-ORB (Kyber Yellow) | TRI-TEK (Kyber Yellow) |
+| 53 | 9.5Qi | BI-BIT (Kyber Yellow) | UTIL-TEC (Kyber Yellow) | B2 HEAVY (Kyber Yellow) |
+| 54 | 15.5Qi | MO-TRO (Kyber Yellow) | MO-TRAK (Kyber Yellow) | IG (Kyber Red) |
+| 55 | 26Qi | SKM-MR (Kyber Yellow) | TDA (Kyber Red) | PROTO-ROLLER (Kyber Red) |
 
 ## Path 6
 
@@ -275,6 +350,21 @@ See [rebirth-rules.md](rebirth-rules.md) for the rules and [data-sources.md](dat
 | 38 | 4.5Qa | KT (Kyber) | MPH (Kyber) | SNOW MOUSE (Kyber) |
 | 39 | 8Qa | JO9-4MN (Kyber) | CYCLO-GRAV (Kyber) | TRI-TEK (Kyber) |
 | 40 | 15Qa | PLNK (Kyber) | ECG (Kyber) | DRFT-R (Kyber) |
+| 41 | 25Qa | MO-TRO (Galactic) | BB (Stellar) | B1 HEAVY (Kyber) |
+| 42 | 42Qa | AX-L (Stellar) | HAUL-R (Kyber) | TDA (Kyber) |
+| 43 | 70Qa | RIV-3T (Stellar) | SEN-TRI (Kyber) | OPTI-POD (Kyber Blue) |
+| 44 | 115Qa | OPT-AR (Kyber) | RIC-1200 (Kyber Blue) | UTIL-TEC (Kyber Blue) |
+| 45 | 190Qa | SKM-MR (Stellar) | R6 (Kyber Blue) | KX (Kyber Purple) |
+| 46 | 310Qa | TOR-Q (Kyber) | RIC (Kyber Blue) | ORB-WALKER (Kyber Purple) |
+| 47 | 500Qa | HV-EE (Kyber Blue) | LNG-SHOT (Kyber Purple) | LOADLIFTER (Kyber Purple) |
+| 48 | 800Qa | ARM-CORE (Kyber Blue) | LEP (Kyber Purple) | LO (Kyber Yellow) |
+| 49 | 1.3Qi | QIK-BIT (Kyber Purple) | GUNRUNNER (Kyber Purple) | B2 HEAVY (Kyber Yellow) |
+| 50 | 2.1Qi | FUS-3 (Kyber Purple) | LOM (Kyber Yellow) | OPTI-STRK (Kyber Yellow) |
+| 51 | 3.5Qi | LUG-G (Kyber Yellow) | BB (Kyber Purple) | AMP WALKER (Kyber Yellow) |
+| 52 | 5.8Qi | AXI-POD (Kyber Yellow) | STRIKE-ORB (Kyber Yellow) | MO-TRAK (Kyber Yellow) |
+| 53 | 9.5Qi | SCRP-R (Kyber Yellow) | CYCLENS (Kyber Yellow) | MECHA-DROID (Kyber Yellow) |
+| 54 | 15.5Qi | ORB-XL (Kyber Yellow) | TRAK-R (Kyber Yellow) | IG (Kyber Red) |
+| 55 | 26Qi | RO-TOR (Kyber Yellow) | PZ (Kyber Red) | MONO-WLKR (Kyber Red) |
 
 ## Required droids
 
