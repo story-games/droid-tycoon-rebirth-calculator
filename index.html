@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.2.2</title>
+<title>Droid Tycoon Rebirth Calculator v0.3.0</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -183,6 +183,10 @@
   .variant.Stellar { background: #c2410c; color: #fff; }
   .variant.Kyber { background: #f8fafc; color: #0f172a; border: 2px solid #64748b; }
 
+  .variant.Blue { background: #1d4ed8; color: #fff; border-color: #93c5fd; }
+  .variant.Purple { background: #7e22ce; color: #fff; border-color: #d8b4fe; }
+  .variant.Yellow { background: #facc15; color: #422006; border-color: #a16207; }
+  .variant.Red { background: #dc2626; color: #fff; border-color: #fca5a5; }
   .variant.Scourge { background: #7f1d1d; color: #fff; }
 
   .rarity { font-weight: 700; }
@@ -262,7 +266,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.2.2</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.0</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -306,8 +310,7 @@
     </div>
 
     <h2 id="sell-title"></h2>
-    <p class="hint">Not required between your current level and your target level on this path. The variant filter does not apply here.</p>
-    <p class="hint" id="sell-warning"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell yet.</p>
+    <p class="hint">Not required between your current level and your target level on this path. The variant filter does not apply here. Fusion droids are not listed, because they may count as other droids: check yours in the My droids tab.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Droid</th><th>Rarity</th><th>Status</th></tr></thead>
@@ -335,7 +338,6 @@
         <tbody id="inv-rows"></tbody>
       </table>
     </div>
-    <p class="hint" id="inv-warning" style="margin-top:12px"><span class="badge back">Warning</span> Some droids are required again after level 40, which this version does not cover yet. If you plan to go past it, do not sell spare droids yet.</p>
 
     <h2 id="missing-title"></h2>
     <p class="hint">Required up to your target level, and none of your droids counts as them.</p>
@@ -387,9 +389,10 @@
 
       <h3>My droids</h3>
       <ul>
-        <li>Add every copy you own, with its variant. Fusion droids too. Register a Kyber only after you activate it.</li>
+        <li>Add every copy you own, with its variant. Fusion droids too. Register a Kyber only after you activate it, with its color. A Kyber saved before v0.3.0 is shown as Green: change it if yours is another color.</li>
+        <li><span class="badge sell">Needed for your next rebirth</span> Do not sell it: the very next level asks for this droid.</li>
         <li><span class="badge sell">Ready</span> Keep it: it already has the highest variant you will need.</li>
-        <li><span class="badge back">Upgrade</span> Keep it and upgrade it with chips to the variants shown, by those levels. This works for fusion droids too.</li>
+        <li><span class="badge back">Upgrade</span> Keep it and upgrade it to the variants shown, by those levels: chips raise the variant, and rerolling at Hu-Yang changes the Kyber color. This works for fusion droids too.</li>
         <li><span class="badge keep">Keep for now</span> A fusion droid that covers some levels until you upgrade another copy.</li>
         <li><span class="badge missing">Spare</span> Not required up to your target level, or already covered by another droid you own. It can be sold.</li>
         <li>A rebirth does not consume your droids: you only need to own them. One copy, upgraded over time, is enough.</li>
@@ -401,6 +404,7 @@
       <ul>
         <li><strong>Rarity</strong> is fixed for each droid: Common, Rare, Epic, Legendary and Mythic.</li>
         <li><strong>Variant</strong> is the quality, which you can upgrade: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar and Kyber, from lowest to highest.</li>
+        <li><strong>Kyber colors</strong> are levels too: Green, Blue, Purple, Yellow and Red, from lowest to highest. From level 43 on, some levels ask for a color, and a higher one also works. Plain "Kyber" means any activated color.</li>
         <li>The variant shown is the <strong>minimum</strong>. If the game asks for Gold and you have Diamond, you meet the requirement.</li>
       </ul>
 
@@ -408,7 +412,6 @@
       <ul>
         <li><span class="badge sell">Can sell</span> The droid is not required again up to your target level.</li>
         <li><span class="badge back">Returns at level X</span> You can sell it, but it is required again after your target. If you may go further, keep it.</li>
-        <li>This version goes up to level 40. Some droids are required again after that.</li>
       </ul>
 
       <h3>Good to know</h3>
@@ -431,9 +434,10 @@
 
       <h3>Meus droids (My droids)</h3>
       <ul>
-        <li>Adicione cada cópia que você tem, com a variante dela. Os droids de fusão também. Só registre um Kyber depois de ativá-lo.</li>
+        <li>Adicione cada cópia que você tem, com a variante dela. Os droids de fusão também. Só registre um Kyber depois de ativá-lo, com a cor dele. Um Kyber salvo antes da v0.3.0 aparece como Green (verde): troque se o seu for de outra cor.</li>
+        <li><span class="badge sell">Needed for your next rebirth</span> (necessário no próximo renascimento) Não venda: o próximo nível pede esse droid.</li>
         <li><span class="badge sell">Ready</span> (pronto) Guarde: ele já tem a maior variante de que você vai precisar.</li>
-        <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore com chips até as variantes indicadas, até aqueles níveis. Vale também para droids de fusão.</li>
+        <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore até as variantes indicadas, até aqueles níveis: chips sobem a variante, e a troca no Hu-Yang muda a cor do Kyber. Vale também para droids de fusão.</li>
         <li><span class="badge keep">Keep for now</span> (guarde por enquanto) Um droid de fusão que cobre alguns níveis até você melhorar outra cópia.</li>
         <li><span class="badge missing">Spare</span> (sobrando) Não é pedido até o seu nível alvo, ou outro droid seu já cobre o pedido. Pode vender.</li>
         <li>O renascimento não gasta os droids: você só precisa ter. Uma cópia, melhorada aos poucos, é suficiente.</li>
@@ -445,6 +449,7 @@
       <ul>
         <li><strong>Raridade</strong> é fixa em cada droid: Common, Rare, Epic, Legendary e Mythic.</li>
         <li><strong>Variante</strong> é a qualidade, que você melhora: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar e Kyber, da menor para a maior.</li>
+        <li><strong>As cores do Kyber</strong> também são níveis: Green (verde), Blue (azul), Purple (roxo), Yellow (amarelo) e Red (vermelho), da menor para a maior. A partir do nível 43, alguns níveis pedem uma cor, e uma superior também serve. "Kyber" sozinho quer dizer qualquer cor ativada.</li>
         <li>A variante pedida é a <strong>mínima</strong>. Se o jogo pede Gold e você tem Diamond, você cumpre o requisito.</li>
       </ul>
 
@@ -452,7 +457,6 @@
       <ul>
         <li><span class="badge sell">Can sell</span> (pode vender) O droid não é mais pedido até o seu nível alvo.</li>
         <li><span class="badge back">Returns at level X</span> (volta no nível X) Dá para vender, mas ele volta a ser pedido depois do alvo. Se você pensa em ir além, guarde.</li>
-        <li>Esta versão vai até o nível 40. Alguns droids voltam a ser pedidos depois dele.</li>
       </ul>
 
       <h3>Bom saber</h3>
@@ -473,10 +477,14 @@
         Data:
         <a href="https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/" target="_blank" rel="noopener">DubTrackr</a> (v1.43.2),
         cross-checked with
-        <a href="https://tycoon-tools.com/droid-tycoon/rebirth-requirements/" target="_blank" rel="noopener">Tycoon Tools</a>
+        <a href="https://tycoon-tools.com/droid-tycoon/rebirth-requirements/" target="_blank" rel="noopener">Tycoon Tools</a>,
+        <a href="https://allthings.how/droid-tycoon-rebirth-requirements/" target="_blank" rel="noopener">AllThings.How</a>,
+        <a href="https://droidtycoonhelper.com/rebirth-requirements/" target="_blank" rel="noopener">Droid Tycoon Helper</a>,
+        the <a href="https://star-wars-droid-tycoon.fandom.com/wiki/Rebirths" target="_blank" rel="noopener">Droid Tycoon Wiki</a>
         and fan-made charts.
       </p>
-      <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): Base or Gold. This page uses Gold.</p>
+      <p>The Kyber colors of levels 51 to 55 come only from the wiki and were not checked in-game yet.</p>
+      <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): one chart says Base, every other source says Gold. This page uses Gold.</p>
 
       <h2>Follow Story Games</h2>
       <ul class="social">
@@ -496,7 +504,9 @@
 <script>
   // ============ Data (single source of truth) — see docs/data-sources.md ============
   const RARITIES = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
-  const VARIANTS = ["Base", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"]; // low → high
+  const VARIANTS = ["Base", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar",
+    // Plain "Kyber" means any activated color, so it is what a Green one is worth.
+    "Kyber", "Kyber Blue", "Kyber Purple", "Kyber Yellow", "Kyber Red"]; // low → high
 
   // Same for every path. Index 0 = rebirth level 1.
   const LEVELS = [
@@ -540,6 +550,21 @@
     { credits: "4.5Qa", unlock: "" },
     { credits: "8Qa", unlock: "" },
     { credits: "15Qa", unlock: "" },
+    { credits: "25Qa", unlock: "" },
+    { credits: "42Qa", unlock: "" },
+    { credits: "70Qa", unlock: "" },
+    { credits: "115Qa", unlock: "" },
+    { credits: "190Qa", unlock: "" },
+    { credits: "310Qa", unlock: "" },
+    { credits: "500Qa", unlock: "" },
+    { credits: "800Qa", unlock: "" },
+    { credits: "1.3Qi", unlock: "" },
+    { credits: "2.1Qi", unlock: "Base Paint" },
+    { credits: "3.5Qi", unlock: "" },
+    { credits: "5.8Qi", unlock: "" },
+    { credits: "9.5Qi", unlock: "" },
+    { credits: "15.5Qi", unlock: "" },
+    { credits: "26Qi", unlock: "" },
   ];
 
   const DROIDS = {
@@ -590,6 +615,7 @@
     "STRIKE-ORB": { rarity: "Epic", type: "Battle" },
     "TRAK-R": { rarity: "Epic", type: "Astromech" },
     "UTIL-TEC": { rarity: "Epic", type: "Astromech" },
+    "LOM": { rarity: "Epic", type: "Protocol" },
     "B2-RP": { rarity: "Legendary", type: "Battle" },
     "BB9": { rarity: "Legendary", type: "Astromech" },
     "CYCLO-GRAV": { rarity: "Legendary", type: "Battle" },
@@ -600,6 +626,7 @@
     "PLNK": { rarity: "Legendary", type: "Worker" },
     "PROTO-ROLLER": { rarity: "Legendary", type: "Worker" },
     "R7": { rarity: "Legendary", type: "Astromech" },
+    "PZ": { rarity: "Legendary", type: "Protocol" },
     "CYCLENS": { rarity: "Mythic", type: "Astromech" },
     "DRFT-R": { rarity: "Mythic", type: "Astromech" },
     "ECG": { rarity: "Mythic", type: "Astromech" },
@@ -612,16 +639,11 @@
     "RIC-1200": { rarity: "Mythic", type: "Worker" },
     "SNOW MOUSE": { rarity: "Mythic", type: "Worker" },
     "TRI-TEK": { rarity: "Mythic", type: "Astromech" },
-  };
-
-  // Not required up to level 40, but players may own them.
-  const EXTRA_DROIDS = {
-    "LOM": { rarity: "Epic", type: "Protocol" },
-    "PZ": { rarity: "Legendary", type: "Protocol" },
     "TDA": { rarity: "Mythic", type: "Protocol" },
   };
 
   // Same recipes as the fusion calculator. A fusion droid counts as every droid in its recipe.
+  // From level 41 on, some levels ask for the fusion droid itself.
   const FUSIONS = {
     "ION PROBE": { rarity: "Common", type: "Worker", recipe: ["MOUSE", "MOUSE", "ID10"] },
     "QUAD SENTRY": { rarity: "Common", type: "Astromech", recipe: ["R5", "R5", "ID10"] },
@@ -652,6 +674,8 @@
     "SKM-MR": { rarity: "Mythic", type: "Astromech", recipe: ["A-LT", "A-LT", "SNOW MOUSE"] },
     "KL-NK": { rarity: "Mythic", type: "Protocol", recipe: ["PZ", "PZ", "RIC"] },
   };
+
+  const CATALOG = { ...DROIDS, ...FUSIONS };
 
   // One line per rebirth level (first line = level 1): "<droid> <minimum variant>".
   const PATHS = {
@@ -696,6 +720,21 @@
       "R2 Kyber, R6 Kyber, BB9 Kyber",
       "R7 Kyber, PROTO-ROLLER Kyber, IG Kyber",
       "SNOW MOUSE Kyber, DRFT-R Kyber, CYCLENS Kyber",
+      "SEN-TRI Galactic, SKM-MR Stellar, TDA Kyber",
+      "HV-EE Stellar, PLNK Kyber, LNG-SHOT Kyber",
+      "ARM-CORE Stellar, GUNRUNNER Kyber, ECG Kyber Blue",
+      "FUS-3 Kyber, EGL Kyber Blue, LEP Kyber Blue",
+      "SRV-O Stellar, B2 HEAVY Kyber Blue, HAUL-R Kyber Purple",
+      "RO-TOR Kyber, PZ Kyber Blue, MPH Kyber Purple",
+      "BI-BIT Kyber Blue, TRI-TEK Kyber Purple, STRIKE-ORB Kyber Purple",
+      "STRD-3 Kyber Blue, UTIL-TEC Kyber Purple, SEN-TRI Kyber Yellow",
+      "OPT-AR Kyber Purple, B2 SUPER Kyber Purple, TRAK-R Kyber Yellow",
+      "N-UL Kyber Purple, RIC-1200 Kyber Yellow, JO9-4MN Kyber Yellow",
+      "KL-NK Kyber Yellow, KT Kyber Purple, OPTI-POD Kyber Yellow",
+      "RIV-3T Kyber Yellow, ORB-WALKER Kyber Yellow, LO Kyber Yellow",
+      "LUG-G Kyber Yellow, AMP WALKER Kyber Yellow, LOADLIFTER Kyber Yellow",
+      "X-ONK Kyber Yellow, MO-TRAK Kyber Yellow, OPTI-STRK Kyber Red",
+      "AX-L Kyber Yellow, RIC Kyber Red, KX Kyber Red",
     ],
     2: [
       "ID10 Base, MOUSE Base, GONK Base",
@@ -738,6 +777,21 @@
       "B2 SUPER Kyber, B2 HEAVY Kyber, B2-RP Kyber",
       "MECHA-DROID Kyber, CYCLO-GRAV Kyber, KX Kyber",
       "RIC Kyber, LOADLIFTER Kyber, LEP Kyber",
+      "X-ONK Galactic, LNG-SHOT Stellar, LOM Kyber",
+      "QIK-BIT Stellar, JO9-4MN Kyber, EGL Kyber",
+      "OPT-AR Stellar, BB Kyber, LNG-SHOT Kyber Blue",
+      "BI-BIT Kyber, SEN-TRI Kyber Blue, KT Kyber Blue",
+      "LOW-MO Stellar, PLNK Kyber Blue, CYCLENS Kyber Purple",
+      "KL-NK Kyber, HAUL-R Kyber Blue, ECG Kyber Purple",
+      "N-UL Kyber Blue, MO-TRAK Kyber Purple, RIC-1200 Kyber Purple",
+      "AX-L Kyber Blue, GROUNDMECH Kyber Purple, IG Kyber Yellow",
+      "STRD-3 Kyber Purple, OPTI-POD Kyber Purple, B1 HEAVY Kyber Yellow",
+      "RO-TOR Kyber Purple, UTIL-TEC Kyber Yellow, MPH Kyber Yellow",
+      "SCRP-R Kyber Yellow, R6 Kyber Purple, AMP WALKER Kyber Yellow",
+      "ARM-CORE Kyber Yellow, SNOW MOUSE Kyber Yellow, GUNRUNNER Kyber Yellow",
+      "ORB-XL Kyber Yellow, DRFT-R Kyber Yellow, MONO-WLKR Kyber Yellow",
+      "FUS-3 Kyber Yellow, STRIKE-ORB Kyber Yellow, R2 Kyber Red",
+      "RIV-3T Kyber Yellow, PZ Kyber Red, TRI-TEK Kyber Red",
     ],
     3: [
       "MOUSE Base, PIT Base, GONK Base",
@@ -780,6 +834,21 @@
       "HAUL-R Kyber, LNG-SHOT Kyber, OPTI-STRK Kyber",
       "MONO-WLKR Kyber, BB9 Kyber, RIC-1200 Kyber",
       "MO-TRAK Kyber, TRI-TEK Kyber, IG Kyber",
+      "AXI-POD Galactic, SEN-TRI Stellar, TDA Kyber",
+      "STRD-3 Stellar, R6 Kyber, LO Kyber",
+      "SCRP-R Stellar, B1 HEAVY Kyber, JO9-4MN Kyber Blue",
+      "SRV-O Kyber, MPH Kyber Blue, OPTI-POD Kyber Blue",
+      "FUS-3 Stellar, EGL Kyber Blue, GUNRUNNER Kyber Purple",
+      "ORB-XL Kyber, KT Kyber Blue, R2 Kyber Purple",
+      "RIV-3T Kyber Blue, SNOW MOUSE Kyber Purple, CYCLENS Kyber Purple",
+      "MO-TRO Kyber Blue, PLNK Kyber Purple, PZ Kyber Yellow",
+      "LOW-MO Kyber Purple, ORB-WALKER Kyber Purple, ECG Kyber Yellow",
+      "HV-EE Kyber Purple, KX Kyber Yellow, BB Kyber Yellow",
+      "KL-NK Kyber Yellow, SEN-TRI Kyber Purple, CYCLO-GRAV Kyber Yellow",
+      "N-UL Kyber Yellow, RIC Kyber Yellow, LEP Kyber Yellow",
+      "OPT-AR Kyber Yellow, B2 HEAVY Kyber Yellow, TRAK-R Kyber Yellow",
+      "RO-TOR Kyber Yellow, GROUNDMECH Kyber Yellow, B2 SUPER Kyber Red",
+      "QIK-BIT Kyber Yellow, LOADLIFTER Kyber Red, DRFT-R Kyber Red",
     ],
     4: [
       "ID10 Base, PIT Base, DRK-1 PROBE Base",
@@ -822,6 +891,21 @@
       "B1 HEAVY Kyber, GROUNDMECH Kyber, R7 Kyber",
       "PROTO-ROLLER Kyber, B2-RP Kyber, SNOW MOUSE Kyber",
       "DRFT-R Kyber, CYCLENS Kyber, KX Kyber",
+      "LUG-G Galactic, PZ Stellar, LNG-SHOT Kyber",
+      "ORB-XL Stellar, ORB-WALKER Kyber, UTIL-TEC Kyber",
+      "TOR-Q Stellar, RIC Kyber, PLNK Kyber Blue",
+      "SCRP-R Kyber, ECG Kyber Blue, LO Kyber Blue",
+      "AXI-POD Stellar, BB Kyber Blue, JO9-4MN Kyber Purple",
+      "MO-TRO Kyber, R6 Kyber Blue, AMP WALKER Kyber Purple",
+      "X-ONK Kyber Blue, EGL Kyber Purple, MPH Kyber Purple",
+      "BI-BIT Kyber Blue, R2 Kyber Purple, KT Kyber Yellow",
+      "SRV-O Kyber Purple, TDA Kyber Purple, HAUL-R Kyber Yellow",
+      "SKM-MR Kyber Purple, LOADLIFTER Kyber Yellow, STRIKE-ORB Kyber Yellow",
+      "LOW-MO Kyber Yellow, LEP Kyber Purple, B2 HEAVY Kyber Yellow",
+      "AX-L Kyber Yellow, TRI-TEK Kyber Yellow, MO-TRAK Kyber Yellow",
+      "HV-EE Kyber Yellow, IG Kyber Yellow, MONO-WLKR Kyber Yellow",
+      "STRD-3 Kyber Yellow, TRAK-R Kyber Yellow, B2 SUPER Kyber Red",
+      "N-UL Kyber Yellow, PZ Kyber Red, RIC-1200 Kyber Red",
     ],
     5: [
       "ID10 Base, MOUSE Base, GONK Base",
@@ -864,6 +948,21 @@
       "LO Kyber, TRAK-R Kyber, MECHA-DROID Kyber",
       "CYCLO-GRAV Kyber, OPTI-STRK Kyber, RIC Kyber",
       "LOADLIFTER Kyber, LEP Kyber, RIC-1200 Kyber",
+      "RO-TOR Galactic, OPTI-POD Stellar, ECG Kyber",
+      "N-UL Stellar, KT Kyber, MPH Kyber",
+      "LOW-MO Stellar, ORB-WALKER Kyber, KX Kyber Blue",
+      "LUG-G Kyber, PZ Kyber Blue, B1 HEAVY Kyber Blue",
+      "SCRP-R Stellar, SEN-TRI Kyber Blue, GUNRUNNER Kyber Purple",
+      "QIK-BIT Kyber, LOM Kyber Blue, OPTI-POD Kyber Purple",
+      "ARM-CORE Kyber Blue, DRFT-R Kyber Purple, JO9-4MN Kyber Purple",
+      "AXI-POD Kyber Blue, MONO-WLKR Kyber Purple, AMP WALKER Kyber Yellow",
+      "ORB-XL Kyber Purple, LNG-SHOT Kyber Purple, PLNK Kyber Yellow",
+      "TOR-Q Kyber Purple, EGL Kyber Yellow, SNOW MOUSE Kyber Yellow",
+      "SRV-O Kyber Yellow, HAUL-R Kyber Purple, CYCLENS Kyber Yellow",
+      "X-ONK Kyber Yellow, STRIKE-ORB Kyber Yellow, TRI-TEK Kyber Yellow",
+      "BI-BIT Kyber Yellow, UTIL-TEC Kyber Yellow, B2 HEAVY Kyber Yellow",
+      "MO-TRO Kyber Yellow, MO-TRAK Kyber Yellow, IG Kyber Red",
+      "SKM-MR Kyber Yellow, TDA Kyber Red, PROTO-ROLLER Kyber Red",
     ],
     6: [
       "GONK Base, MOUSE Base, ID10 Base",
@@ -906,15 +1005,31 @@
       "KT Kyber, MPH Kyber, SNOW MOUSE Kyber",
       "JO9-4MN Kyber, CYCLO-GRAV Kyber, TRI-TEK Kyber",
       "PLNK Kyber, ECG Kyber, DRFT-R Kyber",
+      "MO-TRO Galactic, BB Stellar, B1 HEAVY Kyber",
+      "AX-L Stellar, HAUL-R Kyber, TDA Kyber",
+      "RIV-3T Stellar, SEN-TRI Kyber, OPTI-POD Kyber Blue",
+      "OPT-AR Kyber, RIC-1200 Kyber Blue, UTIL-TEC Kyber Blue",
+      "SKM-MR Stellar, R6 Kyber Blue, KX Kyber Purple",
+      "TOR-Q Kyber, RIC Kyber Blue, ORB-WALKER Kyber Purple",
+      "HV-EE Kyber Blue, LNG-SHOT Kyber Purple, LOADLIFTER Kyber Purple",
+      "ARM-CORE Kyber Blue, LEP Kyber Purple, LO Kyber Yellow",
+      "QIK-BIT Kyber Purple, GUNRUNNER Kyber Purple, B2 HEAVY Kyber Yellow",
+      "FUS-3 Kyber Purple, LOM Kyber Yellow, OPTI-STRK Kyber Yellow",
+      "LUG-G Kyber Yellow, BB Kyber Purple, AMP WALKER Kyber Yellow",
+      "AXI-POD Kyber Yellow, STRIKE-ORB Kyber Yellow, MO-TRAK Kyber Yellow",
+      "SCRP-R Kyber Yellow, CYCLENS Kyber Yellow, MECHA-DROID Kyber Yellow",
+      "ORB-XL Kyber Yellow, TRAK-R Kyber Yellow, IG Kyber Red",
+      "RO-TOR Kyber Yellow, PZ Kyber Red, MONO-WLKR Kyber Red",
     ],
   };
 
   // ============ Domain logic (no DOM) ============
   const MAX_LEVEL = LEVELS.length;
 
+  const REQUIREMENT = new RegExp(`^(.+) (${VARIANTS.join("|")})$`);
   const parseRequirement = text => {
-    const cut = text.lastIndexOf(" ");
-    return { name: text.slice(0, cut), variant: text.slice(cut + 1) };
+    const [, name, variant] = text.match(REQUIREMENT);
+    return { name, variant };
   };
 
   const REBIRTHS = Object.entries(PATHS).flatMap(([path, lines]) =>
@@ -925,29 +1040,31 @@
       droids: line.split(", ").map(parseRequirement),
     })));
 
-  // Every level of a path that asks for the droid, in order.
-  const requirementsOf = (path, name) =>
-    REBIRTHS.filter(r => r.path === path)
-      .flatMap(r => r.droids.filter(d => d.name === name).map(d => ({ level: r.level, variant: d.variant })));
+  // Every level of a path that asks for the droid, in order. Indexed once: it is read for every droid on each change.
+  const REQUIREMENTS = {};
+  REBIRTHS.forEach(({ path, level, droids }) => droids.forEach(({ name, variant }) =>
+    ((REQUIREMENTS[path] ??= {})[name] ??= []).push({ level, variant })));
+  const requirementsOf = (path, name) => REQUIREMENTS[path]?.[name] || [];
 
   // A droid is useful while some level in (current, target] asks for it.
   const droidStatus = (path, name, current, target) => {
     const upcoming = requirementsOf(path, name).filter(r => r.level > current);
     return {
       name,
-      ...DROIDS[name],
+      ...CATALOG[name],
       steps: upcoming.filter(r => r.level <= target),
       returnsAt: upcoming.find(r => r.level > target) || null,
     };
   };
 
   const planFor = (path, current, target) => {
-    const all = Object.keys(DROIDS).map(name => droidStatus(path, name, current, target));
+    const all = Object.keys(CATALOG).map(name => droidStatus(path, name, current, target));
     return {
       next: REBIRTHS.find(r => r.path === path && r.level === current + 1) || null,
       needed: all.filter(d => d.steps.length > 0)
         .sort((a, b) => a.steps[0].level - b.steps[0].level || a.name.localeCompare(b.name)),
-      sellable: all.filter(d => d.steps.length === 0)
+      // Fusions stay out: one that is not required by name may still count as the droids in its recipe.
+      sellable: all.filter(d => d.steps.length === 0 && !FUSIONS[d.name])
         .sort((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity) || a.name.localeCompare(b.name)),
     };
   };
@@ -964,13 +1081,15 @@
   };
 
   const matchesDroid = (name, filter) =>
-    searchKey(name).includes(searchKey(filter.name)) && (!filter.rarity || DROIDS[name].rarity === filter.rarity);
+    searchKey(name).includes(searchKey(filter.name)) && (!filter.rarity || CATALOG[name].rarity === filter.rarity);
+
+  // "Kyber" also finds the levels that ask for a specific color.
+  const matchesVariant = (variant, wanted) => !wanted || variant === wanted || variant.startsWith(`${wanted} `);
 
   const matchesRequirement = (droid, filter) =>
-    matchesDroid(droid.name, filter) && (!filter.variant || droid.variant === filter.variant);
+    matchesDroid(droid.name, filter) && matchesVariant(droid.variant, filter.variant);
 
   // ============ Inventory logic (no DOM) — see docs/inventory.md ============
-  const CATALOG = { ...DROIDS, ...EXTRA_DROIDS, ...FUSIONS };
   // Scourge replaces any variant the station asks for, so it ranks above Kyber here.
   const OWNED_VARIANTS = [...VARIANTS, "Scourge"];
   const rankOf = variant => OWNED_VARIANTS.indexOf(variant);
@@ -984,6 +1103,14 @@
     return steps.filter(s => rankOf(s.variant) > top && (top = rankOf(s.variant), true));
   };
 
+  // What the next rebirth needs from a copy: null, or the level and whether the copy is good enough already.
+  const nextUse = (copy, level, copies) => {
+    const asked = copy.covers.flatMap(({ name, steps }) => steps.filter(s => s.level === level).map(s => ({ name, variant: s.variant })));
+    const short = asked.filter(a => rankOf(a.variant) > copy.rank);
+    if (short.some(a => requirementStatus(a, copies).status !== "have")) return { level, ready: false };
+    return asked.length > short.length ? { level, ready: true } : null;
+  };
+
   // copies: [{ name, variant }]. Rebirths do not consume droids, so one copy can cover every level.
   // Status: ready | upgrade | keep (fusion that helps until another copy is upgraded) | spare.
   const analyzeInventory = (path, current, target, copies) => {
@@ -992,7 +1119,7 @@
       steps: d.steps,
       top: Math.max(...d.steps.map(s => rankOf(s.variant))),
     }));
-    const result = copies.map(c => ({ ...c, rank: rankOf(c.variant), status: "spare", covers: [], upgrades: [], upgradeFor: [], coveredBy: null, returnsAt: null }));
+    const result = copies.map(c => ({ ...c, rank: rankOf(c.variant), status: "spare", covers: [], upgrades: [], next: null, coveredBy: null, returnsAt: null }));
     const byRank = (a, b) => b.rank - a.rank;
     const plainOf = name => result.filter(c => c.name === name).sort(byRank);
     const fusionsOf = name => result.filter(c => c.name !== name && countsAs(c.name).includes(name)).sort(byRank);
@@ -1010,7 +1137,7 @@
       if (options.length === 0) break;
       const { copy, full } = options[0];
       copy.status = "ready";
-      full.forEach(d => { copy.covers.push({ name: d.name, upTo: null }); keeperOf[d.name] = copy; });
+      full.forEach(d => { copy.covers.push({ name: d.name, steps: d.steps }); keeperOf[d.name] = copy; });
       open = open.filter(d => !full.includes(d));
     }
 
@@ -1019,14 +1146,14 @@
     open.forEach(d => {
       const main = plainOf(d.name)[0];
       if (!main) { orphans.push(d); return; }
-      main.upgrades = upgradesFrom(main.rank, d.steps);
-      main.status = main.upgrades.length ? "upgrade" : "ready";
-      main.covers.push({ name: d.name, upTo: null });
+      main.status = "ready"; // or "upgrade", set in step 4
+      main.covers.push({ name: d.name, steps: d.steps });
       keeperOf[d.name] = main;
       const helper = fusionsOf(d.name)[0];
-      if (helper && d.steps.some(s => rankOf(s.variant) > main.rank && rankOf(s.variant) <= helper.rank)) {
+      const helped = helper ? d.steps.filter(s => rankOf(s.variant) > main.rank && rankOf(s.variant) <= helper.rank) : [];
+      if (helped.length) {
         if (helper.status === "spare") helper.status = "keep";
-        helper.covers.push({ name: d.name, upTo: helper.variant });
+        helper.covers.push({ name: d.name, steps: helped });
       }
     });
 
@@ -1035,17 +1162,21 @@
     orphans.forEach(d => {
       const fusion = fusionsOf(d.name).sort((x, y) => y.rank - x.rank || solves(y) - solves(x))[0];
       if (!fusion) { missing.push({ name: d.name, steps: d.steps }); return; }
-      fusion.status = "upgrade";
-      fusion.upgradeFor.push(d.name);
+      fusion.status = "ready";
+      fusion.covers.push({ name: d.name, steps: d.steps });
       keeperOf[d.name] = fusion;
     });
-    result.filter(c => c.upgradeFor.length).forEach(c => {
-      const steps = orphans.filter(d => c.upgradeFor.includes(d.name)).flatMap(d => d.steps)
+
+    // 4. A copy may cover several droids: join their levels to list the upgrades and what the next rebirth needs from it.
+    result.filter(c => c.status !== "spare").forEach(c => {
+      const steps = c.covers.flatMap(d => d.steps)
         .sort((x, y) => x.level - y.level || rankOf(y.variant) - rankOf(x.variant));
       c.upgrades = upgradesFrom(c.rank, steps);
+      if (c.upgrades.length) c.status = "upgrade";
+      c.next = nextUse(c, current + 1, copies);
     });
 
-    // 4. Explain the spare ones.
+    // 5. Explain the spare ones.
     result.filter(c => c.status === "spare").forEach(c => {
       const keeper = countsAs(c.name).map(n => keeperOf[n]).find(Boolean);
       if (keeper) c.coveredBy = { name: keeper.name, variant: keeper.variant };
@@ -1130,7 +1261,7 @@
       $("next").innerHTML = `
         <div class="label">Next rebirth</div>
         <div class="value">You reached level ${MAX_LEVEL}</div>
-        <p class="unlock">This version goes up to level ${MAX_LEVEL}. Higher levels are coming in v0.3.0.</p>`;
+        <p class="unlock">This is the highest rebirth level. Your next step is a Super Rebirth.</p>`;
       return;
     }
     const cards = next.droids.map(d => {
@@ -1172,7 +1303,6 @@
         <td>${sellAfter(d)}</td>
       </tr>`).join("") || emptyRow(4, needed.length ? "No droids match these filters." : "No droids required up to the target level.");
 
-    $("sell-warning").hidden = target < MAX_LEVEL;
     const sell = sellable.filter(d => matchesDroid(d.name, filter));
     $("sell-title").textContent = `Can sell: ${plural(sell.length, "droid", "droids")}`;
     $("sell-rows").innerHTML = sell.map(d => `<tr>
@@ -1181,6 +1311,9 @@
         <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
       </tr>`).join("") || emptyRow(3, "No droids match these filters.");
   };
+
+  // Players own a Kyber of some color; plain "Kyber" is the lowest one.
+  const ownedLabel = v => v === "Kyber" ? "Kyber (Green)" : v;
 
   const STATUS = {
     ready: { label: "Ready", badge: "sell" },
@@ -1196,12 +1329,16 @@
         ? `Covered by your ${copy.coveredBy.name} ${variantTag(copy.coveredBy.variant)}`
         : `Not required up to level ${target}${returnBadge(copy.returnsAt)}`;
     }
+    const { next } = copy;
+    const alert = !next ? "" : next.ready
+      ? `<span class="badge sell">Needed for your next rebirth (level ${next.level})</span>`
+      : `<span class="badge back">Upgrade before your next rebirth (level ${next.level})</span>`;
+    const required = copy.covers.map(({ name, steps }) =>
+      `<div class="sub">Required ${name === copy.name ? "" : `as ${name} `}at level: ${stepTags(steps)}</div>`).join("");
     const upgrade = copy.upgrades.length
-      ? `Upgrade by level${copy.upgradeFor.length ? `, for ${copy.upgradeFor.join(", ")}` : ""}: ${stepTags(copy.upgrades)}`
-      : "";
-    if (!FUSIONS[copy.name]) return upgrade || `Nothing left to upgrade up to level ${target}`;
-    const covers = copy.covers.map(c => c.upTo ? `${c.name} (up to ${c.upTo})` : c.name).join(", ");
-    return (covers && `Covers ${covers}. `) + upgrade;
+      ? `<div class="sub">Upgrade by level: ${stepTags(copy.upgrades)}</div>`
+      : copy.status === "ready" ? `<div class="sub">No upgrade needed up to level ${target}.</div>` : "";
+    return alert + required + upgrade;
   };
 
   const renderInventory = () => {
@@ -1217,12 +1354,11 @@
     $("inv-rows").innerHTML = shown.map(c => `<tr>
         <td class="name">${c.name}<span class="sub meta">${rarityTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span></td>
         <td><select data-copy="${c.id}" aria-label="Variant of ${c.name}">${OWNED_VARIANTS.map(v =>
-          `<option${v === c.variant ? " selected" : ""}>${v}</option>`).join("")}</select></td>
+          `<option value="${v}"${v === c.variant ? " selected" : ""}>${ownedLabel(v)}</option>`).join("")}</select></td>
         <td><span class="badge ${STATUS[c.status].badge}">${STATUS[c.status].label}</span></td>
         <td>${copyDetails(c, target)}</td>
         <td><button class="btn small" type="button" data-remove="${c.id}" aria-label="Remove ${c.name} ${c.variant}">Remove</button></td>
       </tr>`).join("") || emptyRow(5, copies.length ? "No droids with this status." : "Add the droids you own to see which ones to keep.");
-    $("inv-warning").hidden = target < MAX_LEVEL;
     $("inv-export").disabled = $("inv-clear").disabled = droids.length === 0;
 
     $("missing-title").textContent = `Still missing: ${plural(missing.length, "droid", "droids")}`;
@@ -1244,7 +1380,7 @@
         <td class="name">${r.level}</td>
         <td>${r.credits}</td>
         ${r.droids.map(d => `<td class="${active && matchesRequirement(d, filter) ? "hit" : ""}">
-          <strong>${d.name}</strong><span class="sub">${variantTag(d.variant)} <span class="rarity ${DROIDS[d.name].rarity}">${DROIDS[d.name].rarity}</span></span>
+          <strong>${d.name}</strong><span class="sub">${variantTag(d.variant)} <span class="rarity ${CATALOG[d.name].rarity}">${CATALOG[d.name].rarity}</span></span>
         </td>`).join("")}
       </tr>`).join("") || emptyRow(6, "No levels match these filters.");
   };
@@ -1408,8 +1544,8 @@
     ["name", "rarity", "variant"].forEach(f =>
       $(`${prefix}-${f}`).addEventListener("input", prefix === "calc" ? renderCalc : renderTables));
   });
-  addPicker($("calc-name"), Object.keys(DROIDS));
-  addPicker($("tables-name"), Object.keys(DROIDS));
+  addPicker($("calc-name"), Object.keys(CATALOG));
+  addPicker($("tables-name"), Object.keys(CATALOG));
 
   const readPlan = () => update({ path: Number($("path").value), level: Number($("level").value), target: Number($("target").value) });
   $("level").addEventListener("change", () => { syncTarget(); readPlan(); });
@@ -1427,7 +1563,7 @@
 
   // ---- My droids ----
   addPicker($("add-name"), Object.keys(CATALOG));
-  setOptions($("add-variant"), OWNED_VARIANTS.map(v => [v, v]));
+  setOptions($("add-variant"), OWNED_VARIANTS.map(v => [v, ownedLabel(v)]));
   setOptions($("inv-status"), [["", "All"], ...Object.entries(STATUS).map(([id, s]) => [id, s.label])]);
   $("inv-status").addEventListener("change", renderInventory);
   $("add-name").addEventListener("input", () => $("add-name").classList.remove("invalid"));

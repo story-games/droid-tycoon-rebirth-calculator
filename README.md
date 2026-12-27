@@ -1,4 +1,4 @@
-# Droid Tycoon Rebirth Calculator v0.2.2
+# Droid Tycoon Rebirth Calculator v0.3.0
 
 Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids you need for your next rebirths and which ones you can already sell.
 
@@ -12,8 +12,8 @@ Rebirth calculator for the Fortnite island Droid Tycoon. It shows which droids y
   - the next rebirth: credits, the 3 required droids and what it unlocks;
   - every droid still required up to your target level;
   - the droids you can sell, with a warning when one is required again after your target.
-- **My droids**: register every droid you own, with its variant, and see which ones are ready, which ones to upgrade, which ones are spare and what is still missing. Fusion droids count too. The list is saved in your browser and can be exported to a file.
-- **Tables**: the requirements of all 6 paths, levels 1 to 40.
+- **My droids**: register every droid you own, with its variant, and see which ones are ready, which ones your next rebirth needs, which ones to upgrade, which ones are spare and what is still missing. Fusion droids count too. The list is saved in your browser and can be exported to a file.
+- **Tables**: the requirements of all 6 paths, levels 1 to 55, including the Kyber color asked from level 43 on.
 - **Filters** by droid name, rarity and variant.
 
 ## How to use
@@ -32,7 +32,7 @@ The page opens in **dark mode**. Use the button at the top to switch to light mo
 
 > **Path**, **Current rebirth level** and **Target level** are shared by the **Calculator** and **My droids** tabs. Change them in either tab and both are updated.
 
-The variant shown is the **minimum**: if the game asks for Gold and you have Diamond, you meet the requirement. A fusion droid counts as the droids in its recipe.
+The variant shown is the **minimum**: if the game asks for Gold and you have Diamond, you meet the requirement. Kyber colors work the same way: Green, Blue, Purple, Yellow, Red. A fusion droid counts as the droids in its recipe.
 
 ### Português do Brasil
 
@@ -44,7 +44,7 @@ The variant shown is the **minimum**: if the game asks for Gold and you have Dia
 
 > **Path**, **Current rebirth level** e **Target level** são os mesmos nas abas **Calculator** e **My droids**. Mude em qualquer uma delas e as duas são atualizadas.
 
-A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, você cumpre o requisito. Um droid de fusão conta como os droids da receita dele.
+A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, você cumpre o requisito. As cores do Kyber funcionam igual: Green, Blue, Purple, Yellow, Red. Um droid de fusão conta como os droids da receita dele.
 
 ## Roadmap
 
@@ -54,11 +54,11 @@ A variante mostrada é a **mínima**: se o jogo pede Gold e você tem Diamond, v
 | v0.1.1 | Dark mode by default, light toggle and fusion calculator link | Done |
 | v0.2.0 | Droid inventory saved in the browser (`localStorage`), showing whether each droid you own is still needed and at which variant | Done |
 | v0.2.1 | Path, current level and target level can also be changed in the My droids tab | Done |
-| v0.2.2 | Droid picker that filters as you type, made for phones, and a clearer My droids tab | Current |
-| v0.3.0 | Levels above 40 | Planned |
+| v0.2.2 | Droid picker that filters as you type, made for phones, and a clearer My droids tab | Done |
+| v0.3.0 | Levels 41 to 55, Kyber colors, and the My droids tab shows which levels need each droid | Current |
 | v0.4.0 | Chip planner: total upgrade cost up to your target level and the cheapest way to get there | Coming soon |
 
-What we already know about the next versions is in [docs/roadmap.md](docs/roadmap.md).
+What we already know about the next version is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Structure
 
@@ -68,7 +68,7 @@ What we already know about the next versions is in [docs/roadmap.md](docs/roadma
 
 ## Data
 
-Based on [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) (v1.43.2) and cross-checked with [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/) and fan-made charts. Three values on path 2 are still to be checked in-game: see [docs/data-sources.md](docs/data-sources.md).
+Based on [DubTrackr](https://www.dubtrackr.win/droidex/droid-tycoon-tools/rebirth-cycles/) (v1.43.2) and cross-checked with [Tycoon Tools](https://tycoon-tools.com/droid-tycoon/rebirth-requirements/), [AllThings.How](https://allthings.how/droid-tycoon-rebirth-requirements/), [Droid Tycoon Helper](https://droidtycoonhelper.com/rebirth-requirements/), the [Droid Tycoon Wiki](https://star-wars-droid-tycoon.fandom.com/wiki/Rebirths) and fan-made charts. Three values on path 2 and the Kyber colors of levels 51 to 55 are still to be checked in-game: see [docs/data-sources.md](docs/data-sources.md).
 
 ## Credits
 

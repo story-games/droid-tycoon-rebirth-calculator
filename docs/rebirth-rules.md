@@ -21,12 +21,14 @@ Rarity and variant are different things:
 
 The required variant is the **minimum**: a higher one also works.
 
+From level 43 on, some levels ask for a **Kyber color**: Green < Blue < Purple < Yellow < Red. A higher color also works, and a level that asks for plain Kyber accepts any activated one.
+
 A rebirth does not consume the droids: you need to own them, and you keep them afterwards.
 
 ### Special cases
 
 - **Fusion** (since v1.38.0): a fusion droid at the required variant or higher counts as each droid in its recipe. One Galactic X-ONK covers a Galactic KX and a Galactic GONK.
-- **Scourge** (since v1.36.0): works in place of Gold, Stellar or Kyber.
+- **Scourge** (since v1.36.0): works in place of any variant, according to AllThings.How. Whether it also replaces a Kyber color was not checked in-game.
 - **Inactive Kyber** does not count; it must be activated.
 
 ## When a droid can be sold
@@ -88,6 +90,8 @@ The Super Rebirth Nova Crystals, credit bonus and XP bonus are what you get for 
 | 38 | — | 300 | 466 | +932% | +4660% |
 | 39 | — | 300 | 497 | +994% | +4970% |
 | 40 | — | 300 | 529 | +1058% | +5290% |
+
+Level 50 unlocks the Base Paint. Nova Crystals and bonuses above level 40 were not collected.
 
 ## Upgrade cost (chips)
 
