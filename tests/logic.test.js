@@ -11,7 +11,7 @@ const [logic, ui] = script.split("// ============ UI ============");
 assert.ok(ui, "UI marker not found in index.html");
 const app = new Function(`${logic}; return { REBIRTHS, DROIDS, FUSIONS, CATALOG, VARIANTS, OWNED_VARIANTS, MAX_LEVEL,
   planFor, droidStatus, countsAs, rankOf, analyzeInventory, requirementStatus, serializeState, parseState,
-  searchKey, searchDroids, matchesDroid, matchesRequirement };`)();
+  searchKey, searchDroids, photoOf, matchesDroid, matchesRequirement };`)();
 
 const copy = text => {
   const [, name, variant] = text.match(new RegExp(`^(.+) (${app.OWNED_VARIANTS.join("|")})$`));
@@ -224,6 +224,11 @@ test("droid search ignores case, spaces and hyphens, and lists names starting wi
   assert.equal(app.searchDroids(names, "").length, names.length);
   assert.deepEqual(app.searchDroids(names, "nope"), []);
   assert.ok(app.matchesDroid("BAL-CORE", { name: "balcore", rarity: "" }));
+});
+
+test("every droid has its own photo, and no photo is left over", () => {
+  const files = fs.readdirSync(path.join(__dirname, "../images/droids")).map(f => `images/droids/${f}`);
+  assert.deepEqual(files.sort(), Object.keys(app.CATALOG).map(app.photoOf).sort());
 });
 
 test("saved state survives a round trip", () => {

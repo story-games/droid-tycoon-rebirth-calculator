@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.3.0</title>
+<title>Droid Tycoon Rebirth Calculator v0.3.1</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -149,11 +149,16 @@
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0,0,0,.35);
   }
-  .picker-list li { min-height: 44px; padding: 6px 10px; border-radius: 6px; font-size: .8rem; }
+  .picker-list li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 6px; font-size: .8rem; }
   .picker-list strong { display: block; font-size: 1rem; }
   .picker-list [role="option"] { cursor: pointer; }
   .picker-list [role="option"]:hover, .picker-list [aria-selected="true"] { background: var(--accent); }
   .picker-list .none { padding: 12px 10px; color: var(--muted); }
+
+  /* Droid photo, always next to the droid's name. */
+  .photo { flex: none; width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: var(--accent); }
+  .droid { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .card .photo { width: 64px; height: 64px; }
 
   .next { margin-top: 20px; padding: 20px; border-radius: 10px; background: var(--accent); }
   .next .label { font-size: .8rem; font-weight: 700; color: var(--heading); text-transform: uppercase; letter-spacing: .05em; }
@@ -161,8 +166,9 @@
   .next .unlock { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
   .card { background: var(--card); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); }
-  .card .name { font-size: 1.1rem; font-weight: 800; margin: 8px 0 2px; }
-  .card .meta { font-size: .85rem; }
+  .card .droid { margin-top: 8px; }
+  .card .name { font-size: 1.1rem; font-weight: 800; margin-bottom: 2px; }
+  .card .meta { font-size: .85rem; font-weight: 400; }
   .card .after { margin-top: 10px; font-size: .85rem; }
 
   .variant {
@@ -235,7 +241,8 @@
   input.invalid { border-color: var(--mythic); }
   .counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
   .inline-filter { max-width: 260px; margin-bottom: 12px; }
-  td select { min-width: 110px; padding: 6px 8px; font-size: .9rem; }
+  td select { width: auto; min-width: 110px; padding: 6px 8px; font-size: .9rem; }
+  .quick-add { display: flex; gap: 8px; }
 
   .text { background: var(--card); padding: 12px 24px 20px; border-radius: 10px; box-shadow: var(--shadow); line-height: 1.5; }
   .text + .text { margin-top: 20px; }
@@ -258,6 +265,10 @@
     .inventory td:nth-child(4) { grid-column: 1 / -1; order: 1; }
     .inventory td:nth-child(5) { text-align: right; }
     .inventory td.empty { grid-column: 1 / -1; }
+    .missing thead { display: none; }
+    .missing tr { display: grid; gap: 8px; padding: 12px; border-bottom: 1px solid var(--accent); }
+    .missing td { padding: 0; border: none; }
+    .missing td.empty { padding: 24px; }
     .need th:nth-child(2), .need td:nth-child(2) { display: none; }
   }
 </style>
@@ -266,7 +277,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.0</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.1</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -340,10 +351,11 @@
     </div>
 
     <h2 id="missing-title"></h2>
-    <p class="hint">Required up to your target level, and none of your droids counts as them.</p>
+    <p class="hint">Required up to your target level, and none of your droids counts as them. Got one? Choose the variant you have and press Add.</p>
+    <p class="message" id="missing-message" role="status"></p>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th>Droid</th><th>Rarity</th><th>Levels to cover</th></tr></thead>
+      <table class="missing">
+        <thead><tr><th>Droid</th><th>Rarity</th><th>Levels to cover</th><th>Add to my droids</th></tr></thead>
         <tbody id="missing-rows"></tbody>
       </table>
     </div>
@@ -395,6 +407,7 @@
         <li><span class="badge back">Upgrade</span> Keep it and upgrade it to the variants shown, by those levels: chips raise the variant, and rerolling at Hu-Yang changes the Kyber color. This works for fusion droids too.</li>
         <li><span class="badge keep">Keep for now</span> A fusion droid that covers some levels until you upgrade another copy.</li>
         <li><span class="badge missing">Spare</span> Not required up to your target level, or already covered by another droid you own. It can be sold.</li>
+        <li><strong>Still missing</strong> lists the droids you do not have yet. When you get one, choose its variant there and press <strong>Add</strong>: it moves to your list.</li>
         <li>A rebirth does not consume your droids: you only need to own them. One copy, upgraded over time, is enough.</li>
         <li>A Super Rebirth removes your droids, so update your list after one.</li>
         <li>Your list is saved only in this browser. Use Export to keep a backup.</li>
@@ -440,6 +453,7 @@
         <li><span class="badge back">Upgrade</span> (melhorar) Guarde e melhore até as variantes indicadas, até aqueles níveis: chips sobem a variante, e a troca no Hu-Yang muda a cor do Kyber. Vale também para droids de fusão.</li>
         <li><span class="badge keep">Keep for now</span> (guarde por enquanto) Um droid de fusão que cobre alguns níveis até você melhorar outra cópia.</li>
         <li><span class="badge missing">Spare</span> (sobrando) Não é pedido até o seu nível alvo, ou outro droid seu já cobre o pedido. Pode vender.</li>
+        <li><strong>Still missing</strong> (ainda faltam) lista os droids que você não tem. Quando conseguir um, escolha a variante dele ali e aperte <strong>Add</strong>: ele vai para a sua lista.</li>
         <li>O renascimento não gasta os droids: você só precisa ter. Uma cópia, melhorada aos poucos, é suficiente.</li>
         <li>O Super Rebirth remove os seus droids, então atualize a lista depois dele.</li>
         <li>A lista fica salva só neste navegador. Use Export para guardar uma cópia.</li>
@@ -485,6 +499,8 @@
       </p>
       <p>The Kyber colors of levels 51 to 55 come only from the wiki and were not checked in-game yet.</p>
       <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): one chart says Base, every other source says Gold. This page uses Gold.</p>
+
+      <p>Droid pictures come from the <a href="https://star-wars-droid-tycoon.fandom.com/wiki/Droidex" target="_blank" rel="noopener">Droid Tycoon Wiki</a> and show characters from the game. They belong to Epic Games, Lucasfilm and Disney, are used here only to identify each droid, and will be removed if the owners ask.</p>
 
       <h2>Follow Story Games</h2>
       <ul class="social">
@@ -1072,6 +1088,9 @@
   // Ignores case, spaces and hyphens, so "xonk" finds X-ONK.
   const searchKey = text => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
+  // Every droid has a photo named after it: "B1 HEAVY" → images/droids/b1-heavy.webp
+  const photoOf = name => `images/droids/${name.toLowerCase().replaceAll(" ", "-")}.webp`;
+
   // Names containing the text; the ones starting with it come first.
   const searchDroids = (names, text) => {
     const key = searchKey(text);
@@ -1227,6 +1246,9 @@
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const variantTag = v => `<span class="variant ${v}">${v}</span>`;
   const rarityTag = name => `<span class="rarity ${CATALOG[name].rarity}">${CATALOG[name].rarity}</span> · ${CATALOG[name].type}`;
+  // The name is always written next to the photo, so screen readers skip the photo.
+  const photo = name => `<img class="photo" src="${photoOf(name)}" alt="" width="48" height="48" loading="lazy">`;
+  const droidTag = (name, extra = "") => `<div class="droid">${photo(name)}<div>${name}${extra}</div></div>`;
   const emptyRow = (cols, text) => `<tr><td class="empty" colspan="${cols}">${text}</td></tr>`;
   const setOptions = (select, items) => {
     select.innerHTML = items.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
@@ -1272,8 +1294,10 @@
         : `<span class="badge sell">Can sell afterwards</span>${returnBadge(status.returnsAt)}`;
       return `<div class="card">
         ${variantTag(d.variant)}
-        <div class="name">${d.name}</div>
-        <div class="meta">${rarityTag(d.name)}</div>
+        <div class="droid">${photo(d.name)}<div>
+          <div class="name">${d.name}</div>
+          <div class="meta">${rarityTag(d.name)}</div>
+        </div></div>
         ${state.droids.length ? `<div class="after">${ownBadge(d)}</div>` : ""}
         <div class="after">${after}</div>
       </div>`;
@@ -1297,7 +1321,7 @@
     const shown = needed.filter(d => d.steps.some(s => matchesRequirement({ name: d.name, variant: s.variant }, filter)));
     $("need-title").textContent = `Still useful up to level ${target}: ${plural(shown.length, "droid", "droids")}`;
     $("need-rows").innerHTML = shown.map(d => `<tr>
-        <td class="name">${d.name}</td>
+        <td class="name">${droidTag(d.name)}</td>
         <td>${rarityTag(d.name)}</td>
         <td><div class="steps">${d.steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div></td>
         <td>${sellAfter(d)}</td>
@@ -1306,7 +1330,7 @@
     const sell = sellable.filter(d => matchesDroid(d.name, filter));
     $("sell-title").textContent = `Can sell: ${plural(sell.length, "droid", "droids")}`;
     $("sell-rows").innerHTML = sell.map(d => `<tr>
-        <td class="name">${d.name}</td>
+        <td class="name">${droidTag(d.name)}</td>
         <td>${rarityTag(d.name)}</td>
         <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
       </tr>`).join("") || emptyRow(3, "No droids match these filters.");
@@ -1314,6 +1338,9 @@
 
   // Players own a Kyber of some color; plain "Kyber" is the lowest one.
   const ownedLabel = v => v === "Kyber" ? "Kyber (Green)" : v;
+
+  const variantOptions = selected => OWNED_VARIANTS.map(v =>
+    `<option value="${v}"${v === selected ? " selected" : ""}>${ownedLabel(v)}</option>`).join("");
 
   const STATUS = {
     ready: { label: "Ready", badge: "sell" },
@@ -1352,9 +1379,8 @@
     $("inv-counts").innerHTML = Object.entries(STATUS).map(([id, s]) =>
       `<span class="badge ${s.badge}">${s.label}: ${copies.filter(c => c.status === id).length}</span>`).join("");
     $("inv-rows").innerHTML = shown.map(c => `<tr>
-        <td class="name">${c.name}<span class="sub meta">${rarityTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span></td>
-        <td><select data-copy="${c.id}" aria-label="Variant of ${c.name}">${OWNED_VARIANTS.map(v =>
-          `<option value="${v}"${v === c.variant ? " selected" : ""}>${ownedLabel(v)}</option>`).join("")}</select></td>
+        <td class="name">${droidTag(c.name, `<span class="sub meta">${rarityTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span>`)}</td>
+        <td><select data-copy="${c.id}" aria-label="Variant of ${c.name}">${variantOptions(c.variant)}</select></td>
         <td><span class="badge ${STATUS[c.status].badge}">${STATUS[c.status].label}</span></td>
         <td>${copyDetails(c, target)}</td>
         <td><button class="btn small" type="button" data-remove="${c.id}" aria-label="Remove ${c.name} ${c.variant}">Remove</button></td>
@@ -1363,8 +1389,12 @@
 
     $("missing-title").textContent = `Still missing: ${plural(missing.length, "droid", "droids")}`;
     $("missing-rows").innerHTML = missing.map(d => `<tr>
-        <td class="name">${d.name}</td><td>${rarityTag(d.name)}</td><td>${stepTags(d.steps)}</td>
-      </tr>`).join("") || emptyRow(3, "Nothing missing up to your target level.");
+        <td class="name">${droidTag(d.name)}</td><td>${rarityTag(d.name)}</td><td>${stepTags(d.steps)}</td>
+        <td><div class="quick-add">
+          <select aria-label="Variant of your ${d.name}">${variantOptions(VARIANTS[0])}</select>
+          <button class="btn small" type="button" data-add="${d.name}" aria-label="Add ${d.name}">Add</button>
+        </div></td>
+      </tr>`).join("") || emptyRow(4, "Nothing missing up to your target level.");
   };
 
   const renderTables = () => {
@@ -1380,7 +1410,7 @@
         <td class="name">${r.level}</td>
         <td>${r.credits}</td>
         ${r.droids.map(d => `<td class="${active && matchesRequirement(d, filter) ? "hit" : ""}">
-          <strong>${d.name}</strong><span class="sub">${variantTag(d.variant)} <span class="rarity ${CATALOG[d.name].rarity}">${CATALOG[d.name].rarity}</span></span>
+          ${droidTag(d.name, `<span class="sub">${variantTag(d.variant)} <span class="rarity ${CATALOG[d.name].rarity}">${CATALOG[d.name].rarity}</span></span>`)}
         </td>`).join("")}
       </tr>`).join("") || emptyRow(6, "No levels match these filters.");
   };
@@ -1429,7 +1459,7 @@
     const open = () => {
       const wasClosed = list.hidden;
       list.innerHTML = searchDroids(names, input.value).map((name, i) =>
-        `<li role="option" id="${list.id}-${i}" data-name="${name}"><strong>${name}</strong>${rarityTag(name)}${FUSIONS[name] ? " · Fusion" : ""}</li>`
+        `<li role="option" id="${list.id}-${i}" data-name="${name}">${photo(name)}<div><strong>${name}</strong>${rarityTag(name)}${FUSIONS[name] ? " · Fusion" : ""}</div></li>`
       ).join("") || `<li class="none" role="presentation">No droids found.</li>`;
       list.hidden = false;
       list.scrollTop = 0;
@@ -1492,6 +1522,7 @@
 
   const withIds = s => ({ ...s, droids: s.droids.map(d => ({ ...d, id: nextId++ })) });
   const say = (text, isError = false) => {
+    $("missing-message").textContent = "";
     $("inv-message").textContent = text;
     $("inv-message").classList.toggle("error", isError);
   };
@@ -1525,6 +1556,8 @@
     renderCalc();
     renderInventory();
   };
+
+  const newCopies = (name, variant, quantity = 1) => Array.from({ length: quantity }, () => ({ id: nextId++, name, variant }));
 
   const update = changes => {
     state = { ...state, ...changes };
@@ -1585,7 +1618,7 @@
       return;
     }
     say(`Added ${quantity} × ${name} ${variant}.`);
-    update({ droids: [...state.droids, ...Array.from({ length: quantity }, () => ({ id: nextId++, name, variant }))] });
+    update({ droids: [...state.droids, ...newCopies(name, variant, quantity)] });
     $("add-name").value = "";
     $("add-qty").value = 1;
     $("add-name").focus();
@@ -1603,6 +1636,21 @@
     const { name, variant } = state.droids.find(d => d.id === id);
     say(`Removed ${name} ${variant}.`);
     update({ droids: state.droids.filter(d => d.id !== id) });
+  });
+  // The droid moves up to the list, so keep this section still on the screen for the next one.
+  $("missing-rows").addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+    if (!button) return;
+    const name = button.dataset.add;
+    const variant = button.previousElementSibling.value;
+    const index = [...$("missing-rows").querySelectorAll("[data-add]")].indexOf(button);
+    const top = $("missing-title").getBoundingClientRect().top;
+    say("");
+    update({ droids: [...state.droids, ...newCopies(name, variant)] });
+    $("missing-message").textContent = `Added ${name} ${ownedLabel(variant)} to your droids.`;
+    scrollBy(0, $("missing-title").getBoundingClientRect().top - top);
+    const buttons = $("missing-rows").querySelectorAll("[data-add]");
+    buttons[Math.min(index, buttons.length - 1)]?.focus({ preventScroll: true });
   });
   $("inv-clear").addEventListener("click", () => {
     if (!confirm(`Remove all ${state.droids.length} droids from your list?`)) return;

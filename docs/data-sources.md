@@ -53,3 +53,9 @@ LOW-MO is listed as Worker by DubTrackr and as Astromech by our fusion calculato
 - [x] A fusion droid can be upgraded with chips after the fusion (confirmed by players).
 - [ ] Kyber colors of levels 51 to 55.
 - [ ] Whether a Scourge droid replaces a Kyber color.
+
+## Droid photos
+
+- Source: the image of each droid on the [Droid Tycoon Wiki](https://star-wars-droid-tycoon.fandom.com/wiki/Droidex), saved by hand on 2026-12-27, reduced to 128×128 WebP and stored in `images/droids/`.
+- The file name is the droid name in lowercase, with hyphens instead of spaces: B1 HEAVY is `b1-heavy.webp`. A test checks that every droid has a photo.
+- The pictures belong to Epic Games, Lucasfilm and Disney. We have no written permission: they are credited, used only to identify each droid, and removed if the owners ask.
