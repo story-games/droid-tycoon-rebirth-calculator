@@ -15,6 +15,7 @@ The "My droids" tab (v0.2.0) compares the droids the player owns with everything
 
 - Path, current level and target level are one block of fields, shared with the Calculator tab.
 - The droid is chosen in a picker that filters as you type. It ignores case, spaces and hyphens: "xonk" finds X-ONK. The filters in the Calculator and Tables tabs use the same picker.
+- Each droid in "Still missing" has its own variant field and an Add button (v0.3.1). The field starts at Base, so the page never assumes a better variant than the player has.
 
 ## Status of each copy
 
