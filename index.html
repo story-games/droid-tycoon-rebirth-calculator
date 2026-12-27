@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.3.1</title>
+<title>Droid Tycoon Rebirth Calculator v0.3.2</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -157,6 +157,12 @@
 
   /* Droid photo, always next to the droid's name. */
   .photo { flex: none; width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: var(--accent); }
+  .zoom { flex: none; padding: 0; border: none; border-radius: 8px; background: none; line-height: 0; cursor: zoom-in; }
+  .viewer { width: min(92vw, 440px); padding: 16px; border: 2px solid var(--header); border-radius: 12px; background: var(--card); color: var(--text); text-align: center; }
+  .viewer::backdrop { background: rgba(0,0,0,.7); }
+  .viewer img { display: block; width: 100%; height: auto; max-height: 65vh; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: var(--accent); }
+  .viewer h2 { margin: 12px 0 2px; font-size: 1.3rem; }
+  .viewer p { margin: 0 0 14px; }
   .droid { display: flex; align-items: center; gap: 10px; font-weight: 700; }
   .card .photo { width: 64px; height: 64px; }
 
@@ -277,7 +283,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.1</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.2</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -515,6 +521,13 @@
     </section>
   </section>
 
+  <!-- Enlarged droid photo -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-name">
+    <img id="viewer-photo" alt="" width="512" height="512">
+    <h2 id="viewer-name"></h2>
+    <p id="viewer-info"></p>
+    <button class="btn primary" type="button">Close</button>
+  </dialog>
 </main>
 
 <script>
@@ -1089,7 +1102,7 @@
   const searchKey = text => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
   // Every droid has a photo named after it: "B1 HEAVY" → images/droids/b1-heavy.webp
-  const photoOf = name => `images/droids/${name.toLowerCase().replaceAll(" ", "-")}.webp`;
+  const photoOf = (name, folder = "droids") => `images/${folder}/${name.toLowerCase().replaceAll(" ", "-")}.webp`;
 
   // Names containing the text; the ones starting with it come first.
   const searchDroids = (names, text) => {
@@ -1248,7 +1261,8 @@
   const rarityTag = name => `<span class="rarity ${CATALOG[name].rarity}">${CATALOG[name].rarity}</span> · ${CATALOG[name].type}`;
   // The name is always written next to the photo, so screen readers skip the photo.
   const photo = name => `<img class="photo" src="${photoOf(name)}" alt="" width="48" height="48" loading="lazy">`;
-  const droidTag = (name, extra = "") => `<div class="droid">${photo(name)}<div>${name}${extra}</div></div>`;
+  const zoomPhoto = name => `<button class="zoom" type="button" data-zoom="${name}" aria-label="Enlarge the photo of ${name}">${photo(name)}</button>`;
+  const droidTag = (name, extra = "") => `<div class="droid">${zoomPhoto(name)}<div>${name}${extra}</div></div>`;
   const emptyRow = (cols, text) => `<tr><td class="empty" colspan="${cols}">${text}</td></tr>`;
   const setOptions = (select, items) => {
     select.innerHTML = items.map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
@@ -1294,7 +1308,7 @@
         : `<span class="badge sell">Can sell afterwards</span>${returnBadge(status.returnsAt)}`;
       return `<div class="card">
         ${variantTag(d.variant)}
-        <div class="droid">${photo(d.name)}<div>
+        <div class="droid">${zoomPhoto(d.name)}<div>
           <div class="name">${d.name}</div>
           <div class="meta">${rarityTag(d.name)}</div>
         </div></div>
@@ -1501,6 +1515,22 @@
       input.blur(); // hides the phone keyboard
     });
   };
+
+  // ============ Photo viewer ============
+  // Shows the small photo at once and swaps it when the large one arrives.
+  document.addEventListener("click", event => {
+    const name = event.target.closest("[data-zoom]")?.dataset.zoom;
+    if (!name) return;
+    const image = $("viewer-photo");
+    image.src = photoOf(name);
+    $("viewer-name").textContent = name;
+    $("viewer-info").innerHTML = rarityTag(name);
+    $("viewer").showModal();
+    const large = new Image();
+    large.onload = () => { if ($("viewer-name").textContent === name) image.src = large.src; };
+    large.src = photoOf(name, "droids-large");
+  });
+  $("viewer").addEventListener("click", () => $("viewer").close()); // the photo, the button or outside
 
   // ============ Theme (dark by default) ============
   const isLight = () => document.documentElement.dataset.theme === "light";
