@@ -26,7 +26,7 @@ At level 40 there is no next rebirth to show in this version. The page must say 
 |---|---|
 | v0.2.0 | The player's droid inventory, saved in `localStorage` |
 | v0.3.0 | Levels above 40 |
-| v0.4.0 | Chip planner |
+| v1.1.0 | Chip planner |
 
 ## Decisions
 

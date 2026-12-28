@@ -2,7 +2,7 @@
 
 Status on 2026-12-27. Nothing here is implemented yet.
 
-## v0.4.0: chip planner
+## v1.1.0: chip planner
 
 Shows how many chips the player will spend up to the target level and suggests the cheapest upgrades.
 
