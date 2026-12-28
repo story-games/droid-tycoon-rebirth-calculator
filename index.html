@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid Tycoon Rebirth Calculator v0.3.2</title>
+<title>Droid Tycoon Rebirth Calculator v1.0.0</title>
 <script>
   // Runs before first paint so a saved light theme does not flash dark.
   // The "theme" key is shared with the fusion calculator (same origin on GitHub Pages).
@@ -48,10 +48,10 @@
     --muted: #5c6380;
     --hit-bg: #fef9c3;
     --common: #5b6270;
-    --rare: #2563eb;
-    --epic: #9333ea;
-    --legendary: #b45309;
-    --mythic: #dc2626;
+    --rare: #1d4ed8;
+    --epic: #7e22ce;
+    --legendary: #92400e;
+    --mythic: #b91c1c;
     --sell: #166534;
     --sell-bg: #dcfce7;
     --warn: #92400e;
@@ -201,7 +201,20 @@
   .variant.Red { background: #dc2626; color: #fff; border-color: #fca5a5; }
   .variant.Scourge { background: #7f1d1d; color: #fff; }
 
-  .rarity { font-weight: 700; }
+  /* Rarity tags: tinted and with squarer corners, so they are not taken for a variant (filled and round). */
+  .rarity {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    background: var(--card);
+    background: color-mix(in srgb, currentColor 12%, var(--card));
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: none;
+    letter-spacing: normal;
+  }
   .rarity.Common { color: var(--common); }
   .rarity.Rare { color: var(--rare); }
   .rarity.Epic { color: var(--epic); }
@@ -283,7 +296,7 @@
 <main>
   <header class="page-header">
     <div>
-      <h1>Droid Tycoon Rebirth Calculator <span class="version">v0.3.2</span></h1>
+      <h1>Droid Tycoon Rebirth Calculator <span class="version">v1.0.0</span></h1>
       <p class="subtitle">Find out which droids you need to rebirth and which ones you can already sell.</p>
     </div>
     <div class="topbar">
@@ -421,7 +434,7 @@
 
       <h3>Rarity and variant</h3>
       <ul>
-        <li><strong>Rarity</strong> is fixed for each droid: Common, Rare, Epic, Legendary and Mythic.</li>
+        <li><strong>Rarity</strong> is fixed for each droid: <span class="rarity Common">Common</span> <span class="rarity Rare">Rare</span> <span class="rarity Epic">Epic</span> <span class="rarity Legendary">Legendary</span> <span class="rarity Mythic">Mythic</span>, from lowest to highest.</li>
         <li><strong>Variant</strong> is the quality, which you can upgrade: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar and Kyber, from lowest to highest.</li>
         <li><strong>Kyber colors</strong> are levels too: Green, Blue, Purple, Yellow and Red, from lowest to highest. From level 43 on, some levels ask for a color, and a higher one also works. Plain "Kyber" means any activated color.</li>
         <li>The variant shown is the <strong>minimum</strong>. If the game asks for Gold and you have Diamond, you meet the requirement.</li>
@@ -467,7 +480,7 @@
 
       <h3>Raridade e variante</h3>
       <ul>
-        <li><strong>Raridade</strong> é fixa em cada droid: Common, Rare, Epic, Legendary e Mythic.</li>
+        <li><strong>Raridade</strong> é fixa em cada droid: <span class="rarity Common">Common</span> <span class="rarity Rare">Rare</span> <span class="rarity Epic">Epic</span> <span class="rarity Legendary">Legendary</span> <span class="rarity Mythic">Mythic</span>, da menor para a maior.</li>
         <li><strong>Variante</strong> é a qualidade, que você melhora: Base, Gold, Diamond, Rainbow, Beskar, Galactic, Stellar e Kyber, da menor para a maior.</li>
         <li><strong>As cores do Kyber</strong> também são níveis: Green (verde), Blue (azul), Purple (roxo), Yellow (amarelo) e Red (vermelho), da menor para a maior. A partir do nível 43, alguns níveis pedem uma cor, e uma superior também serve. "Kyber" sozinho quer dizer qualquer cor ativada.</li>
         <li>A variante pedida é a <strong>mínima</strong>. Se o jogo pede Gold e você tem Diamond, você cumpre o requisito.</li>
@@ -507,6 +520,8 @@
       <p>On path 2, the sources disagree on BDX EXPLORER (level 3) and on BAL-CORE and 2BB (level 4): one chart says Base, every other source says Gold. This page uses Gold.</p>
 
       <p>Droid pictures come from the <a href="https://star-wars-droid-tycoon.fandom.com/wiki/Droidex" target="_blank" rel="noopener">Droid Tycoon Wiki</a> and show characters from the game. They belong to Epic Games, Lucasfilm and Disney, are used here only to identify each droid, and will be removed if the owners ask.</p>
+
+      <p>Visits are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, without cookies. Your droid list is never sent: it stays in your browser.</p>
 
       <h2>Follow Story Games</h2>
       <ul class="social">
@@ -1258,7 +1273,8 @@
   const $ = id => document.getElementById(id);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const variantTag = v => `<span class="variant ${v}">${v}</span>`;
-  const rarityTag = name => `<span class="rarity ${CATALOG[name].rarity}">${CATALOG[name].rarity}</span> · ${CATALOG[name].type}`;
+  const rarityTag = rarity => `<span class="rarity ${rarity}">${rarity}</span>`;
+  const infoTag = name => `${rarityTag(CATALOG[name].rarity)} ${CATALOG[name].type}`;
   // The name is always written next to the photo, so screen readers skip the photo.
   const photo = name => `<img class="photo" src="${photoOf(name)}" alt="" width="48" height="48" loading="lazy">`;
   const zoomPhoto = name => `<button class="zoom" type="button" data-zoom="${name}" aria-label="Enlarge the photo of ${name}">${photo(name)}</button>`;
@@ -1310,7 +1326,7 @@
         ${variantTag(d.variant)}
         <div class="droid">${zoomPhoto(d.name)}<div>
           <div class="name">${d.name}</div>
-          <div class="meta">${rarityTag(d.name)}</div>
+          <div class="meta">${infoTag(d.name)}</div>
         </div></div>
         ${state.droids.length ? `<div class="after">${ownBadge(d)}</div>` : ""}
         <div class="after">${after}</div>
@@ -1336,7 +1352,7 @@
     $("need-title").textContent = `Still useful up to level ${target}: ${plural(shown.length, "droid", "droids")}`;
     $("need-rows").innerHTML = shown.map(d => `<tr>
         <td class="name">${droidTag(d.name)}</td>
-        <td>${rarityTag(d.name)}</td>
+        <td>${infoTag(d.name)}</td>
         <td><div class="steps">${d.steps.map(s => `<span class="step">${s.level} ${variantTag(s.variant)}</span>`).join("")}</div></td>
         <td>${sellAfter(d)}</td>
       </tr>`).join("") || emptyRow(4, needed.length ? "No droids match these filters." : "No droids required up to the target level.");
@@ -1345,7 +1361,7 @@
     $("sell-title").textContent = `Can sell: ${plural(sell.length, "droid", "droids")}`;
     $("sell-rows").innerHTML = sell.map(d => `<tr>
         <td class="name">${droidTag(d.name)}</td>
-        <td>${rarityTag(d.name)}</td>
+        <td>${infoTag(d.name)}</td>
         <td><span class="badge sell">Can sell</span>${returnBadge(d.returnsAt)}</td>
       </tr>`).join("") || emptyRow(3, "No droids match these filters.");
   };
@@ -1393,7 +1409,7 @@
     $("inv-counts").innerHTML = Object.entries(STATUS).map(([id, s]) =>
       `<span class="badge ${s.badge}">${s.label}: ${copies.filter(c => c.status === id).length}</span>`).join("");
     $("inv-rows").innerHTML = shown.map(c => `<tr>
-        <td class="name">${droidTag(c.name, `<span class="sub meta">${rarityTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span>`)}</td>
+        <td class="name">${droidTag(c.name, `<span class="sub meta">${infoTag(c.name)}${FUSIONS[c.name] ? " · Fusion" : ""}</span>`)}</td>
         <td><select data-copy="${c.id}" aria-label="Variant of ${c.name}">${variantOptions(c.variant)}</select></td>
         <td><span class="badge ${STATUS[c.status].badge}">${STATUS[c.status].label}</span></td>
         <td>${copyDetails(c, target)}</td>
@@ -1403,7 +1419,7 @@
 
     $("missing-title").textContent = `Still missing: ${plural(missing.length, "droid", "droids")}`;
     $("missing-rows").innerHTML = missing.map(d => `<tr>
-        <td class="name">${droidTag(d.name)}</td><td>${rarityTag(d.name)}</td><td>${stepTags(d.steps)}</td>
+        <td class="name">${droidTag(d.name)}</td><td>${infoTag(d.name)}</td><td>${stepTags(d.steps)}</td>
         <td><div class="quick-add">
           <select aria-label="Variant of your ${d.name}">${variantOptions(VARIANTS[0])}</select>
           <button class="btn small" type="button" data-add="${d.name}" aria-label="Add ${d.name}">Add</button>
@@ -1424,7 +1440,7 @@
         <td class="name">${r.level}</td>
         <td>${r.credits}</td>
         ${r.droids.map(d => `<td class="${active && matchesRequirement(d, filter) ? "hit" : ""}">
-          ${droidTag(d.name, `<span class="sub">${variantTag(d.variant)} <span class="rarity ${CATALOG[d.name].rarity}">${CATALOG[d.name].rarity}</span></span>`)}
+          ${droidTag(d.name, `<span class="sub">${variantTag(d.variant)} ${rarityTag(CATALOG[d.name].rarity)}</span>`)}
         </td>`).join("")}
       </tr>`).join("") || emptyRow(6, "No levels match these filters.");
   };
@@ -1473,7 +1489,7 @@
     const open = () => {
       const wasClosed = list.hidden;
       list.innerHTML = searchDroids(names, input.value).map((name, i) =>
-        `<li role="option" id="${list.id}-${i}" data-name="${name}">${photo(name)}<div><strong>${name}</strong>${rarityTag(name)}${FUSIONS[name] ? " · Fusion" : ""}</div></li>`
+        `<li role="option" id="${list.id}-${i}" data-name="${name}">${photo(name)}<div><strong>${name}</strong>${infoTag(name)}${FUSIONS[name] ? " · Fusion" : ""}</div></li>`
       ).join("") || `<li class="none" role="presentation">No droids found.</li>`;
       list.hidden = false;
       list.scrollTop = 0;
@@ -1524,7 +1540,7 @@
     const image = $("viewer-photo");
     image.src = photoOf(name);
     $("viewer-name").textContent = name;
-    $("viewer-info").innerHTML = rarityTag(name);
+    $("viewer-info").innerHTML = infoTag(name);
     $("viewer").showModal();
     const large = new Image();
     large.onload = () => { if ($("viewer-name").textContent === name) image.src = large.src; };
@@ -1719,5 +1735,7 @@
   showState();
   renderTables();
 </script>
+<!-- Visit counter, without cookies. Files opened from disk and localhost are not counted. -->
+<script data-goatcounter="https://storygames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
